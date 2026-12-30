@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Prueba</title><style>body{margin:8px;font:13px/1.35 sans-serif}iframe{border:0;position:absolute;left:-5000px}pre{white-space:pre-wrap}</style><body><pre id="o"></pre><script>
+/* nombres.html?t=412x765,1440x860&libro=s&base=../<commit>/index.html&viejo=../<commit>/index.html : qué nombres se ven en cada capítulo, contra otra versión */
+const Q=new URLSearchParams(location.search),di=t=>document.querySelector('#o').textContent+=t+'\n',espera=ms=>new Promise(r=>setTimeout(r,ms));
+const LIB={s:0,h:1,a:2};
+async function abre(w,h,src){localStorage.clear();localStorage.setItem('mapas-menu','0');localStorage.setItem('mapas-menu-celular','0');const f=document.createElement('iframe');f.width=w;f.height=h;f.src=src+'?'+Math.random();document.body.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument;Object.defineProperty(d,'hidden',{value:true});await d.fonts.ready;await espera(200);return{f,d,W:f.contentWindow}}
+const lee=m=>{const T=[...m.d.querySelectorAll('#ov text[data-p]')].map(t=>{const b=t.getBBox();return{p:t.dataset.p,t:t.textContent,c:t.getAttribute('class')||'',b:[b.x,b.y+b.height*.16,b.x+b.width,b.y+b.height*.84]}});return T};
+(async()=>{for(const t of(Q.get('t')||'412x765,1440x860').split(',')){const[w,h]=t.split('x').map(Number);const v=await abre(w,h,Q.get('viejo')),n=await abre(w,h,Q.get('base'));
+  for(const L of(Q.get('libro')||'s,h,a').split(',')){for(const m of[v,n])m.d.querySelectorAll('#libros button')[LIB[L]].click();const caps=[...n.d.querySelector('#cap').options].map(o=>o.value);
+   const pierde={},gana={},ali={},falta={},pisan={};let vistas=0,na=0,ns=0,nt=0,max=0,maxd='';
+   for(const c of caps){for(const m of[v,n]){const s=m.d.querySelector('#cap');s.value=c;s.dispatchEvent(new m.W.Event('change',{bubbles:true}))}
+    for(const vista of['ruta','cerca','entero']){for(const m of[v,n]){if(vista==='cerca')m.d.querySelector('#zi').click();if(vista==='entero')m.d.querySelector('#zf').click()}
+     for(const rei of[0,1]){const b=n.d.querySelector('#rei');if(b.offsetWidth===0&&rei)continue;for(const m of[v,n]){const r=m.d.querySelector('#rei');if(r.offsetWidth&&(r.getAttribute('aria-pressed')==='true')!==!!rei)r.click()}
+      await 0;const A=lee(v),B=lee(n),k=a=>a.c.includes('who')?'w '+a.t:a.t,sa=new Set(A.map(k)),sb=new Set(B.filter(x=>!x.c.includes('otro')).map(k));vistas++;nt+=sb.size;
+      for(const x of sa)if(!sb.has(x))pierde[x]=(pierde[x]||0)+1;for(const x of sb)if(!sa.has(x))gana[x]=(gana[x]||0)+1;
+      const O=B.filter(x=>x.c.includes('otro'));na+=O.length;if(O.length>max){max=O.length;maxd=c+' '+vista+' '+rei}
+      for(const o of O){const pr=B.find(x=>x.p===o.p&&!x.c.includes('otro')&&!x.c.includes('who'));const q=pr.t+' '+o.t;ali[q]=(ali[q]||0)+1;for(const z of B)if(z!==o&&o.b[0]<z.b[2]&&o.b[2]>z.b[0]&&o.b[1]<z.b[3]&&o.b[3]>z.b[1]){const q=o.t+' / '+z.t;pisan[q]=(pisan[q]||0)+1}
+       if(o.b[0]<0)0}
+     }}}
+   di(`${t} ${L}: ${vistas} vistas, ${nt} nombres, ${na} otros nombres (máximo ${max} en ${maxd})\n  pierde ${JSON.stringify(pierde)}\n  gana ${JSON.stringify(gana)}\n  pisan ${JSON.stringify(pisan)}\n  otros ${JSON.stringify(ali)}`)}
+  v.f.remove();n.f.remove()}
+ di('FIN');document.title='Listo'})().catch(e=>{di('ERROR '+e.stack);document.title='Error'});
+</script></body></html>
