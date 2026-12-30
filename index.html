@@ -65,7 +65,7 @@ h1{font:400 37px/1.05 var(--letra);margin:0;align-self:center}
 .steps{list-style:none;margin:2px 0 14px;padding:0}
 .steps button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;width:100%;border:0;background:none;text-align:start;padding:7px 10px;border-radius:6px;position:relative;line-height:1.35}
 .steps button:hover{background:var(--hover)}
-.steps b{display:block}
+.steps b{display:block}.textos{min-height:40px;margin:-8px 0 12px;padding:0 10px;border:0;background:none;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px}.textos:hover{color:var(--ink)}
 .steps em{font-style:normal;font-variant-numeric:lining-nums;font-weight:700;font-size:15px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);background:var(--bg);justify-self:center}
 .steps [aria-current] em{background:var(--c);color:var(--bg)}
 .steps [aria-current]{background:var(--hover)}
@@ -94,11 +94,11 @@ main{position:relative;height:100%;background:var(--sea);overflow:hidden}
 .bar{position:absolute;top:12px;left:12px;right:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;pointer-events:none}
 .bar>*{pointer-events:auto}
 .tabs{justify-self:start;max-width:100%;display:flex;background:var(--bg);border-radius:5px;border:1.5px solid var(--ink);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.tabs::-webkit-scrollbar{display:none}#rei{flex:none}
-.tabs button,#rei{white-space:nowrap;min-height:44px;background:none;padding:0 15px;font-weight:500}
-.tabs button{border:0;flex:none}.tabs :focus-visible{outline-offset:-4px}.tabs button:hover,#rei:hover{background:var(--hover)}
+.tabs button,#rei,#vuelta{white-space:nowrap;min-height:44px;background:none;padding:0 15px;font-weight:500}
+.tabs button{border:0;flex:none}.tabs :focus-visible{outline-offset:-4px}.tabs button:hover,#rei:hover,#vuelta:hover{background:var(--hover)}
 .tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 #razas{grid-column:1/-1;justify-self:start;display:flex;flex-wrap:wrap;gap:3px 16px;padding:6px 12px;background:var(--bg);border-radius:5px;border:1.5px solid var(--line);font-size:16px;line-height:1.3}.bar #razas{pointer-events:none}#razas:empty{display:none}#razas span{display:flex;align-items:center;gap:6px;white-space:nowrap}#razas div{display:flex;flex-wrap:wrap;gap:2px 9px;padding:0 7px;margin:0 -3px;background:var(--hover);border-radius:4px}#razas i{flex:none;width:16px;height:13px;border:2px solid var(--c);outline:1px solid light-dark(transparent,#55575c);border-radius:3px;background:color-mix(in srgb,var(--c) 22%,transparent)}
-#rei{background:var(--bg);border-radius:5px;border:1.5px solid var(--ink)}#rei[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#rei,#vuelta{background:var(--bg);border-radius:5px;border:1.5px solid var(--ink)}#vuelta{grid-column:1/-1;justify-self:start;font-weight:700}#rei[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 .zoom{position:absolute;right:12px;bottom:12px;display:grid;background:var(--bg);border-radius:5px;border:1.5px solid var(--ink);overflow:hidden}
 .zoom button{width:44px;height:44px;border:0;border-bottom:1px solid var(--line);background:none;font-size:22px;line-height:1;display:grid;place-items:center}
 .zoom button:last-child{border:0}.zoom button:hover{background:var(--hover)}.zoom svg{width:20px;height:20px}
@@ -140,7 +140,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .nav{grid-column:1}.find{display:none}#lupa{display:grid}
 .libros button{height:40px}
 #panel{padding:18px 16px 24px}.walk{top:-18px;padding:12px 0 8px;margin-top:0}
-.tabs button,#rei{padding:0 11px;font-size:16px}
+.tabs button,#rei,#vuelta{padding:0 11px;font-size:16px}
 .zoom,#card,#tira{bottom:24px}#card,#tira{padding:10px 14px;max-height:calc(100% - 92px)}#tira.corta{padding:8px 46px 8px 14px}
 }
 /* celular acostado: menú al costado, con encabezado de dos renglones */
@@ -154,8 +154,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sinmenu{--mini:clamp(320px,44vw,380px)}.sinmenu aside{top:8px;left:8px}.bar{top:8px;left:8px;right:8px}.sinmenu .bar{left:calc(var(--mini) + 16px)}
 .zoom{right:8px;bottom:8px}#card,#tira{left:8px;bottom:8px;width:min(340px,calc(100% - 68px));max-height:calc(100% - 71px);padding:10px 14px}#tira.corta{padding:6px 46px 6px 14px}
 }
-@media(max-width:480px){.bar{top:8px;left:8px;right:8px;gap:6px}.tabs button,#rei{padding:0 8px;font-size:15px}#razas{gap:2px 11px;padding:5px 9px;font-size:14.5px}#razas span{gap:5px}#razas i{width:14px;height:12px}.zoom{right:8px}#card,#tira{left:8px;width:calc(100% - 68px);font-size:16px}}
-@media(max-width:385px){.tabs button,#rei{padding:0 6px;font-size:14px}}
+@media(max-width:480px){.bar{top:8px;left:8px;right:8px;gap:6px}.tabs button,#rei,#vuelta{padding:0 8px;font-size:15px}#razas{gap:2px 11px;padding:5px 9px;font-size:14.5px}#razas span{gap:5px}#razas i{width:14px;height:12px}.zoom{right:8px}#card,#tira{left:8px;width:calc(100% - 68px);font-size:16px}}
+@media(max-width:385px){.tabs button,#rei,#vuelta{padding:0 6px;font-size:14px}}
 /* buscador flotante, para cuando el campo no está a la vista */
 .buscando .find{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;position:fixed;z-index:9;top:8px;left:8px;width:min(420px,calc(100% - 16px));padding:5px;background:var(--band);border-radius:6px;box-shadow:0 10px 30px #0005}
 .buscando #qx{display:grid;font-size:24px;line-height:1}.buscando #q{height:44px}.buscando #res{top:calc(100% + 4px);max-height:min(320px,calc(var(--alto,100vh) - 76px))}
@@ -167,16 +167,16 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 <h1>Mapas de Tolkien</h1>
 <button id="men" aria-label="Ocultar menú" title="Ocultar menú"><svg class="cierra" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4L4 10l6 6M16 4l-6 6 6 6"/></svg><svg class="abre" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="lado" d="M3 5h14M3 10h14M3 15h14"/><path class="hoja" d="M4 13l6-6 6 6"/></svg><span>Ocultar menú</span></button>
 <div class="libros" id="libros" role="group" aria-label="Elegir libro"></div>
-<div class="find"><input id="q" type="search" placeholder="Buscar un lugar" aria-label="Buscar un lugar" autocomplete="off"><button id="qx" aria-label="Cerrar el buscador">×</button><div id="res"></div></div>
+<div class="find"><input id="q" type="search" placeholder="Buscar un lugar o personaje" aria-label="Buscar un lugar o un personaje" autocomplete="off"><button id="qx" aria-label="Cerrar el buscador">×</button><div id="res"></div></div>
 <div class="nav"><button id="prev" aria-label="Capítulo anterior">‹</button><select id="cap" aria-label="Capítulo que estás leyendo"></select><button id="next" aria-label="Capítulo siguiente">›</button></div>
-<button id="lupa" aria-label="Buscar un lugar" title="Buscar un lugar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7L18 18"/></svg></button>
+<button id="lupa" aria-label="Buscar un lugar o un personaje" title="Buscar un lugar o un personaje"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7L18 18"/></svg></button>
 <svg id="borde" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"></svg>
 </header>
 <div id="panel" tabindex="-1"></div>
 </aside>
 <main>
 <svg id="map" tabindex="0" role="application" aria-label="Mapa. Flechas para moverte, más y menos para acercar o alejar."><g id="ter"></g><g id="rut"></g><g id="ov"></g></svg>
-<div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Elegir mapa" tabindex="-1"></div><button id="rei" aria-pressed="false" title="Quién gobernaba cada tierra en los capítulos 14 a 17">Reinos</button><div id="razas" role="group" aria-label="Qué raza es cada color"></div></div>
+<div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Elegir mapa" tabindex="-1"></div><button id="rei" aria-pressed="false" title="Quién gobierna cada tierra en este momento del libro">Reinos</button><button id="vuelta" hidden></button><div id="razas" role="group" aria-label="Qué raza es cada color"></div></div>
 <div id="card" hidden></div>
 <section id="tira" aria-label="Ruta paso a paso" hidden><div class="t" aria-live="polite"></div><div class="dos"><button data-mv="-1">Anterior</button><button data-mv="1">Siguiente</button></div><button class="x">×</button></section>
 <div class="zoom"><button id="zi" aria-label="Acercar">+</button><button id="zo" aria-label="Alejar">−</button><button id="zf" aria-label="Ver el mapa entero"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
@@ -186,6 +186,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 <script src="datos/tierra-media.js"></script>
 <script src="datos/hobbit.js"></script>
 <script src="datos/anillos.js"></script>
+<script src="datos/personajes.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),svg=$('#map'),ter=$('#ter'),rut=$('#rut'),ov=$('#ov'),panel=$('#panel'),card=$('#card'),sel=$('#cap');
@@ -198,17 +199,21 @@ const f1=n=>Math.round(n*10)/10;
 /* datos derivados */
 const LIBROS={s:{n:'Silmarillion',m:'ABCD'},h:{n:'El Hobbit',m:'MSRWE'},a:{n:'El Señor de los Anillos',m:'MSRLGNP'}};
 CAPS.forEach((c,i)=>{if(!c.b){c.b='s';c.num=i>0&&i<25?i:0;c.h=c.h||'cap-'+i;c.c=c.c||'Cap. '+i}const B=LIBROS[c.b];B.a??=i;B.z=i;c.p=c.p.split(' ').filter(id=>LUG[id]);
-  c.r.forEach((id,j)=>{const r=RUTAS[id];r.c=j%5;r.cap=i;r.s=r.s.map(([p,t,x,m,v])=>{const l=typeof p==='string'?LUG[r.m+p]:null;return{l,x:l?l.x:p[0],y:l?l.y:p[1],t,d:x,m:m||'',v:v||[]}})});
+  c.r.forEach((id,j)=>{const r=RUTAS[id];r.id=id;r.c=j%5;r.cap=i;r.s=r.s.map(([p,t,x,m,v,q])=>{const l=typeof p==='string'?LUG[r.m+p]:null;return{l,x:l?l.x:p[0],y:l?l.y:p[1],t,q:q||t,d:x,m:m||'',v:v||[]}})});
   new Set([...c.p,...c.r.flatMap(id=>RUTAS[id].s.map(s=>s.l&&s.l.id)).filter(Boolean)]).forEach(id=>{const L=LUG[id].caps;if(!L.includes(i))L.push(i)})});
+/* un capítulo se puede escribir con su número o con su dirección */
+const nro=h=>isNaN(h)?CAPS.findIndex(c=>c.h===h):+h;
+Object.values(LUG).forEach(l=>{if(l.desde)l.desde=nro(l.desde);l.mas=(LUEGO[l.id]||LUEGO[l.base]||[]).map(([h,...q])=>[nro(h),...q])});
 const igual={};Object.values(LUG).forEach(l=>{if(l.base)(igual[l.base]??=[]).push(l)});
 const TIPO={c:'Ciudad o fortaleza',f:'Vado, paso o entrada',m:'Monte',a:'Agua',l:'Lugar',r:'Región',g:'Cordillera',w:'Río',sea:'Mar'};
 
 /* reinos: de cada mapa, los que caen dentro, en sus coordenadas. b: libro · q: [último capítulo, quién gobierna] */
-const REINO={B:REINOS.map(([id,n,c,p])=>({b:'s',l:'B'+id,q:[[1e9,n]],c,p}))};
+const turnos=(q,cap)=>q.split(' ').map(t=>{const[n,h]=t.split(':');return[h?cap(h):1e9,n.replace(/_/g,' ')]});
+const REINO={B:REINOS.flatMap(([id,q,p])=>q.map(([c,t])=>({b:'s',l:'B'+id,c,p,q:turnos(t,Number)})))};
 for(const m of'MRLGNW'){const[vx,vy,e]=VISTA[m],M=MAPAS[m];REINO[m]=REINOS_TM.flatMap(([bs,id,q,c,p])=>{if(m==='N'&&id==='gondor'){id='ithilien';q='Gondor'}const P=p.map(([x,y])=>[(x-vx)*e,(y-vy)*e]),X=P.map(a=>a[0]),Y=P.map(a=>a[1]);if(Math.max(...X)<0||Math.min(...X)>M.w||Math.max(...Y)<0||Math.min(...Y)>M.h)return[];
-  return bs.split(' ').map(b=>({b,l:m+id,c,p:P,q:/:|_/.test(q)?q.split(' ').map(t=>{const[n,h]=t.split(':');return[h?CAPS.findIndex(a=>a.h===(b==='h'?'hobbit-':'anillos-')+h):1e9,n.replace(/_/g,' ')]}):[[1e9,q]]}))})}
+  return bs.split(' ').map(b=>({b,l:m+id,c,p:P,q:/:|_/.test(q)?turnos(q,h=>CAPS.findIndex(a=>a.h===(b==='h'?'hobbit-':'anillos-')+h)):[[1e9,q]]}))})}
 /* qué raza es cada color, en el orden en que se muestra: [color, nombre, grupo]. Los del mismo grupo van juntos en un recuadro */
-const RAZAS={s:[[0,'Fingolfin','Elfos noldor de'],[1,'Finarfin','Elfos noldor de'],[2,'Fëanor','Elfos noldor de'],[3,'Elfos sindar'],[4,'Elfos verdes'],[5,'Orcos de Morgoth']],
+const RAZAS={s:[[0,'Fingolfin','Elfos noldor de'],[1,'Finarfin','Elfos noldor de'],[2,'Fëanor','Elfos noldor de'],[3,'Elfos sindar'],[4,'Elfos verdes'],[6,'Hombres'],[5,q=>q.has('Orientales')?'Orcos y hombres de Morgoth':'Orcos de Morgoth']],
   h:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[2,q=>[q.has('Smaug')&&'Dragón',q.has('Nigromante')&&'Nigromante'].filter(Boolean).join(' y ')]],
   a:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[3,q=>q.has('Ents')?'Ents':'Mago'],[6,'Hombres de Rohan'],[2,q=>[...q].some(n=>n!=='Sauron')?'Orcos y hombres de Sauron':'Orcos de Sauron']]};
 /* las clases de elfos, para el menú */
@@ -279,8 +284,7 @@ function terreno(id){
   h+=tinta(una,'land')+tinta(costas.map(c=>pluma(c,4,r,'z')).join(''));
   (M.islas||[]).forEach(([d,p])=>h+=`<g data-desde="${d}" fill="var(--land)" stroke="var(--name)" stroke-width="2">${p.map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${f1(5+r()*5)}" ry="${f1(6+r()*6)}"/>`).join('')}</g>`);
   (M.extra||[]).forEach(([d,p])=>{const c=muestra(segs(p,1),6);h+=`<g data-desde="${d}">${tinta(suave(c),'land')+tinta(pluma(c,2.8,r,'z'))}</g>`});
-  if(id==='B')h+=`<clipPath id="tierra"><path d="${una}"/></clipPath><g id="reinos" clip-path="url(#tierra)">${REINOS.map(([,,c,p])=>{const s=segs(p,1),d=camino(s,1);return`<path d="${d}" fill="var(--k${c})" fill-opacity=".17" stroke="var(--k${c})" stroke-opacity=".16" stroke-width="16"/>${tinta(pluma(muestra(s,10),3.6,r,'z'),'k'+c)}`}).join('')}</g>`;
-  else if(REINO[id]){const r2=azar(id.charCodeAt(0)*31);h+=`<clipPath id="tierra"><path d="${una}"/></clipPath><g id="reinos" clip-path="url(#tierra)">${REINO[id].map(({c,p},i)=>{const s=segs(p,1),d=camino(s,1),X=p.map(a=>a[0]),Y=p.map(a=>a[1]),w=Math.min(16,.12*Math.min(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y)));return`<g data-r="${i}"><path d="${d}" fill="var(--k${c})" fill-opacity=".17" stroke="var(--k${c})" stroke-opacity=".16" stroke-width="${f1(w)}"/>${tinta(pluma(muestra(s,10),3.6,r2,'z'),'k'+c)}</g>`}).join('')}</g>`}
+  if(REINO[id]){const r2=azar(id.charCodeAt(0)*31);h+=`<clipPath id="tierra"><path d="${una}"/></clipPath><g id="reinos" clip-path="url(#tierra)">${REINO[id].map(({c,p},i)=>{const s=segs(p,1),d=camino(s,1),X=p.map(a=>a[0]),Y=p.map(a=>a[1]),w=Math.min(16,.12*Math.min(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y)));return`<g data-r="${i}"><path d="${d}" fill="var(--k${c})" fill-opacity=".17" stroke="var(--k${c})" stroke-opacity=".16" stroke-width="${f1(w)}"/>${tinta(pluma(muestra(s,10),3.6,r2,'z'),'k'+c)}</g>`}).join('')}</g>`}
   (M.sierra||[]).forEach(([a,w,p])=>{if(!w)return;const R=w*.9+a*.55,c=muestra(segs(p),R*.8);c.forEach(([x,y])=>h+=aguada(mancha(x+(r()-.5)*R*.5,y+a*.15+(r()-.5)*R*.4,R*(.7+r()*.5)),.055))});
   (M.bosque||[]).forEach(([p,s,pino])=>{let copas='',sombra='',x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;p.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
     for(let y=y0+s*.7,f=0;y<y1;y+=s*.86,f++)for(let x=x0+(f%2)*s/2;x<x1;x+=s){const a=x+(r()-.5)*s*.5,b=y+(r()-.5)*s*.4;if(!dentro(a,b,p)||!dentro(a,b-s*.5,p))continue;if(a<-FUERA||a>M.w+FUERA||b<-FUERA||b>M.h+FUERA)continue;const t=(pino?pinar:arbol)(a,b,s*(.85+r()*.3));copas+=t[0];sombra+=t[1]}
@@ -305,19 +309,28 @@ function terreno(id){
  $('#borde').innerHTML=`<path d="${d}"/>`}
 
 /* estado */
-const E={libro:'',cap:14,mapa:'',ruta:null,paso:-1,foco:null,rei:false,fijo:'',tira:true},V={k:1,x:0,y:0};let W=800,H=700,anim=0;
+const E={libro:'',cap:14,mapa:'',ruta:null,paso:-1,foco:null,rei:false,fijo:'',tira:true,visto:{},textos:lee('mapas-textos')==='1',vuelve:null},V={k:1,x:0,y:0};let W=800,H=700,anim=0;
 /* último encuadre pedido, para rehacerlo si cambia el tamaño del mapa. Queda en null cuando se mueve a mano */
 let marco=null;
 const ctx=document.createElement('canvas').getContext('2d'),anchoC={};
 const ancho=(t,f)=>anchoC[f+t]??(ctx.font=f,anchoC[f+t]=ctx.measureText(t).width);
+/* hasta qué capítulo llega la lectura. Desde una ficha se puede saltar a uno anterior sin perder el lugar: ahí queda guardado en vuelve */
+const tope=()=>E.vuelve??E.cap;
+/* un paso se cuenta cuando se llega a él, o si es de un capítulo ya leído */
+const leido=(r,i)=>r.cap<tope()||E.textos||i<=(E.visto[r.id]??-1);
+const mapaListo=m=>!(MAPAS[m].desde>tope());
 const nombre=l=>l.muda&&E.cap>=l.muda[0]?l.muda[1]:l.n;
 const visible=l=>l.m===E.mapa&&!(l.desde>E.cap)&&(!l.solo||l.caps.includes(E.cap)||E.foco===l);
+/* lo que se puede encontrar: nada de mapas, lugares o escondites que la lectura todavía no nombró */
+const conocido=l=>mapaListo(l.m)&&!(l.desde>tope())&&(!(l.solo||l.p===4)||l.caps.some(c=>c<=tope()&&CAPS[c].b===E.libro));
+const otros=l=>[l.muda&&E.cap>=l.muda[0]?'antes '+l.n:'',l.o,...l.mas.map(([c,,o])=>c<=E.cap&&o)].filter(Boolean).join(', ');
+const dice=l=>[l.d,...l.mas.map(([c,t])=>c<=E.cap&&t)].filter(Boolean).join(' ');
 
 /* quién gobierna en este capítulo, o nada si el reino es de otro libro o de otro momento */
 const quien=r=>{const q=r.b===E.libro&&r.q.find(q=>E.cap<=q[0]);return q&&q[1]!=='-'?q[1]:''};
 const reinoDe=l=>{const r=E.rei&&(REINO[E.mapa]||[]).find(r=>r.l===l.id&&quien(r));return r?[l.id,quien(r),r.c]:null};
-/* el botón aparece si el mapa tiene algún reino para mostrar en este libro */
-const hayReinos=id=>(REINO[id]||[]).some(r=>r.b===E.libro&&LUG[r.l]);
+/* el botón aparece si el mapa tiene algún reino para mostrar en este capítulo */
+const hayReinos=id=>(REINO[id]||[]).some(r=>quien(r)&&LUG[r.l]);
 
 function pone(){const t=`translate(${f1(V.x)} ${f1(V.y)})`;ter.setAttribute('transform',t+` scale(${V.k})`);rut.setAttribute('transform',t+` scale(${V.k})`);ov.setAttribute('transform',t)}
 function limita(){const M=MAPAS[E.mapa],mx=W*.4,my=H*.4;V.x=Math.min(W-mx,Math.max(mx-M.w*V.k,V.x));V.y=Math.min(H-my,Math.max(my-M.h*V.k,V.y))}
@@ -332,7 +345,7 @@ function etiqueta(){
   if(R){R.s.forEach((s,i)=>{if(s.l)enRuta.add(s.l);const g=[...grupo.values()].find(g=>Math.hypot(g.x-s.x*k,g.y-s.y*k)<15);if(g){g.n.push(i);if(s.l)g.l=s.l}else grupo.set(i,{x:s.x*k,y:s.y*k,n:[i],l:s.l})});
     for(const g of grupo.values()){g.w=g.n.length>1?14+g.n.map(i=>String(i+1)).join('·').length*7:24;cajas.push([g.x-g.w/2-1,g.y-13,g.x+g.w/2+1,g.y+13])}}
   const flechas=R?R.tr.map((s,i)=>{const T=s[Math.floor(s.length/2)],largo=Math.hypot(R.s[i+1].x-R.s[i].x,R.s[i+1].y-R.s[i].y)*k;if(largo<46||(E.paso>=0&&i>=E.paso))return null;const u=s.length%2?.5:0,b=t=>[0,1].map(j=>(1-t)**3*T[0][j]+3*(1-t)**2*t*T[1][j]+3*(1-t)*t*t*T[2][j]+t**3*T[3][j]),a=b(u),d=b(u+.06),g=Math.atan2(d[1]-a[1],d[0]-a[0])*180/Math.PI;const q=[a[0]*k,a[1]*k];cajas.push([q[0]-8,q[1]-7,q[0]+8,q[1]+7]);return[q,g]}):[];
-  const pasoL=R&&E.paso>=0?R.s[E.paso].l:null,val=l=>l===E.foco?0:l===pasoL?1:enRuta.has(l)?2:E.mapa!=='B'&&reinoDe(l)?2.5:cap.p.includes(l.id)?3:l.p*2+(l.t==='r'?2:3);
+  const pasoL=R&&E.paso>=0?R.s[E.paso].l:null,val=l=>l===E.foco?0:l===pasoL?1:enRuta.has(l)?2:reinoDe(l)?2.5:cap.p.includes(l.id)?3:l.p*2+(l.t==='r'?2:3);
   const lista=Object.values(LUG).filter(visible).map(l=>[val(l),l]).filter(([v,l])=>v<4||l.p===1||(l.p===2&&k>.5)||(l.p===3&&k>.95)||reinoDe(l)).map(([v,l])=>[v,l,v>3.5&&reinoDe(l)?3.5:v]).sort((a,b)=>a[2]-b[2]);
   const m=[];
   for(const[v,l]of lista){
@@ -382,8 +395,8 @@ function va(k,x,y,ya){cancelAnimationFrame(anim);const a={...V},t0=performance.n
 const chica=()=>W<620||H<420;
 /* lo que tapa un cartel apoyado abajo a la izquierda: se descuenta de abajo o del costado, según qué deje más mapa */
 const tapado=c=>{const w=c.offsetWidth&&c.offsetLeft+c.offsetWidth+8,h=c.offsetWidth&&H-c.offsetTop+8;return(H-h)*W>=(W-w)*H?[0,h]:[w,0]};
-/* hasta dónde llega por arriba la referencia de razas */
-const techo=()=>{const e=$('#razas');return e.offsetHeight&&e.getBoundingClientRect().bottom-svg.getBoundingClientRect().top+18};
+/* hasta dónde llegan por arriba la referencia de razas y el botón para volver */
+const techo=()=>Math.max(...['#razas','#vuelta'].map(i=>$(i)).map(e=>e.offsetHeight&&e.getBoundingClientRect().bottom-svg.getBoundingClientRect().top+18));
 function encuadra(pts,ya,kmax=1.7){marco=y=>encuadra(pts,y,kmax);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
   const[izq,pie]=tapado(cinta),mg=Math.min(90,W*.13),arr=Math.max(Math.min(78,H*(chica()?.25:.2)),techo()),ab=Math.max(Math.min(60,H*.14),pie&&pie+14),k=Math.max(kmin(Math.max(0,techo())),Math.min(kmax,(W-izq-2*mg)/Math.max(60,x1-x0),(H-arr-ab)/Math.max(60,y1-y0)));va(k,izq+(W-izq)/2-(x0+x1)/2*k,arr+(H-arr-ab)/2-(y0+y1)/2*k,ya)}
 const entero=ya=>{marco=entero;const M=MAPAS[E.mapa],t=Math.max(0,techo()-10),k=Math.min(W/M.w,(H-t)/M.h);va(k,(W-M.w*k)/2,t+(H-t-M.h*k)/2,ya)};
@@ -393,29 +406,48 @@ const detras=l=>chica()&&V.y+l.y*V.k>card.offsetTop-16&&V.x+l.x*V.k<card.offsetL
 const zoom=(f,cx=W/2,cy=H/2,ya)=>{marco=null;const k=Math.max(Math.min(V.k,kmin()),Math.min(5,V.k*f)),q=k/V.k;va(k,cx-(cx-V.x)*q,cy-(cy-V.y)*q,ya)};
 
 /* cambios de estado */
-function ponMapa(id){if(E.mapa===id)return false;E.mapa=id;ter.innerHTML=terreno(id);desde();document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.m===id;b.setAttribute('aria-pressed',on);if(on)$('#tabs').scrollLeft=b.offsetLeft-($('#tabs').clientWidth-b.offsetWidth)/2});$('#rei').hidden=!hayReinos(id);$('#rei').title=id==='B'?'Quién gobernaba cada tierra en los capítulos 14 a 17':'Quién gobierna cada tierra en este momento del libro';return true}
-function desde(){ter.querySelectorAll('[data-desde]').forEach(e=>e.style.display=+e.dataset.desde>E.cap?'none':'');const g=$('#reinos');if(g){g.style.display=E.rei?'':'none';g.querySelectorAll('[data-r]').forEach(e=>e.style.display=quien(REINO[E.mapa][e.dataset.r])?'':'none')}leyenda()}
+function ponMapa(id){if(E.mapa===id)return false;E.mapa=id;ter.innerHTML=terreno(id);desde();document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.m===id;b.setAttribute('aria-pressed',on);if(on)$('#tabs').scrollLeft=b.offsetLeft-($('#tabs').clientWidth-b.offsetWidth)/2});return true}
+function desde(){$('#rei').hidden=!hayReinos(E.mapa);ter.querySelectorAll('[data-desde]').forEach(e=>e.style.display=+e.dataset.desde>E.cap?'none':'');const g=$('#reinos');if(g){g.style.display=E.rei?'':'none';g.querySelectorAll('[data-r]').forEach(e=>e.style.display=quien(REINO[E.mapa][e.dataset.r])?'':'none')}leyenda()}
 function ponRuta(id,ya){if(E.ruta===id&&CAPS[E.cap].rei){E.ruta=null;E.paso=-1;dibujaRutas();lado();entero();return}E.ruta=id;E.paso=-1;cierra();const r=RUTAS[id];const nuevo=ponMapa(r.m);dibujaRutas();lado();encuadra(r.pts,ya||nuevo,r.k)}
-function ponPaso(i){const r=RUTAS[E.ruta];if(i<0||i>=r.s.length)return;E.paso=i;E.tira=true;cierra();const nuevo=ponMapa(r.m);dibujaRutas();lado();const s=r.s[i],K=Math.max(1.5,r.k||0),p=i?r.tr[i-1].flatMap(q=>[q[0],q[3]]):[[s.x-180/K,s.y-135/K],[s.x+180/K,s.y+135/K]];encuadra(p,nuevo,K);const b=panel.querySelector('[aria-current]');if(b)b.scrollIntoView({block:'nearest'})}
+/* la ruta que sigue en el capítulo, cuando la elegida ya se recorrió */
+const otraRuta=()=>{const L=CAPS[E.cap].r;return E.ruta&&E.paso>=RUTAS[E.ruta].s.length-1?L[L.indexOf(E.ruta)+1]:undefined};
+const avanza=d=>{const o=d>0&&otraRuta();if(o)ponRuta(o);else ponPaso(E.paso+d)};
+function ponPaso(i){const r=RUTAS[E.ruta];if(i<0||i>=r.s.length)return;E.paso=i;E.visto[r.id]=Math.max(i,E.visto[r.id]??-1);E.tira=true;cierra();const nuevo=ponMapa(r.m);dibujaRutas();lado();const s=r.s[i],K=Math.max(1.5,r.k||0),p=i?r.tr[i-1].flatMap(q=>[q[0],q[3]]):[[s.x-180/K,s.y-135/K],[s.x+180/K,s.y+135/K]];encuadra(p,nuevo,K);const b=panel.querySelector('[aria-current]');if(b)b.scrollIntoView({block:'nearest'})}
 function ponLibro(b){if(E.libro===b)return;E.libro=b;const B=LIBROS[b],L=CAPS.slice(B.a,B.z+1),op=c=>`<option value="${CAPS.indexOf(c)}">${c.num?c.num+'. ':''}${c.t}</option>`;guarda('mapas-libro',b);
   document.querySelectorAll('#libros button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b));
   sel.innerHTML=b==='a'?[...new Set(L.map(c=>c.g))].map(g=>`<optgroup label="${g}">${L.filter(c=>c.g===g).map(op).join('')}</optgroup>`).join(''):L.map(op).join('');
   $('#tabs').innerHTML=[...B.m].map(k=>`<button data-m="${k}" aria-pressed="false">${MAPAS[k].n}</button>`).join('');E.mapa=''}
 const ultimo=b=>{if(b==='s'){const g=parseInt(lee('silm-cap'),10);return g>=0&&g<=LIBROS.s.z?g:14}const i=CAPS.findIndex(c=>c.b===b&&c.h===lee('mapas-cap-'+b));return i<0?LIBROS[b].a:i};
-function ponCap(i,ya,ancla=true){const c=CAPS[i];ponLibro(c.b);E.cap=i;sel.value=i;$('#prev').disabled=i===LIBROS[c.b].a;$('#next').disabled=i===LIBROS[c.b].z;if(c.b==='s')guarda('silm-cap',i);else guarda('mapas-cap-'+c.b,c.h);if(ancla&&location.hash!=='#'+c.h)history.replaceState(null,'','#'+c.h);
+function ponCap(i,ya,ancla=true,salto=false){const c=CAPS[i];E.vuelve=salto?tope():null;ponLibro(c.b);E.cap=i;sel.value=i;$('#prev').disabled=i===LIBROS[c.b].a;$('#next').disabled=i===LIBROS[c.b].z;
+  if(!salto){if(c.b==='s')guarda('silm-cap',i);else guarda('mapas-cap-'+c.b,c.h);if(ancla&&location.hash!=='#'+c.h)history.replaceState(null,'','#'+c.h)}
+  const v=$('#vuelta');v.hidden=!salto;if(salto)v.textContent='‹ Volver a '+CAPS[E.vuelve].c;document.querySelectorAll('#tabs button').forEach(b=>b.hidden=!mapaListo(b.dataset.m));
   E.rei=!!c.rei||E.fijo===c.b;$('#rei').setAttribute('aria-pressed',E.rei);E.ruta=c.rei?null:c.r[0]||null;E.paso=-1;cierra();panel.scrollTop=0;
   const m=c.r.length&&!c.rei?RUTAS[c.r[0]].m:c.m,nuevo=ponMapa(m);desde();dibujaRutas();lado();
   vista(ya||nuevo)}
+/* ir a otro capítulo desde una ficha. Si es anterior, la lectura queda donde estaba */
+function salta(i,ruta){if(i!==E.cap)ponCap(i,false,true,i<tope());if(ruta&&ruta!==E.ruta)ponRuta(ruta)}
 /* encuadre inicial del capítulo: su primera ruta, todas si conviene verlas juntas, o sus lugares si no hay viaje */
 function vista(ya){const c=CAPS[E.cap],r=RUTAS[c.r[0]];if(c.rei)return entero(ya);if(r)return encuadra(c.todo?c.r.map(i=>RUTAS[i]).filter(q=>q.m===r.m).flatMap(q=>q.pts):r.pts,ya,r.k);
   const L=c.b==='s'?[]:c.p.map(i=>LUG[i]).filter(l=>l.m===c.m);if(L.length)encuadra(L.map(l=>[l.x,l.y]),ya,1.4);else entero(ya)}
 /* qué elfos viven ahí, si es un reino de elfos en este libro */
 const elfos=l=>{const e=E.libro!=='s'&&ELFOS_TM.find(([b,id])=>id===l.base&&b.split(' ').includes(E.libro));return e?`<p>${e[2]}</p>`:''};
-function lugar(id,mueve){const l=LUG[id];if(!l)return;if(l.desde>E.cap)ponCap(l.desde);E.foco=l;const nuevo=ponMapa(l.m);if(nuevo)dibujaRutas();
-  const caps=l.caps.filter(c=>CAPS[c].b===E.libro),mas=(igual[l.base]||[]).filter(x=>x!==l&&LIBROS[E.libro].m.includes(x.m));
-  const otros=[l.muda&&E.cap>=l.muda[0]?'antes '+l.n:'',l.o].filter(Boolean).join(', ');
-  card.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>${nombre(l)}</h4><p class="s">${TIPO[l.t]}${otros?' · '+otros:''}</p><p>${l.d}</p>${elfos(l)}${caps.length?`<p class="s" style="margin-top:8px">Aparece en las rutas o lugares de:</p><div class="chips">${caps.map(c=>`<button data-cap="${c}" title="${CAPS[c].t}">${CAPS[c].c}</button>`).join('')}</div>`:''}${mas.length?`<p class="s" style="margin-top:8px">También está en otros mapas:</p><div class="chips">${mas.map(x=>`<button data-l="${x.id}">${MAPAS[x.m].n}</button>`).join('')}</div>`:''}`;
+function lugar(id,mueve){const l=LUG[id];if(!l||!conocido(l))return;if(l.desde>E.cap)ponCap(tope());E.foco=l;const nuevo=ponMapa(l.m);if(nuevo)dibujaRutas();
+  const caps=l.caps.filter(c=>CAPS[c].b===E.libro&&c<=tope()),mas=(igual[l.base]||[]).filter(x=>x!==l&&LIBROS[E.libro].m.includes(x.m)&&conocido(x)),alias=otros(l);
+  card.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>${nombre(l)}</h4><p class="s">${TIPO[l.t]}${alias?' · '+alias:''}</p><p>${dice(l)}</p>${elfos(l)}${caps.length?`<p class="s" style="margin-top:8px">Aparece en las rutas o lugares de:</p><div class="chips">${caps.map(c=>`<button data-cap="${c}" title="${CAPS[c].t}">${CAPS[c].c}</button>`).join('')}</div>`:''}${mas.length?`<p class="s" style="margin-top:8px">También está en otros mapas:</p><div class="chips">${mas.map(x=>`<button data-l="${x.id}">${MAPAS[x.m].n}</button>`).join('')}</div>`:''}`;
   card.hidden=false;card.scrollTop=0;if(mueve)centra(l,Math.max(V.k,Math.min(1.1,kmin()*2.2)),nuevo);else if(detras(l))centra(l,V.k);else etiqueta()}
+/* personajes: los nombres que ya se conocen, y dónde aparecen hasta donde llega la lectura */
+const GEN=Object.fromEntries(Object.entries(GENTE).map(([b,t])=>[b,t.trim().split('\n').map(f=>f.split('|').map(q=>{const[,n,d,h]=q.match(/^([^@~]+)(?:@([^~]+))?(?:~(.+))?$/);return{n,d:d?nro(d):0,h:h?nro(h):1e9}}))]));
+const letra=/\p{L}/u,nombra=(t,n)=>{for(let i=-1;(i=t.indexOf(n,i+1))>=0;)if(!letra.test(t[i-1]||'')&&!letra.test(t[i+n.length]||'')&&!t.slice(0,i).endsWith('hijos de '))return true;return false};
+const nombres=p=>p.filter(q=>q.d<=tope()&&q.h>=tope()).map(q=>q.n);
+function apariciones(p){const N=nombres(p),hay=t=>N.some(n=>nombra(t,n)),o=[];
+  for(let i=tope();i>=LIBROS[E.libro].a;i--){const c=CAPS[i],R=c.r.map(id=>RUTAS[id]).filter(r=>hay([r.n,...r.s.map((s,j)=>leido(r,j)?s.t+'. '+s.d:'')].join('. ')));
+    R.forEach(r=>o.push([i,r]));if(!R.length&&hay(c.t+'. '+c.d))o.push([i])}return o}
+const gobierna=p=>{const N=nombres(p),v=new Map();for(const m of LIBROS[E.libro].m)if(mapaListo(m))for(const r of REINO[m]||[]){const l=LUG[r.l],w=quien(r);if(l&&w&&N.some(n=>nombra(w,n))&&(!v.has(l.base||l.id)||m===E.mapa))v.set(l.base||l.id,l)}return[...v.values()]};
+/* los pasos sin leer del capítulo abierto no se cuentan. Si ahí está su primera aparición, hay que escribir el nombre entero */
+const pendientes=()=>CAPS[tope()].r.flatMap(id=>RUTAS[id].s.filter((s,j)=>!leido(RUTAS[id],j)).map(s=>s.t+'. '+s.d));
+function persona(i){const p=GEN[E.libro][i],[n,...mas]=nombres(p),A=apariciones(p),G=gobierna(p);E.foco=null;
+  card.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>${n}</h4><p class="s">Personaje${mas.length?' · también '+mas.join(', '):''}</p>${G.length?`<p class="s" style="margin-top:8px">Gobierna en este momento:</p><div class="chips">${G.map(l=>`<button data-l="${l.id}">${nombre(l)}</button>`).join('')}</div>`:''}${A.length?`<p class="s" style="margin-top:8px">Aparece en:</p><div class="chips">${A.map(([c,r])=>`<button data-cap="${c}"${r?` data-ruta="${r.id}"`:''}>${CAPS[c].c}: ${r?r.n:CAPS[c].t}</button>`).join('')}</div>`:''}${pendientes().length?'<p class="s" style="margin-top:8px">No cuenta los pasos que todavía no abriste en este capítulo.</p>':''}`;
+  card.hidden=false;card.scrollTop=0;etiqueta()}
 function cierra(){if(card.hidden)return;card.hidden=true;E.foco=null}
 
 /* panel */
@@ -425,26 +457,30 @@ const fuente=c=>(c.b==='s'?`Beleriand sigue como guía el ${wiki('Sketch_Map_of_
 /* con los reinos a la vista, qué raza es cada color */
 function leyenda(){const v=E.rei&&hayReinos(E.mapa)?REINO[E.mapa].filter(quien):[],e=$('#pueblos'),hay=c=>v.some(r=>r.c===c);let g='';
   $('#razas').innerHTML=RAZAS[E.libro].filter(([c])=>hay(c)).map(([c,n,gr])=>{const pre=(g&&gr!==g?'</div>':'')+(gr&&gr!==g?`<div><b>${gr}</b>`:'');g=gr;return`${pre}<span><i style="--c:var(--k${c})"></i>${typeof n==='string'?n:n(new Set(v.filter(r=>r.c===c).map(quien)))}</span>`}).join('')+(g?'</div>':'');
-  if(e)e.innerHTML=(E.libro!=='s'&&v.length?['Los límites de los reinos son aproximados.']:[]).concat(Object.entries(ELFOS[E.libro]).filter(([c])=>hay(+c)).map(q=>q[1])).map(t=>`<span>${t}</span>`).join('')}
+  if(e)e.innerHTML=(v.length?['Los límites de los reinos son aproximados.']:[]).concat(Object.entries(ELFOS[E.libro]).filter(([c])=>hay(+c)).map(q=>q[1])).map(t=>`<span>${t}</span>`).join('')}
 function lado(){tira();const c=CAPS[E.cap];
-  const pasos=(id,r)=>`<div class="walk" style="--c:var(--r${r.c})"><button data-mv="-1" ${E.paso<1?'disabled':''}>Anterior</button><button data-mv="1" ${E.paso>=r.s.length-1?'disabled':''}>${E.paso<0?'Seguir paso a paso':'Siguiente'}</button></div><ol class="steps" style="--c:var(--r${r.c})">${r.s.map((s,i)=>`<li><button data-paso="${i}" ${i===E.paso?'aria-current="step"':''}><em>${i+1}</em><span><b>${s.t}</b>${s.d}</span></button></li>`).join('')}</ol>`;
+  const pasos=(id,r)=>`<div class="walk" style="--c:var(--r${r.c})"><button data-mv="-1" ${E.paso<1?'disabled':''}>Anterior</button><button data-mv="1" ${E.paso>=r.s.length-1&&!otraRuta()?'disabled':''}>${E.paso<0?'Seguir paso a paso':otraRuta()?'Ruta siguiente':'Siguiente'}</button></div><ol class="steps" style="--c:var(--r${r.c})">${r.s.map((s,i)=>`<li><button data-paso="${i}" ${i===E.paso?'aria-current="step"':''}><em>${i+1}</em><span><b>${leido(r,i)?s.t:s.q}</b>${leido(r,i)?s.d:''}</span></button></li>`).join('')}</ol>${r.cap===tope()&&(E.textos||r.s.some((s,i)=>!leido(r,i)))?`<button class="textos">${E.textos?'Mostrar los textos de a uno':'Mostrar todos los textos'}</button>`:''}`;
   panel.innerHTML=`${c.b==='a'&&c.num?`<p class="de">${c.g}, capítulo ${c.num}</p>`:''}<h2>${c.t}</h2><p>${c.d}</p><div id="pueblos"></div>`+
    (c.r.length?`<h3>${c.r.length>1?'Rutas del capítulo':'Ruta del capítulo'}</h3>`+c.r.map(id=>{const r=RUTAS[id],ab=id===E.ruta;return`<button class="rt" data-ruta="${id}" aria-expanded="${ab}" style="--c:var(--r${r.c})"><i></i><span>${r.n}${r.m!==c.m?`<small>En el mapa de ${MAPAS[r.m].n}</small>`:''}</span></button>${ab?pasos(id,r):''}`}).join(''):'')+
    `<h3>Lugares para ubicar</h3><div class="chips">${c.p.map(id=>`<button data-l="${id}">${nombre(LUG[id])}</button>`).join('')}</div>
    <footer><div class="key"><span><svg viewBox="0 0 44 8"><path d="M2 4H42" stroke="currentColor" stroke-width="3"/></svg>Por tierra</span><span><svg viewBox="0 0 44 8"><path d="M2 4H42" stroke="currentColor" stroke-width="3" stroke-dasharray="9 6"/></svg>${c.b==='s'?'Por mar':'Por agua'}</span><span><svg viewBox="0 0 44 8"><path d="M2 4H42" stroke="currentColor" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/></svg>${c.rei?'Recorrido del texto':c.pun||'Por el aire'}</span></div>
-   Los pasos cuentan lo que pasa en el capítulo elegido, no en los siguientes. El libro da los puntos del camino; las líneas entre ellos son aproximadas.${c.m==='A'?' Tolkien no publicó un mapa de Arda en esta época: las posiciones de Aman y del este son una interpretación del texto.':''}<br><br>Mapas hechos para lectura personal, sin relación con el Tolkien Estate. ${fuente(c)}</footer>`;leyenda()}
+   Los pasos cuentan lo que pasa en el capítulo elegido, no en los siguientes. El libro da los puntos del camino. Las líneas entre ellos son aproximadas.${c.m==='A'?' Tolkien no publicó un mapa de Arda en esta época: las posiciones de Aman y del este son una interpretación del texto.':''}<br><br>Mapas hechos para lectura personal, sin relación con el Tolkien Estate. ${fuente(c)}</footer>`;leyenda()}
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.ruta)ponRuta(d.ruta);else if(d.paso)ponPaso(+d.paso);else if(d.mv){ponPaso(E.paso+ +d.mv);const n=panel.querySelector(`[data-mv="${d.mv}"]`);if(n)n.focus({preventScroll:true})}else if(d.l)lugar(d.l,true)});
-card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cap)ponCap(+b.dataset.cap);else if(b.dataset.l)lugar(b.dataset.l,true);else{cierra();etiqueta()}});
+  /* el panel se vuelve a dibujar entero: el foco sigue en el botón que se tocó, para el teclado y los lectores de pantalla */
+  const foco=(...L)=>{const n=L.map(s=>panel.querySelector(s)).find(Boolean);if(n)n.focus({preventScroll:true})};
+  if(d.ruta){ponRuta(d.ruta);foco(`[data-ruta="${d.ruta}"]`)}else if(d.paso){ponPaso(+d.paso);foco(`[data-paso="${d.paso}"]`)}
+  else if(d.mv){const otra=d.mv>0&&otraRuta();avanza(+d.mv);foco(`[data-mv="${d.mv}"]:enabled`,'.walk button:enabled');if(otra)panel.querySelector(`[data-ruta="${otra}"]`).scrollIntoView({block:'start'})}
+  else if(b.classList.contains('textos')){E.textos=!E.textos;guarda('mapas-textos',E.textos?1:0);lado();foco('.textos')}else if(d.l)lugar(d.l,true)});
+card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cap)salta(+b.dataset.cap,b.dataset.ruta);else if(b.dataset.l)lugar(b.dataset.l,true);else{cierra();etiqueta()}});
 
 
 /* tira: con el menú oculto, la ruta elegida se sigue desde el mapa */
 function tira(){const r=E.ruta&&RUTAS[E.ruta];cinta.hidden=!(r&&E.tira&&cuerpo.classList.contains('sinmenu'));if(cinta.hidden)return;
   const s=r.s[E.paso],[ant,sig]=cinta.querySelectorAll('.dos button'),x=cinta.querySelector('.x');cinta.classList.toggle('corta',!s);cinta.style.setProperty('--c',`var(--r${r.c})`);
   cinta.querySelector('.t').innerHTML=`<p class="s"><i></i><span>${r.n}${s?`, paso ${E.paso+1} de ${r.s.length}`:''}</span></p>`+(s?`<h4>${s.t}</h4><p>${s.d}</p>`:'');
-  ant.disabled=E.paso<1;sig.disabled=E.paso>=r.s.length-1;sig.textContent=s?'Siguiente':'Paso a paso';x.title=s?'Volver a la ruta entera':'Quitar este cartel';x.setAttribute('aria-label',x.title)}
+  ant.disabled=E.paso<1;sig.disabled=E.paso>=r.s.length-1&&!otraRuta();sig.textContent=!s?'Paso a paso':otraRuta()?'Ruta siguiente':'Siguiente';x.title=s?'Volver a la ruta entera':'Quitar este cartel';x.setAttribute('aria-label',x.title)}
 cinta.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.mv){ponPaso(E.paso+ +b.dataset.mv);if(b.disabled||!b.offsetWidth)cinta.querySelector('.dos button:enabled').focus({preventScroll:true})}
+  if(b.dataset.mv){avanza(+b.dataset.mv);if(b.disabled||!b.offsetWidth)cinta.querySelector('.dos button:enabled').focus({preventScroll:true})}
   else if(E.paso>=0){const r=RUTAS[E.ruta];E.paso=-1;ponMapa(r.m);dibujaRutas();lado();encuadra(r.pts,false,r.k)}
   else{E.tira=false;tira();svg.focus({preventScroll:true});if(marco)marco()}});
 
@@ -472,18 +508,21 @@ $('#libros').addEventListener('click',e=>{const b=e.target.closest('button');if(
 sel.addEventListener('change',()=>ponCap(+sel.value));
 $('#prev').addEventListener('click',()=>ponCap(Math.max(LIBROS[E.libro].a,E.cap-1)));$('#next').addEventListener('click',()=>ponCap(Math.min(LIBROS[E.libro].z,E.cap+1)));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cierra();ponMapa(b.dataset.m);dibujaRutas();entero(true)});
-$('#rei').addEventListener('click',e=>{E.rei=!E.rei;e.currentTarget.setAttribute('aria-pressed',E.rei);if(E.libro!=='s')E.fijo=E.rei?E.libro:'';desde();marco?marco():etiqueta()});
+$('#rei').addEventListener('click',e=>{E.rei=!E.rei;e.currentTarget.setAttribute('aria-pressed',E.rei);E.fijo=E.rei?E.libro:'';desde();marco?marco():etiqueta()});
+$('#vuelta').addEventListener('click',()=>{ponCap(tope());svg.focus({preventScroll:true})});
 $('#zi').addEventListener('click',()=>zoom(1.5));$('#zo').addEventListener('click',()=>zoom(1/1.5));$('#zf').addEventListener('click',()=>entero());
 
 /* buscador */
 const q=$('#q'),res=$('#res'),llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const indice=Object.values(LUG).map(l=>[llano([l.n,l.o,l.muda?l.muda[1]:''].join(' ')),l]);
 function busca(){const t=llano(q.value.trim());if(!t){res.innerHTML='';return}
   const B=LIBROS[E.libro].m,prefiere=l=>l.m===E.mapa?0:l.m===CAPS[E.cap].m?1:2+B.indexOf(l.m);
-  const r=indice.filter(([s,l])=>s.includes(t)&&B.includes(l.m)&&!(l.desde>E.cap)&&!(igual[l.base]||[]).some(x=>x!==l&&B.includes(x.m)&&prefiere(x)<prefiere(l))).sort((a,b)=>(b[0].startsWith(t)-a[0].startsWith(t))||a[1].p-b[1].p).slice(0,12);
-  res.innerHTML=r.map(([,l])=>`<button data-l="${l.id}">${nombre(l)}<span>${MAPAS[l.m].n}</span></button>`).join('')||'<p>No hay ningún lugar con ese nombre en los mapas de este libro. Probá con una parte del nombre.</p>'}
+  const r=Object.values(LUG).filter(l=>B.includes(l.m)&&conocido(l)).map(l=>[llano(nombre(l)+' '+otros(l)),l]).filter(([s,l])=>s.includes(t)&&!(igual[l.base]||[]).some(x=>x!==l&&B.includes(x.m)&&conocido(x)&&prefiere(x)<prefiere(l))).sort((a,b)=>(b[0].startsWith(t)-a[0].startsWith(t))||a[1].p-b[1].p).slice(0,12)
+    .map(([s,l])=>[s.startsWith(t),`<button data-l="${l.id}">${nombre(l)}<span>${MAPAS[l.m].n}</span></button>`]);
+  const g=GEN[E.libro].map((p,i)=>[nombres(p),p,i]).filter(([N,p])=>N.some(n=>llano(n).includes(t))&&(apariciones(p).length||gobierna(p).length||(N.some(n=>llano(n)===t)&&pendientes().some(x=>N.some(n=>nombra(x,n))))))
+    .map(([N,,i])=>[N.some(n=>llano(n).startsWith(t)),`<button data-g="${i}">${N[0]}<span>Personaje</span></button>`]);
+  res.innerHTML=[...g,...r].sort((a,b)=>b[0]-a[0]).slice(0,14).map(a=>a[1]).join('')||'<p>No hay ningún lugar ni personaje con ese nombre hasta el capítulo que tenés abierto. Probá con una parte del nombre.</p>'}
 q.addEventListener('input',busca);q.addEventListener('focus',busca);
-const elige=b=>{cierraBusca();q.blur();lugar(b.dataset.l,true)};
+const elige=b=>{cierraBusca();q.blur();if(b.dataset.g)persona(+b.dataset.g);else lugar(b.dataset.l,true)};
 /* con el campo a la vista esto solo limpia. En el celular, o con el menú oculto, la lupa lo abre sobre el mapa */
 function cierraBusca(vuelve){res.innerHTML='';q.value='';if(!cuerpo.classList.contains('buscando'))return;cuerpo.classList.remove('buscando');if(vuelve)$('#lupa').focus()}
 $('#lupa').addEventListener('click',()=>{if(cuerpo.classList.toggle('buscando'))q.focus();else cierraBusca(true)});$('#qx').addEventListener('click',()=>cierraBusca(true));

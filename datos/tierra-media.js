@@ -160,7 +160,7 @@ eriador|Eriador|285|180|r|1||Todo el oeste, entre las Montañas Azules y las Nub
 arnor|Arnor|248|75|r|2|El Reino Perdido|Antiguo reino de los Hombres en el norte. Quedan ruinas y pocos descendientes.|M
 angmar|Angmar|352|66|r|3||Antiguo reino del Rey Brujo, que destruyó Arnor.|M
 rhovanion|Rhovanion|600|205|r|2|Las Tierras Ásperas|Tierras al este de las Montañas Nubladas.|M
-acebeda|Acebeda|352|196|r|2|Eregion|Donde vivían los herreros Elfos que forjaron los Anillos. Está abandonada.|M R
+acebeda|Acebeda|352|196|r|2|Eregion|Tierra abandonada. Antes vivían ahí herreros elfos.|M R
 enedwaith|Enedwaith|285|275|r|3||Tierras casi vacías entre el Agua Gris y el Isen.|M
 brunas|Tierras Brunas|335|248|r|3||Tierra de los dunlendinos, enemigos viejos de Rohan.|M
 rohan|Rohan|440|312|r|1|La Marca|Reino de los jinetes: llanuras y caballos. Aliado de Gondor.|M L@428,315 G@432,312
@@ -173,7 +173,7 @@ harondor|Harondor|520|482|r|3|Gondor del Sur|Tierra desierta que se disputan Gon
 umbar|Umbar|425|600|c|2||Puerto de los Corsarios.|M
 ithilien|Ithilien|544|405|r|2||La franja de Gondor al este del Anduin, bajo las montañas de Mordor. Está casi vacía.|M G N@539.5,379
 bosquenegro|Bosque Negro|512|165|r|1||El bosque más grande de la Tierra Media, oscuro y peligroso.|M W@513,140
-lorien|Lothlórien|419|223|r|1|Lórien; el Bosque de Oro|Bosque de los Elfos de Celeborn y Galadriel.|M L@416,236
+lorien|Lothlórien|419|223|r|1|Lórien, el Bosque de Oro|Bosque de los Elfos de Celeborn y Galadriel.|M L@416,236
 fangorn|Fangorn|398|268|r|1||Bosque viejísimo, pegado al sur de las Montañas Nubladas.|M L
 nubladas|Montañas Nubladas|400|166|g|1|Hithaeglir|La cordillera que parte el mapa en dos, de norte a sur.|M R@396,166 W@415,100 L@372,240
 blancas|Montañas Blancas|430|374|g|1|Ered Nimrais|La cordillera que separa Rohan de Gondor.|M G@460,384 L@382,345
@@ -197,7 +197,7 @@ cauceplata|Cauce de Plata|425|227|w|3|Celebrant|Río que atraviesa Lórien.|L
 limclaro|Limclaro|437|259|w|3||Límite norte de Rohan.|L
 belegaer|Belegaer|75|345|sea|1|El Gran Mar|El mar del oeste.|M
 belfabahia|Bahía de Belfalas|405|490|sea|2||El mar de Gondor.|M G@395,474
-hobbiton|Hobbiton|195|145|c|1||El pueblo de Bilbo y Frodo.|M
+hobbiton|Hobbiton|195|145|c|1||El pueblo de Bilbo.|M
 puertosgrises|Puertos Grises|133|145|c|1|Mithlond|El puerto de los Elfos, a cargo de Círdan.|M
 torres|Colinas de la Torre|158|143|l|3||Colinas con torres élficas muy antiguas, al oeste de la Comarca.|M
 cavadagrande|Cavada Grande|175|148|c|3||La ciudad principal de la Comarca, en las Quebradas Blancas.|M
@@ -217,7 +217,7 @@ etten|Landas de Etten|386|113|r|3||Tierras altas y frías donde viven los trolls
 vadobruinen|Vado de Bruinen|388|143.8|f|1||El último río antes de Rivendel.|M R
 rivendel|Rivendel|396|141|c|1|Imladris|La casa de Elrond, en un valle escondido.|M R W
 caradhras|Caradhras|392|201|m|1|El Cuerno Rojo|Montaña con el paso más alto de la zona.|M R L
-zirakzigil|Cuerno de Plata|395|214|m|3|Zirakzigil; Celebdil|Una de las tres montañas sobre Moria.|R L
+zirakzigil|Cuerno de Plata|395|214|m|3|Zirakzigil, Celebdil|Una de las tres montañas sobre Moria.|R L
 moria|Moria|389|208|c|1|Khazad-dûm|El antiguo reino de los enanos bajo las montañas. Une los dos lados de la cordillera.|M R L
 moriaoeste|Puerta Oeste|376|212.5|f|1|Puertas de Durin|Entrada de Moria del lado de Acebeda.|R L
 sala21|La gran sala|397|210.8|l|4|Sala Veintiuna|Una de las salas del lado este de Moria.|R L
@@ -291,7 +291,7 @@ encrucijada|La Encrucijada|543|387.5|f|1||Cruce de caminos en Ithilien, rodeado 
 henneth|Henneth Annûn|538.5|366.5|l|1|La Ventana del Oeste|Refugio secreto de los montaraces de Gondor, detrás de una cascada.|G N
 cairandros|Cair Andros|531.3|374.6|c|2||Isla fortificada del Anduin.|G N
 cormallen|Campo de Cormallen|536.5|370.5|l|4||Prado de Ithilien, cerca de Cair Andros.|G N
-montedestino|Monte del Destino|588|371.5|m|1|Orodruin|El volcán donde Sauron forjó el Anillo.|M G N
+montedestino|Monte del Destino|588|371.5|m|1|Orodruin|El volcán de Mordor.|M G N
 baraddur|Barad-dûr|607|362.5|c|1|La Torre Oscura|La fortaleza de Sauron.|M G N
 nurnen|Mar de Núrnen|632|444|a|3||Mar interior del sur de Mordor.|M
 minastirith|Minas Tirith|529|391.5|c|1||Capital de Gondor: siete murallas sobre la ladera del Mindolluin.|M G
@@ -319,14 +319,14 @@ cuadnorte|Cuaderna del Norte|295|60|r|2||Una de las cuatro partes de la Comarca.
 cuadsur|Cuaderna del Sur|270|400|r|2||Donde crece la mejor hierba para pipa.
 cuadeste|Cuaderna del Este|480|130|r|2||Desde el centro hasta el Brandivino.
 cuadoeste|Cuaderna del Oeste|95|165|r|2||Tiene la capital, Cavada Grande.
-hobbiton|Hobbiton|270|168|c|1||El pueblo de Bilbo y Frodo.
-bolson|Bolsón Cerrado|284|146|c|1|La Colina|La casa de Bilbo y después de Frodo, excavada en la Colina.
+hobbiton|Hobbiton|270|168|c|1||El pueblo de Bilbo.
+bolson|Bolsón Cerrado|284|146|c|1|La Colina|La casa de Bilbo, excavada en la Colina.
 sobremonte|Sobremonte|265|131|c|3||Pueblo al norte de la Colina.
 delagua|Delagua|313|189|c|1||Pueblo vecino de Hobbiton. Tiene la posada del Dragón Verde.
 piedra|Piedra de las Tres Cuadernas|340|213|l|2||Marca el centro de la Comarca.
 elcruce|El Cruce|148|209|c|3||Pueblo sobre el Camino del Este.
 cavadagrande|Cavada Grande|12|258|c|2||La capital de la Comarca, un poco más al oeste.
-alforzada|Alforzada|233|271|c|2|Alforzaburgo|El pueblo de los Tuk, la familia de Pippin.
+alforzada|Alforzada|233|271|c|2|Alforzaburgo|El pueblo de los Tuk.
 colinasverdes|País de las Colinas Verdes|365|318|r|2||Las colinas del centro de la Comarca.
 ranales|Los Ranales|463|189|c|2||Pueblo sobre el Camino del Este.
 surcos|Surcos Blancos|554|187|c|3||Pueblo sobre el Camino del Este.
@@ -338,8 +338,8 @@ maggot|Granja de Maggot|654|263|c|2|Bamfurlong|La casa del granjero Maggot, famo
 puente|Puente del Brandivino|638|178|f|1||La salida de la Comarca hacia el este.
 balsadera|Balsadera|670|240|f|2|Balsadera de Gamoburgo|Balsa para cruzar el Brandivino.
 gamos|Los Gamos|695|275|r|2||Franja del otro lado del río, tierra de los Brandigamo.
-casabrandi|Casa Brandi|693|243|c|3||La casa enorme de la familia de Merry.
-cricava|Cricava|702|223|c|1||La casa que compra Frodo, apartada del camino.
+casabrandi|Casa Brandi|693|243|c|3||La casa enorme de los Brandigamo.
+cricava|Cricava|702|223|c|1||Casa apartada del camino.
 cerca|La Cerca|715|300|l|3|Cerca Alta|Seto que protege Los Gamos del Bosque Viejo.
 bosqueviejo|El Bosque Viejo|765|300|r|1||Bosque antiguo donde los árboles están despiertos.
 hoguera|Claro de la Hoguera|735|222|l|4||Un claro quemado hace mucho por los Hobbits.
@@ -397,8 +397,13 @@ bosquenegro|Bosque Negro|110|1300|r|1||El borde este del bosque.
 colinashierro|Hacia las Colinas de Hierro|1160|782|l|2||Por ahí se va a la tierra de los enanos de Dáin.
 `);
 
+/* igual que en el Silmarillion, pero con la dirección del capítulo. La clave vale para todos los mapas donde está el lugar */
+Object.assign(LUEGO,{hobbiton:[['anillos-prologo','También es el de Frodo.']],bolson:[['anillos-1-1','Después es de Frodo.']],alforzada:[['anillos-prologo','Es la familia de Pippin.']],
+ casabrandi:[['anillos-prologo','Es la familia de Merry.']],cricava:[['anillos-1-3','La compra Frodo.']],montedestino:[['anillos-1-2','Ahí forjó Sauron el Anillo.']],acebeda:[['anillos-1-2','Forjaron los Anillos de Poder.']]});
+['colinabarbol','salamanantial','valleemboscado'].forEach(i=>LUG['L'+i].desde='anillos-3-4');
+
 /* rutas y capítulos de los libros nuevos: los puntos sueltos van en coordenadas de referencia */
-const rutas=o=>{for(const[k,r]of Object.entries(o)){const[x,y,e]=VISTA[r.m],t=([a,b])=>[(a-x)*e,(b-y)*e];r.s=r.s.map(([p,n,d,m,v])=>[typeof p==='string'?p:t(p),n,d,m,v&&v.map(t)]);RUTAS[k]=r}};
+const rutas=o=>{for(const[k,r]of Object.entries(o)){const[x,y,e]=VISTA[r.m],t=([a,b])=>[(a-x)*e,(b-y)*e];r.s=r.s.map(([p,n,d,m,v,q])=>[typeof p==='string'?p:t(p),n,d,m,v&&v.map(t),q]);RUTAS[k]=r}};
 const ROMANO=['','I','II','III','IV','V','VI'],
  PARTE=['Prólogo','La Comunidad del Anillo · Libro I','La Comunidad del Anillo · Libro II','Las Dos Torres · Libro III','Las Dos Torres · Libro IV','El Retorno del Rey · Libro V','El Retorno del Rey · Libro VI','Apéndices'];
 /* b = libro (s, h, a) · c = cómo se nombra el capítulo · num = número en la lista · g = grupo de la lista · h = dirección en la página */

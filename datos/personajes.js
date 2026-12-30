@@ -1,0 +1,163 @@
+/* Personajes para el buscador. Una línea por personaje, con sus nombres separados por |
+   nombre@capítulo   ese nombre se conoce recién desde ese capítulo
+   nombre~capítulo   ese nombre se busca solo hasta ese capítulo, porque después se sabe que es otro personaje de la lista
+   Se muestra el primer nombre que ya se conoce. Dónde aparece cada uno sale solo de los textos de las rutas y de los capítulos.
+   En El Silmarillion el capítulo va con su número. En los otros libros, con su dirección en la página. */
+const GENTE={
+s:`
+Ilúvatar|Eru
+Manwë
+Ulmo
+Aulë
+Yavanna
+Oromë
+Mandos
+Morgoth@9|Melkor
+Ungoliant
+Sauron
+Gothmog
+Glaurung
+Carcharoth
+Huan
+Thorondor
+Ingwë
+Finwë
+Olwë
+Thingol@4|Elwë
+Melian
+Lenwë
+Denethor
+Círdan
+Lúthien
+Fëanor
+Fingolfin
+Finarfin
+Maedhros
+Maglor
+Celegorm
+Caranthir
+Curufin
+Amrod
+Amras
+Celebrimbor
+Fingon
+Turgon
+Aredhel
+Finrod|Felagund@14
+Orodreth
+Angrod
+Aegnor
+Galadriel
+Eöl
+Maeglin
+Idril
+Voronwë
+Glorfindel
+Gil-galad
+Beleg
+Mablung
+Saeros
+Gwindor
+Finduilas
+Mîm
+Bëor
+Haleth
+Marach
+Hador
+Barahir
+Beren
+Húrin
+Huor
+Morwen
+Túrin|Turambar@22
+Turambar@21~21
+Nienor|Níniel@22
+Níniel@21~21
+Uldor
+Tuor
+Dior
+Elwing
+Eärendil
+Elrond
+Elros
+Eönwë
+Ar-Pharazôn
+Elendil
+Isildur
+Anárion`,
+h:`
+Bilbo
+Gandalf
+Thorin
+Balin
+Fíli
+Kíli
+Bombur
+Berto
+Guille
+Tom
+Elrond
+Gran Trasgo
+Gollum
+Señor de las Águilas
+Beorn
+Rey Elfo
+Smaug
+Bardo
+Roäc
+Dáin
+Bolgo
+Nigromante`,
+a:`
+Bilbo
+Frodo
+Sam|Samsagaz
+Merry|Meriadoc
+Pippin|Peregrin
+Gandalf
+Aragorn@anillos-1-2|Trancos@anillos-1-11
+Trancos@anillos-1-9~anillos-1-10
+Legolas
+Gimli
+Boromir
+Gollum|Sméagol@anillos-1-3
+Sméagol@anillos-1-2~anillos-1-2
+Sauron
+Isildur
+Déagol
+Gildor
+Maggot
+Gordo Bolger
+Tom Bombadil|Tom
+Baya de Oro
+Cebadilla Mantecona|Mantecona
+Glorfindel
+Elrond
+Arwen
+Glóin
+Balin
+Radagast
+Gwaihir
+Sombragrís
+Saruman|Zarquino@anillos-6-9
+Zarquino@anillos-6-8~anillos-6-8
+Lengua de Serpiente|Gríma
+Balrog
+Celeborn
+Galadriel
+Nazgûl
+Rey Brujo
+Bárbol
+Théoden
+Éomer
+Éowyn|Dernhelm@anillos-5-7
+Dernhelm@anillos-5-3~anillos-5-6
+Faramir
+Denethor
+Imrahil
+Ghân-buri-Ghân
+Ella-Laraña
+Brand
+Dáin
+Thranduil
+Círdan`};
