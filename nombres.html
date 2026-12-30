@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Prueba</title><style>body{margin:8px;font:13px/1.35 sans-serif}iframe{border:0;position:absolute;left:-5000px}pre{white-space:pre-wrap}</style><body><pre id="o"></pre><script>
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Prueba</title><style>body{margin:8px;font:13px/1.35 sans-serif}p{margin:2px}iframe{border:0;position:absolute;left:-5000px}pre{white-space:pre-wrap}</style><body><div id="o"></div><script>
 /* nombres.html?t=412x765,1440x860&libro=s&base=../<commit>/index.html&viejo=../<commit>/index.html : qué nombres se ven en cada capítulo, contra otra versión */
-const Q=new URLSearchParams(location.search),di=t=>document.querySelector('#o').textContent+=t+'\n',espera=ms=>new Promise(r=>setTimeout(r,ms));
+const Q=new URLSearchParams(location.search),di=t=>{for(const x of t.split('\n')){const p=document.createElement('p');p.textContent=x;document.querySelector('#o').append(p)}},lista=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).reduce((L,x)=>{if((L.at(-1)+x).length>380)L.push('');L[L.length-1]+=x+', ';return L},['']).join('\n'),espera=ms=>new Promise(r=>setTimeout(r,ms));
 const LIB={s:0,h:1,a:2};
-async function abre(w,h,src){localStorage.clear();localStorage.setItem('mapas-menu','0');localStorage.setItem('mapas-menu-celular','0');const f=document.createElement('iframe');f.width=w;f.height=h;f.src=src+'?'+Math.random();document.body.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument;Object.defineProperty(d,'hidden',{value:true});await d.fonts.ready;await espera(200);return{f,d,W:f.contentWindow}}
+async function abre(w,h,src){localStorage.clear();localStorage.setItem('mapas-menu','0');localStorage.setItem('mapas-menu-celular','0');const f=document.createElement('iframe');f.width=w;f.height=h;f.setAttribute('aria-hidden','true');f.src=src+'?'+Math.random();document.body.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument;Object.defineProperty(d,'hidden',{value:true});await d.fonts.ready;await espera(200);return{f,d,W:f.contentWindow}}
 const lee=m=>{const T=[...m.d.querySelectorAll('#ov text[data-p]')].map(t=>{const b=t.getBBox();return{p:t.dataset.p,t:t.textContent,c:t.getAttribute('class')||'',b:[b.x,b.y+b.height*.16,b.x+b.width,b.y+b.height*.84]}});return T};
 (async()=>{for(const t of(Q.get('t')||'412x765,1440x860').split(',')){const[w,h]=t.split('x').map(Number);const v=await abre(w,h,Q.get('viejo')),n=await abre(w,h,Q.get('base'));
   for(const L of(Q.get('libro')||'s,h,a').split(',')){for(const m of[v,n])m.d.querySelectorAll('#libros button')[LIB[L]].click();const caps=[...n.d.querySelector('#cap').options].map(o=>o.value);
@@ -16,7 +16,7 @@ const lee=m=>{const T=[...m.d.querySelectorAll('#ov text[data-p]')].map(t=>{cons
       for(const o of O){const pr=B.find(x=>x.p===o.p&&!x.c.includes('otro')&&!x.c.includes('who'));const q=pr.t+' '+o.t;ali[q]=(ali[q]||0)+1;for(const z of B)if(z!==o&&o.b[0]<z.b[2]&&o.b[2]>z.b[0]&&o.b[1]<z.b[3]&&o.b[3]>z.b[1]){const q=o.t+' / '+z.t;pisan[q]=(pisan[q]||0)+1}
        if(o.b[0]<0)0}
      }}}
-   di(`${t} ${L}: ${vistas} vistas, ${nt} nombres, ${na} otros nombres (máximo ${max} en ${maxd})\n  pierde ${JSON.stringify(pierde)}\n  gana ${JSON.stringify(gana)}\n  pisan ${JSON.stringify(pisan)}\n  otros ${JSON.stringify(ali)}`)}
+   di(`${t} ${L}: ${vistas} vistas, ${nt} nombres, ${na} otros nombres (máximo ${max} en ${maxd})\nPIERDE ${lista(pierde)}\nGANA ${lista(gana)}\nPISAN ${lista(pisan)}\nOTROS ${lista(ali)}`)}
   v.f.remove();n.f.remove()}
- di('FIN');document.title='Listo'})().catch(e=>{di('ERROR '+e.stack);document.title='Error'});
+ di('TERMINÓ TODO');document.title='Listo'})().catch(e=>{di('ERROR '+e.stack);document.title='Error'});
 </script></body></html>
