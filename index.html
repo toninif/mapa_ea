@@ -395,13 +395,13 @@ function etiqueta(){
     const rei=reinoDe(l),fw=chico?13:14.5,dx=g?g.w/2+4:9;let pos;
     if(reg&&!g)pos=[[x-w/2,y-fs*.55],[x-w/2,y-fs*1.5],[x-w/2,y+fs*.4]].slice(0,on||rei?3:1);
     else pos=[[x+dx,y-fs*.6],[x-dx-w,y-fs*.6,1],[x-dx-w,y-fs*.6],[x-w/2,y-(g?14:8)-fs*1.15-(rei?fw:0)],[x-w/2,y+(g?14:8)],[x+dx*.7,y-fs*1.5],[x+dx*.7,y+fs*.35]];
-    /* un reino sin lugar para su nombre lo corre un poco antes de esconderlo, sin llevarlo arriba de otro reino */
-    const corre=()=>CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]).filter(([a,b])=>!reg||!ajeno(l,(a+w/2)/k,(b+fs)/k));if(rei&&!g)pos.push(...corre());
+    /* un reino sin lugar para su nombre, o una tierra que cambió el suyo, lo corre un poco antes de esconderlo, sin llevarlo arriba de otro reino */
+    const corre=()=>CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]).filter(([a,b])=>!reg||!ajeno(l,(a+w/2)/k,(b+fs)/k));const nuevo=l.muda&&!!segundo(l);if((rei||(nuevo&&on&&reg))&&!g)pos.push(...corre());
     const wr=rei?Math.max(w,ancho(rei[1],'700 '+fw+'px "Alegreya Sans"')+4):w,mide=medidas(l,{reg,fs,w,wr,alto:fs*1.15+(rei?fw:0),chico,foc:v===0}),ot=segundo(l);
     const q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(mide(o,0)))||(on?pos.find(o=>cabe(mide(o,0))):null);
     const punto=!reg&&!g;
     /* un nombre que cambió y quedó sin lugar tiene otra oportunidad al final */
-    const nuevo=ot&&l.muda,e={l,n,cls,q,f:0,pos:nuevo&&!rei&&reg?[...pos,...corre()]:pos,nuevo,fs,w,rei,fw,mide,ot};
+    const e={l,n,cls,q,f:0,pos:nuevo&&!rei&&!on&&reg?[...pos,...corre()]:pos,nuevo,fs,w,rei,fw,mide,ot};
     if(!q&&nuevo&&!punto)puestos.push(e);
     if(!q&&!(punto&&on))continue;
     if(punto){if(cajas.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])&&!on)continue;
