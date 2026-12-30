@@ -19,7 +19,7 @@
 --name:light-dark(#111214,#f5f3ee);--dim:light-dark(#54575d,#a6a8a9);--halo:var(--land);
 --r0:light-dark(#c2261a,#ff7d6b);--r1:light-dark(#1d4a96,#8db5ff);--r2:light-dark(#a35400,#f2ad55);--r3:light-dark(#6d2a90,#d0a2f6);--r4:light-dark(#0a6a72,#70d1d6);
 --pill:var(--land);
---k0:light-dark(#274f9e,#86adf7);--k1:light-dark(#8a6200,#e2bd52);--k2:light-dark(#ab2f1e,#f58a7a);--k3:light-dark(#55616b,#b3c0c9);--k4:light-dark(#2d6b38,#83cb86);--k5:light-dark(#17181b,#000)}
+--k0:light-dark(#274f9e,#86adf7);--k1:light-dark(#8a6200,#e2bd52);--k2:light-dark(#ab2f1e,#f58a7a);--k3:light-dark(#55616b,#b3c0c9);--k4:light-dark(#2d6b38,#83cb86);--k5:light-dark(#17181b,#000);--k6:light-dark(#0f6b78,#6fcbd6);--k7:light-dark(#6b3b8c,#c9a0ee);--k8:light-dark(#468500,#a8e04a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overscroll-behavior:none}
@@ -78,7 +78,7 @@ h1{font:400 37px/1.05 var(--letra);margin:0;align-self:center}
 .chips button:hover{background:var(--hover);border-color:var(--ink)}
 footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;line-height:1.4}
 footer a{color:inherit}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:10px}.key span{display:flex;align-items:center;gap:8px}.key svg{width:44px;height:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:10px}.key span{display:flex;align-items:center;gap:8px}.key svg{width:44px;height:8px}#pueblos{margin-top:10px;color:var(--soft);font-size:16px;line-height:1.38}#pueblos span{display:block;margin-top:3px}#pueblos b{color:var(--ink)}#pueblos:empty{display:none}
 main{position:relative;height:100%;background:var(--sea);overflow:hidden}
 #map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.drag{cursor:grabbing}
@@ -91,12 +91,13 @@ main{position:relative;height:100%;background:var(--sea);overflow:hidden}
 #map .who{letter-spacing:0}
 #map [data-p]{cursor:pointer}
 #map .num{font-family:"Alegreya Sans",Candara,sans-serif;stroke:none;font-variant-numeric:lining-nums tabular-nums;font-weight:700;font-size:13px;text-anchor:middle}
-.bar{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;justify-content:space-between;align-items:start;pointer-events:none}
+.bar{position:absolute;top:12px;left:12px;right:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;pointer-events:none}
 .bar>*{pointer-events:auto}
-.tabs{display:flex;background:var(--bg);border-radius:5px;border:1.5px solid var(--ink);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.tabs::-webkit-scrollbar{display:none}#rei{flex:none}
+.tabs{justify-self:start;max-width:100%;display:flex;background:var(--bg);border-radius:5px;border:1.5px solid var(--ink);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.tabs::-webkit-scrollbar{display:none}#rei{flex:none}
 .tabs button,#rei{white-space:nowrap;min-height:44px;background:none;padding:0 15px;font-weight:500}
 .tabs button{border:0;flex:none}.tabs :focus-visible{outline-offset:-4px}.tabs button:hover,#rei:hover{background:var(--hover)}
 .tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#razas{grid-column:1/-1;justify-self:start;display:flex;flex-wrap:wrap;gap:3px 16px;padding:6px 12px;background:var(--bg);border-radius:5px;border:1.5px solid var(--line);font-size:16px;line-height:1.3}.bar #razas{pointer-events:none}#razas:empty{display:none}#razas span{display:flex;align-items:center;gap:6px;white-space:nowrap}#razas div{display:flex;flex-wrap:wrap;gap:2px 9px;padding:0 7px;margin:0 -3px;background:var(--hover);border-radius:4px}#razas i{flex:none;width:16px;height:13px;border:2px solid var(--c);outline:1px solid light-dark(transparent,#55575c);border-radius:3px;background:color-mix(in srgb,var(--c) 22%,transparent)}
 #rei{background:var(--bg);border-radius:5px;border:1.5px solid var(--ink)}#rei[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
 .zoom{position:absolute;right:12px;bottom:12px;display:grid;background:var(--bg);border-radius:5px;border:1.5px solid var(--ink);overflow:hidden}
 .zoom button{width:44px;height:44px;border:0;border-bottom:1px solid var(--line);background:none;font-size:22px;line-height:1;display:grid;place-items:center}
@@ -153,7 +154,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sinmenu{--mini:clamp(320px,44vw,380px)}.sinmenu aside{top:8px;left:8px}.bar{top:8px;left:8px;right:8px}.sinmenu .bar{left:calc(var(--mini) + 16px)}
 .zoom{right:8px;bottom:8px}#card,#tira{left:8px;bottom:8px;width:min(340px,calc(100% - 68px));max-height:calc(100% - 71px);padding:10px 14px}#tira.corta{padding:6px 46px 6px 14px}
 }
-@media(max-width:480px){.bar{top:8px;left:8px;right:8px;gap:6px}.tabs button,#rei{padding:0 8px;font-size:15px}.zoom{right:8px}#card,#tira{left:8px;width:calc(100% - 68px);font-size:16px}}
+@media(max-width:480px){.bar{top:8px;left:8px;right:8px;gap:6px}.tabs button,#rei{padding:0 8px;font-size:15px}#razas{gap:2px 11px;padding:5px 9px;font-size:14.5px}#razas span{gap:5px}#razas i{width:14px;height:12px}.zoom{right:8px}#card,#tira{left:8px;width:calc(100% - 68px);font-size:16px}}
 @media(max-width:385px){.tabs button,#rei{padding:0 6px;font-size:14px}}
 /* buscador flotante, para cuando el campo no está a la vista */
 .buscando .find{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;position:fixed;z-index:9;top:8px;left:8px;width:min(420px,calc(100% - 16px));padding:5px;background:var(--band);border-radius:6px;box-shadow:0 10px 30px #0005}
@@ -175,7 +176,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </aside>
 <main>
 <svg id="map" tabindex="0" role="application" aria-label="Mapa. Flechas para moverte, más y menos para acercar o alejar."><g id="ter"></g><g id="rut"></g><g id="ov"></g></svg>
-<div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Elegir mapa" tabindex="-1"></div><button id="rei" aria-pressed="false" title="Quién gobernaba cada tierra en los capítulos 14 a 17">Reinos</button></div>
+<div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Elegir mapa" tabindex="-1"></div><button id="rei" aria-pressed="false" title="Quién gobernaba cada tierra en los capítulos 14 a 17">Reinos</button><div id="razas" role="group" aria-label="Qué raza es cada color"></div></div>
 <div id="card" hidden></div>
 <section id="tira" aria-label="Ruta paso a paso" hidden><div class="t" aria-live="polite"></div><div class="dos"><button data-mv="-1">Anterior</button><button data-mv="1">Siguiente</button></div><button class="x">×</button></section>
 <div class="zoom"><button id="zi" aria-label="Acercar">+</button><button id="zo" aria-label="Alejar">−</button><button id="zf" aria-label="Ver el mapa entero"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
@@ -201,6 +202,18 @@ CAPS.forEach((c,i)=>{if(!c.b){c.b='s';c.num=i>0&&i<25?i:0;c.h=c.h||'cap-'+i;c.c=
   new Set([...c.p,...c.r.flatMap(id=>RUTAS[id].s.map(s=>s.l&&s.l.id)).filter(Boolean)]).forEach(id=>{const L=LUG[id].caps;if(!L.includes(i))L.push(i)})});
 const igual={};Object.values(LUG).forEach(l=>{if(l.base)(igual[l.base]??=[]).push(l)});
 const TIPO={c:'Ciudad o fortaleza',f:'Vado, paso o entrada',m:'Monte',a:'Agua',l:'Lugar',r:'Región',g:'Cordillera',w:'Río',sea:'Mar'};
+
+/* reinos: de cada mapa, los que caen dentro, en sus coordenadas. b: libro · q: [último capítulo, quién gobierna] */
+const REINO={B:REINOS.map(([id,n,c,p])=>({b:'s',l:'B'+id,q:[[1e9,n]],c,p}))};
+for(const m of'MRLGNW'){const[vx,vy,e]=VISTA[m],M=MAPAS[m];REINO[m]=REINOS_TM.flatMap(([bs,id,q,c,p])=>{if(m==='N'&&id==='gondor'){id='ithilien';q='Gondor'}const P=p.map(([x,y])=>[(x-vx)*e,(y-vy)*e]),X=P.map(a=>a[0]),Y=P.map(a=>a[1]);if(Math.max(...X)<0||Math.min(...X)>M.w||Math.max(...Y)<0||Math.min(...Y)>M.h)return[];
+  return bs.split(' ').map(b=>({b,l:m+id,c,p:P,q:/:|_/.test(q)?q.split(' ').map(t=>{const[n,h]=t.split(':');return[h?CAPS.findIndex(a=>a.h===(b==='h'?'hobbit-':'anillos-')+h):1e9,n.replace(/_/g,' ')]}):[[1e9,q]]}))})}
+/* qué raza es cada color, en el orden en que se muestra: [color, nombre, grupo]. Los del mismo grupo van juntos en un recuadro */
+const RAZAS={s:[[0,'Fingolfin','Elfos noldor de'],[1,'Finarfin','Elfos noldor de'],[2,'Fëanor','Elfos noldor de'],[3,'Elfos sindar'],[4,'Elfos verdes'],[5,'Orcos de Morgoth']],
+  h:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[2,q=>[q.has('Smaug')&&'Dragón',q.has('Nigromante')&&'Nigromante'].filter(Boolean).join(' y ')]],
+  a:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[3,q=>q.has('Ents')?'Ents':'Mago'],[6,'Hombres de Rohan'],[2,q=>[...q].some(n=>n!=='Sauron')?'Orcos y hombres de Sauron':'Orcos de Sauron']]};
+/* las clases de elfos, para el menú */
+const NOLDOR='<b>Noldor:</b> los Altos Elfos. Vivieron en Valinor y volvieron.',ELFOS={s:{0:NOLDOR+' Cada color es la familia de un hijo de Finwë.',3:'<b>Sindar:</b> los elfos grises. Se quedaron en Beleriand con Thingol.',4:'<b>Verdes:</b> dejaron la marcha hacia Valinor y llegaron más tarde a Ossiriand.'},
+  h:{8:NOLDOR,4:'<b>Silvanos:</b> los elfos del bosque. Nunca fueron a Valinor.'}};ELFOS.a=ELFOS.h;
 
 /* geometría */
 const segs=(p,z)=>{const n=p.length,at=i=>z?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))],o=[];
@@ -267,6 +280,7 @@ function terreno(id){
   (M.islas||[]).forEach(([d,p])=>h+=`<g data-desde="${d}" fill="var(--land)" stroke="var(--name)" stroke-width="2">${p.map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${f1(5+r()*5)}" ry="${f1(6+r()*6)}"/>`).join('')}</g>`);
   (M.extra||[]).forEach(([d,p])=>{const c=muestra(segs(p,1),6);h+=`<g data-desde="${d}">${tinta(suave(c),'land')+tinta(pluma(c,2.8,r,'z'))}</g>`});
   if(id==='B')h+=`<clipPath id="tierra"><path d="${una}"/></clipPath><g id="reinos" clip-path="url(#tierra)">${REINOS.map(([,,c,p])=>{const s=segs(p,1),d=camino(s,1);return`<path d="${d}" fill="var(--k${c})" fill-opacity=".17" stroke="var(--k${c})" stroke-opacity=".16" stroke-width="16"/>${tinta(pluma(muestra(s,10),3.6,r,'z'),'k'+c)}`}).join('')}</g>`;
+  else if(REINO[id]){const r2=azar(id.charCodeAt(0)*31);h+=`<clipPath id="tierra"><path d="${una}"/></clipPath><g id="reinos" clip-path="url(#tierra)">${REINO[id].map(({c,p},i)=>{const s=segs(p,1),d=camino(s,1),X=p.map(a=>a[0]),Y=p.map(a=>a[1]),w=Math.min(16,.12*Math.min(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y)));return`<g data-r="${i}"><path d="${d}" fill="var(--k${c})" fill-opacity=".17" stroke="var(--k${c})" stroke-opacity=".16" stroke-width="${f1(w)}"/>${tinta(pluma(muestra(s,10),3.6,r2,'z'),'k'+c)}</g>`}).join('')}</g>`}
   (M.sierra||[]).forEach(([a,w,p])=>{if(!w)return;const R=w*.9+a*.55,c=muestra(segs(p),R*.8);c.forEach(([x,y])=>h+=aguada(mancha(x+(r()-.5)*R*.5,y+a*.15+(r()-.5)*R*.4,R*(.7+r()*.5)),.055))});
   (M.bosque||[]).forEach(([p,s,pino])=>{let copas='',sombra='',x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;p.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
     for(let y=y0+s*.7,f=0;y<y1;y+=s*.86,f++)for(let x=x0+(f%2)*s/2;x<x1;x+=s){const a=x+(r()-.5)*s*.5,b=y+(r()-.5)*s*.4;if(!dentro(a,b,p)||!dentro(a,b-s*.5,p))continue;if(a<-FUERA||a>M.w+FUERA||b<-FUERA||b>M.h+FUERA)continue;const t=(pino?pinar:arbol)(a,b,s*(.85+r()*.3));copas+=t[0];sombra+=t[1]}
@@ -291,7 +305,7 @@ function terreno(id){
  $('#borde').innerHTML=`<path d="${d}"/>`}
 
 /* estado */
-const E={libro:'',cap:14,mapa:'',ruta:null,paso:-1,foco:null,rei:false,tira:true},V={k:1,x:0,y:0};let W=800,H=700,anim=0;
+const E={libro:'',cap:14,mapa:'',ruta:null,paso:-1,foco:null,rei:false,fijo:'',tira:true},V={k:1,x:0,y:0};let W=800,H=700,anim=0;
 /* último encuadre pedido, para rehacerlo si cambia el tamaño del mapa. Queda en null cuando se mueve a mano */
 let marco=null;
 const ctx=document.createElement('canvas').getContext('2d'),anchoC={};
@@ -299,9 +313,15 @@ const ancho=(t,f)=>anchoC[f+t]??(ctx.font=f,anchoC[f+t]=ctx.measureText(t).width
 const nombre=l=>l.muda&&E.cap>=l.muda[0]?l.muda[1]:l.n;
 const visible=l=>l.m===E.mapa&&!(l.desde>E.cap)&&(!l.solo||l.caps.includes(E.cap)||E.foco===l);
 
+/* quién gobierna en este capítulo, o nada si el reino es de otro libro o de otro momento */
+const quien=r=>{const q=r.b===E.libro&&r.q.find(q=>E.cap<=q[0]);return q&&q[1]!=='-'?q[1]:''};
+const reinoDe=l=>{const r=E.rei&&(REINO[E.mapa]||[]).find(r=>r.l===l.id&&quien(r));return r?[l.id,quien(r),r.c]:null};
+/* el botón aparece si el mapa tiene algún reino para mostrar en este libro */
+const hayReinos=id=>(REINO[id]||[]).some(r=>r.b===E.libro&&LUG[r.l]);
+
 function pone(){const t=`translate(${f1(V.x)} ${f1(V.y)})`;ter.setAttribute('transform',t+` scale(${V.k})`);rut.setAttribute('transform',t+` scale(${V.k})`);ov.setAttribute('transform',t)}
 function limita(){const M=MAPAS[E.mapa],mx=W*.4,my=H*.4;V.x=Math.min(W-mx,Math.max(mx-M.w*V.k,V.x));V.y=Math.min(H-my,Math.max(my-M.h*V.k,V.y))}
-const kmin=()=>{const M=MAPAS[E.mapa];return Math.min(W/M.w,H/M.h)*.85};
+const kmin=(t=0)=>{const M=MAPAS[E.mapa];return Math.min(W/M.w,(H-t)/M.h)*.85};
 
 /* etiquetas: se ubican por orden de importancia y las que chocan se esconden */
 function etiqueta(){
@@ -311,7 +331,7 @@ function etiqueta(){
   if(R){R.s.forEach((s,i)=>{if(s.l)enRuta.add(s.l);const g=[...grupo.values()].find(g=>Math.hypot(g.x-s.x*k,g.y-s.y*k)<15);if(g){g.n.push(i);if(s.l)g.l=s.l}else grupo.set(i,{x:s.x*k,y:s.y*k,n:[i],l:s.l})});
     for(const g of grupo.values()){g.w=g.n.length>1?14+g.n.map(i=>String(i+1)).join('·').length*7:24;cajas.push([g.x-g.w/2-1,g.y-13,g.x+g.w/2+1,g.y+13])}}
   const flechas=R?R.tr.map((s,i)=>{const T=s[Math.floor(s.length/2)],largo=Math.hypot(R.s[i+1].x-R.s[i].x,R.s[i+1].y-R.s[i].y)*k;if(largo<46||(E.paso>=0&&i>=E.paso))return null;const u=s.length%2?.5:0,b=t=>[0,1].map(j=>(1-t)**3*T[0][j]+3*(1-t)**2*t*T[1][j]+3*(1-t)*t*t*T[2][j]+t**3*T[3][j]),a=b(u),d=b(u+.06),g=Math.atan2(d[1]-a[1],d[0]-a[0])*180/Math.PI;const q=[a[0]*k,a[1]*k];cajas.push([q[0]-8,q[1]-7,q[0]+8,q[1]+7]);return[q,g]}):[];
-  const pasoL=R&&E.paso>=0?R.s[E.paso].l:null,val=l=>l===E.foco?0:l===pasoL?1:enRuta.has(l)?2:cap.p.includes(l.id)?3:l.p*2+(l.t==='r'?2:3);
+  const pasoL=R&&E.paso>=0?R.s[E.paso].l:null,val=l=>l===E.foco?0:l===pasoL?1:enRuta.has(l)?2:E.mapa!=='B'&&reinoDe(l)?2.5:cap.p.includes(l.id)?3:l.p*2+(l.t==='r'?2:3);
   const lista=Object.values(LUG).filter(visible).map(l=>[val(l),l]).filter(([v,l])=>v<4||l.p===1||(l.p===2&&k>.5)||(l.p===3&&k>.95)).sort((a,b)=>a[0]-b[0]);
   const m=[];
   for(const[v,l]of lista){
@@ -319,16 +339,16 @@ function etiqueta(){
     let fs=reg?(l.t==='r'||l.t==='sea'?Math.max(chico?13:15,Math.min(l.p===1?34:25,(l.p===1?29:23)*Math.pow(k,.62))):Math.max(14,Math.min(20,18*Math.pow(k,.4)))):(l.p===1||on?(chico?14.5:17.5):chico?14:15.5);
     const cls=[l.t==='r'?'r':l.t==='g'?'g':l.t==='w'?'w':l.t==='sea'?'r sea':'',on?'on':reg?'':'off',v===0?'foc':''].join(' ').trim();
     const w=ancho(n,('gw'.includes(l.t)?'italic ':'')+Math.round(fs*2)/2+'px Fondamento')+(l.t==='r'||l.t==='sea'?n.length*fs*.07:0)+4;
-    const rei=E.rei&&E.mapa==='B'&&REINOS.find(q=>'B'+q[0]===l.id),dx=g?g.w/2+4:9;let pos;
+    const rei=reinoDe(l),dx=g?g.w/2+4:9;let pos;
     if(reg&&!g)pos=[[x-w/2,y-fs*.55],[x-w/2,y-fs*1.5],[x-w/2,y+fs*.4]].slice(0,on||rei?3:1);
     else pos=[[x+dx,y-fs*.6],[x-dx-w,y-fs*.6],[x-w/2,y-(g?14:8)-fs*1.15],[x-w/2,y+(g?14:8)],[x+dx*.7,y-fs*1.5],[x+dx*.7,y+fs*.35]];
-    const cabe=([a,b])=>!choca([a,b,a+w,b+fs*1.15+(rei?17:0)]),q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(o))||(on?pos.find(cabe):null);
+    const wr=rei&&E.mapa!=='B'?Math.max(w,ancho(rei[1],(chico?14:16)+'px Fondamento')+4):w,iz=reg?(wr-w)/2:0,cabe=([a,b])=>!choca([a-iz,b,a-iz+wr,b+fs*1.15+(rei?17:0)]),q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(o))||(on?pos.find(cabe):null);
     const punto=!reg&&!g;
     if(!q&&!(punto&&on))continue;
     if(punto){if(cajas.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])&&!on)continue;
       const c=on?'var(--name)':'var(--dim)';
       m.push(`<g data-p="${l.id}"><circle cx="${f1(x)}" cy="${f1(y)}" r="15" fill="transparent"/>${l.t==='c'?`<rect x="${f1(x-4.5)}" y="${f1(y-4.5)}" width="9" height="9" rx="1.5" fill="${c}" stroke="var(--halo)" stroke-width="2"/>`:l.t==='f'?`<path d="M${f1(x)} ${f1(y-5.5)}l5.5 5.5-5.5 5.5-5.5-5.5Z" fill="var(--halo)" stroke="${c}" stroke-width="2"/>`:`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.8" fill="${c}" stroke="var(--halo)" stroke-width="2"/>`}</g>`);cajas.push([x-6,y-6,x+6,y+6])}
-    if(q){cajas.push([q[0]-3,q[1]-1,q[0]+w+3,q[1]+fs*1.15+(rei?17:0)]);
+    if(q){cajas.push([q[0]-iz-3,q[1]-1,q[0]-iz+wr+3,q[1]+fs*1.15+(rei?17:0)]);
       out.push(`<text data-p="${l.id}" class="${cls}" x="${f1(q[0]+2)}" y="${f1(q[1]+fs*.92)}" font-size="${f1(fs)}">${n}</text>`);
       if(rei)out.push(`<text data-p="${l.id}" class="who" style="fill:var(--k${rei[2]===5?3:rei[2]})" x="${f1(reg?q[0]+w/2:q[0]+2)}" y="${f1(q[1]+fs*.92+16)}" font-size="${chico?14:16}" ${reg?'text-anchor="middle"':''}>${rei[1]}</text>`)}
   }
@@ -359,17 +379,19 @@ function va(k,x,y,ya){cancelAnimationFrame(anim);const a={...V},t0=performance.n
 const chica=()=>W<620||H<420;
 /* lo que tapa un cartel apoyado abajo a la izquierda: se descuenta de abajo o del costado, según qué deje más mapa */
 const tapado=c=>{const w=c.offsetWidth&&c.offsetLeft+c.offsetWidth+8,h=c.offsetWidth&&H-c.offsetTop+8;return(H-h)*W>=(W-w)*H?[0,h]:[w,0]};
+/* hasta dónde llega por arriba la referencia de razas */
+const techo=()=>{const e=$('#razas');return e.offsetHeight&&e.getBoundingClientRect().bottom-svg.getBoundingClientRect().top+18};
 function encuadra(pts,ya,kmax=1.7){marco=y=>encuadra(pts,y,kmax);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
-  const[izq,pie]=tapado(cinta),mg=Math.min(90,W*.13),arr=Math.min(78,H*(chica()?.25:.2)),ab=Math.max(Math.min(60,H*.14),pie&&pie+14),k=Math.max(kmin(),Math.min(kmax,(W-izq-2*mg)/Math.max(60,x1-x0),(H-arr-ab)/Math.max(60,y1-y0)));va(k,izq+(W-izq)/2-(x0+x1)/2*k,arr+(H-arr-ab)/2-(y0+y1)/2*k,ya)}
-const entero=ya=>{marco=entero;const M=MAPAS[E.mapa],k=Math.min(W/M.w,H/M.h);va(k,(W-M.w*k)/2,(H-M.h*k)/2,ya)};
+  const[izq,pie]=tapado(cinta),mg=Math.min(90,W*.13),arr=Math.max(Math.min(78,H*(chica()?.25:.2)),techo()),ab=Math.max(Math.min(60,H*.14),pie&&pie+14),k=Math.max(kmin(Math.max(0,techo())),Math.min(kmax,(W-izq-2*mg)/Math.max(60,x1-x0),(H-arr-ab)/Math.max(60,y1-y0)));va(k,izq+(W-izq)/2-(x0+x1)/2*k,arr+(H-arr-ab)/2-(y0+y1)/2*k,ya)}
+const entero=ya=>{marco=entero;const M=MAPAS[E.mapa],t=Math.max(0,techo()-10),k=Math.min(W/M.w,(H-t)/M.h);va(k,(W-M.w*k)/2,t+(H-t-M.h*k)/2,ya)};
 /* deja un lugar a la vista. En mapas chicos, en la parte del mapa que no tapa la ficha */
-const centra=(l,k,ya)=>{marco=y=>centra(l,k,y);const[izq,pie]=chica()?tapado(card):[0,0];va(k,izq+(W-izq)/2-l.x*k,(chica()?(60+H-pie)/2:H*.42)-l.y*k,ya)};
+const centra=(l,k,ya)=>{marco=y=>centra(l,k,y);const[izq,pie]=chica()?tapado(card):[0,0];va(k,izq+(W-izq)/2-l.x*k,(chica()?(Math.max(60,techo())+H-pie)/2:H*.42)-l.y*k,ya)};
 const detras=l=>chica()&&V.y+l.y*V.k>card.offsetTop-16&&V.x+l.x*V.k<card.offsetLeft+card.offsetWidth+8;
-const zoom=(f,cx=W/2,cy=H/2,ya)=>{marco=null;const k=Math.max(kmin(),Math.min(5,V.k*f)),q=k/V.k;va(k,cx-(cx-V.x)*q,cy-(cy-V.y)*q,ya)};
+const zoom=(f,cx=W/2,cy=H/2,ya)=>{marco=null;const k=Math.max(Math.min(V.k,kmin()),Math.min(5,V.k*f)),q=k/V.k;va(k,cx-(cx-V.x)*q,cy-(cy-V.y)*q,ya)};
 
 /* cambios de estado */
-function ponMapa(id){if(E.mapa===id)return false;E.mapa=id;ter.innerHTML=terreno(id);desde();document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.m===id;b.setAttribute('aria-pressed',on);if(on)$('#tabs').scrollLeft=b.offsetLeft-($('#tabs').clientWidth-b.offsetWidth)/2});$('#rei').hidden=id!=='B';return true}
-function desde(){ter.querySelectorAll('[data-desde]').forEach(e=>e.style.display=+e.dataset.desde>E.cap?'none':'');const g=$('#reinos');if(g)g.style.display=E.rei?'':'none'}
+function ponMapa(id){if(E.mapa===id)return false;E.mapa=id;ter.innerHTML=terreno(id);desde();document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.m===id;b.setAttribute('aria-pressed',on);if(on)$('#tabs').scrollLeft=b.offsetLeft-($('#tabs').clientWidth-b.offsetWidth)/2});$('#rei').hidden=!hayReinos(id);$('#rei').title=id==='B'?'Quién gobernaba cada tierra en los capítulos 14 a 17':'Quién gobierna cada tierra en este momento del libro';return true}
+function desde(){ter.querySelectorAll('[data-desde]').forEach(e=>e.style.display=+e.dataset.desde>E.cap?'none':'');const g=$('#reinos');if(g){g.style.display=E.rei?'':'none';g.querySelectorAll('[data-r]').forEach(e=>e.style.display=quien(REINO[E.mapa][e.dataset.r])?'':'none')}leyenda()}
 function ponRuta(id,ya){if(E.ruta===id&&CAPS[E.cap].rei){E.ruta=null;E.paso=-1;dibujaRutas();lado();entero();return}E.ruta=id;E.paso=-1;cierra();const r=RUTAS[id];const nuevo=ponMapa(r.m);dibujaRutas();lado();encuadra(r.pts,ya||nuevo,r.k)}
 function ponPaso(i){const r=RUTAS[E.ruta];if(i<0||i>=r.s.length)return;E.paso=i;E.tira=true;cierra();const nuevo=ponMapa(r.m);dibujaRutas();lado();const s=r.s[i],K=Math.max(1.5,r.k||0),p=i?r.tr[i-1].flatMap(q=>[q[0],q[3]]):[[s.x-180/K,s.y-135/K],[s.x+180/K,s.y+135/K]];encuadra(p,nuevo,K);const b=panel.querySelector('[aria-current]');if(b)b.scrollIntoView({block:'nearest'})}
 function ponLibro(b){if(E.libro===b)return;E.libro=b;const B=LIBROS[b],L=CAPS.slice(B.a,B.z+1),op=c=>`<option value="${CAPS.indexOf(c)}">${c.num?c.num+'. ':''}${c.t}</option>`;guarda('mapas-libro',b);
@@ -378,16 +400,18 @@ function ponLibro(b){if(E.libro===b)return;E.libro=b;const B=LIBROS[b],L=CAPS.sl
   $('#tabs').innerHTML=[...B.m].map(k=>`<button data-m="${k}" aria-pressed="false">${MAPAS[k].n}</button>`).join('');E.mapa=''}
 const ultimo=b=>{if(b==='s'){const g=parseInt(lee('silm-cap'),10);return g>=0&&g<=LIBROS.s.z?g:14}const i=CAPS.findIndex(c=>c.b===b&&c.h===lee('mapas-cap-'+b));return i<0?LIBROS[b].a:i};
 function ponCap(i,ya,ancla=true){const c=CAPS[i];ponLibro(c.b);E.cap=i;sel.value=i;$('#prev').disabled=i===LIBROS[c.b].a;$('#next').disabled=i===LIBROS[c.b].z;if(c.b==='s')guarda('silm-cap',i);else guarda('mapas-cap-'+c.b,c.h);if(ancla&&location.hash!=='#'+c.h)history.replaceState(null,'','#'+c.h);
-  E.rei=!!c.rei;$('#rei').setAttribute('aria-pressed',E.rei);E.ruta=c.rei?null:c.r[0]||null;E.paso=-1;cierra();panel.scrollTop=0;
+  E.rei=!!c.rei||E.fijo===c.b;$('#rei').setAttribute('aria-pressed',E.rei);E.ruta=c.rei?null:c.r[0]||null;E.paso=-1;cierra();panel.scrollTop=0;
   const m=c.r.length&&!c.rei?RUTAS[c.r[0]].m:c.m,nuevo=ponMapa(m);desde();dibujaRutas();lado();
   vista(ya||nuevo)}
 /* encuadre inicial del capítulo: su primera ruta, todas si conviene verlas juntas, o sus lugares si no hay viaje */
 function vista(ya){const c=CAPS[E.cap],r=RUTAS[c.r[0]];if(c.rei)return entero(ya);if(r)return encuadra(c.todo?c.r.map(i=>RUTAS[i]).filter(q=>q.m===r.m).flatMap(q=>q.pts):r.pts,ya,r.k);
   const L=c.b==='s'?[]:c.p.map(i=>LUG[i]).filter(l=>l.m===c.m);if(L.length)encuadra(L.map(l=>[l.x,l.y]),ya,1.4);else entero(ya)}
+/* qué elfos viven ahí, si es un reino de elfos en este libro */
+const elfos=l=>{const e=E.libro!=='s'&&ELFOS_TM.find(([b,id])=>id===l.base&&b.split(' ').includes(E.libro));return e?`<p>${e[2]}</p>`:''};
 function lugar(id,mueve){const l=LUG[id];if(!l)return;if(l.desde>E.cap)ponCap(l.desde);E.foco=l;const nuevo=ponMapa(l.m);if(nuevo)dibujaRutas();
   const caps=l.caps.filter(c=>CAPS[c].b===E.libro),mas=(igual[l.base]||[]).filter(x=>x!==l&&LIBROS[E.libro].m.includes(x.m));
   const otros=[l.muda&&E.cap>=l.muda[0]?'antes '+l.n:'',l.o].filter(Boolean).join(', ');
-  card.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>${nombre(l)}</h4><p class="s">${TIPO[l.t]}${otros?' · '+otros:''}</p><p>${l.d}</p>${caps.length?`<p class="s" style="margin-top:8px">Aparece en las rutas o lugares de:</p><div class="chips">${caps.map(c=>`<button data-cap="${c}" title="${CAPS[c].t}">${CAPS[c].c}</button>`).join('')}</div>`:''}${mas.length?`<p class="s" style="margin-top:8px">También está en otros mapas:</p><div class="chips">${mas.map(x=>`<button data-l="${x.id}">${MAPAS[x.m].n}</button>`).join('')}</div>`:''}`;
+  card.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>${nombre(l)}</h4><p class="s">${TIPO[l.t]}${otros?' · '+otros:''}</p><p>${l.d}</p>${elfos(l)}${caps.length?`<p class="s" style="margin-top:8px">Aparece en las rutas o lugares de:</p><div class="chips">${caps.map(c=>`<button data-cap="${c}" title="${CAPS[c].t}">${CAPS[c].c}</button>`).join('')}</div>`:''}${mas.length?`<p class="s" style="margin-top:8px">También está en otros mapas:</p><div class="chips">${mas.map(x=>`<button data-l="${x.id}">${MAPAS[x.m].n}</button>`).join('')}</div>`:''}`;
   card.hidden=false;card.scrollTop=0;if(mueve)centra(l,Math.max(V.k,Math.min(1.1,kmin()*2.2)),nuevo);else if(detras(l))centra(l,V.k);else etiqueta()}
 function cierra(){if(card.hidden)return;card.hidden=true;E.foco=null}
 
@@ -395,13 +419,17 @@ function cierra(){if(card.hidden)return;card.hidden=true;E.foco=null}
 const wiki=(f,n,a)=>`<a href="https://commons.wikimedia.org/wiki/File:${f}.svg">${n}</a> de ${a}`,IA='Ian Alexander',CC='Chiswick Chap';
 const fuente=c=>(c.b==='s'?`Beleriand sigue como guía el ${wiki('Sketch_Map_of_Beleriand','Sketch Map of Beleriand',CC)}`
   :`Los mapas siguen como guía el ${wiki('Sketch_Map_of_Middle-earth','Sketch Map of Middle-earth',IA)}, el ${wiki('Sketch_Map_of_The_Shire','Sketch Map of The Shire',CC)} y `+(c.b==='h'?`${wiki('Elvenking,_Erebor,_Esgaroth','Elvenking, Erebor, Esgaroth',IA)}. La Montaña Solitaria está dibujada según la descripción del libro. Los originales son`:`${wiki('Battle_of_the_Pelennor_Fields','Battle of the Pelennor Fields',IA)}. Los originales son`))+(c.b==='s'?' (CC BY-SA 4.0) y se comparte con la misma licencia.':' CC BY-SA 4.0 y estos mapas se comparten con la misma licencia.');
+/* con los reinos a la vista, qué raza es cada color */
+function leyenda(){const v=E.rei&&hayReinos(E.mapa)?REINO[E.mapa].filter(quien):[],e=$('#pueblos'),hay=c=>v.some(r=>r.c===c);let g='';
+  $('#razas').innerHTML=RAZAS[E.libro].filter(([c])=>hay(c)).map(([c,n,gr])=>{const pre=(g&&gr!==g?'</div>':'')+(gr&&gr!==g?`<div><b>${gr}</b>`:'');g=gr;return`${pre}<span><i style="--c:var(--k${c})"></i>${typeof n==='string'?n:n(new Set(v.filter(r=>r.c===c).map(quien)))}</span>`}).join('')+(g?'</div>':'');
+  if(e)e.innerHTML=(E.libro!=='s'&&v.length?['Los límites de los reinos son aproximados.']:[]).concat(Object.entries(ELFOS[E.libro]).filter(([c])=>hay(+c)).map(q=>q[1])).map(t=>`<span>${t}</span>`).join('')}
 function lado(){tira();const c=CAPS[E.cap];
   const pasos=(id,r)=>`<div class="walk" style="--c:var(--r${r.c})"><button data-mv="-1" ${E.paso<1?'disabled':''}>Anterior</button><button data-mv="1" ${E.paso>=r.s.length-1?'disabled':''}>${E.paso<0?'Seguir paso a paso':'Siguiente'}</button></div><ol class="steps" style="--c:var(--r${r.c})">${r.s.map((s,i)=>`<li><button data-paso="${i}" ${i===E.paso?'aria-current="step"':''}><em>${i+1}</em><span><b>${s.t}</b>${s.d}</span></button></li>`).join('')}</ol>`;
-  panel.innerHTML=`${c.b==='a'&&c.num?`<p class="de">${c.g}, capítulo ${c.num}</p>`:''}<h2>${c.t}</h2><p>${c.d}</p>`+
+  panel.innerHTML=`${c.b==='a'&&c.num?`<p class="de">${c.g}, capítulo ${c.num}</p>`:''}<h2>${c.t}</h2><p>${c.d}</p><div id="pueblos"></div>`+
    (c.r.length?`<h3>${c.r.length>1?'Rutas del capítulo':'Ruta del capítulo'}</h3>`+c.r.map(id=>{const r=RUTAS[id],ab=id===E.ruta;return`<button class="rt" data-ruta="${id}" aria-expanded="${ab}" style="--c:var(--r${r.c})"><i></i><span>${r.n}${r.m!==c.m?`<small>En el mapa de ${MAPAS[r.m].n}</small>`:''}</span></button>${ab?pasos(id,r):''}`}).join(''):'')+
    `<h3>Lugares para ubicar</h3><div class="chips">${c.p.map(id=>`<button data-l="${id}">${nombre(LUG[id])}</button>`).join('')}</div>
    <footer><div class="key"><span><svg viewBox="0 0 44 8"><path d="M2 4H42" stroke="currentColor" stroke-width="3"/></svg>Por tierra</span><span><svg viewBox="0 0 44 8"><path d="M2 4H42" stroke="currentColor" stroke-width="3" stroke-dasharray="9 6"/></svg>${c.b==='s'?'Por mar':'Por agua'}</span><span><svg viewBox="0 0 44 8"><path d="M2 4H42" stroke="currentColor" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/></svg>${c.rei?'Recorrido del texto':c.pun||'Por el aire'}</span></div>
-   Los pasos cuentan lo que pasa en el capítulo elegido, no en los siguientes. El libro da los puntos del camino; las líneas entre ellos son aproximadas.${c.m==='A'?' Tolkien no publicó un mapa de Arda en esta época: las posiciones de Aman y del este son una interpretación del texto.':''}<br><br>Mapas hechos para lectura personal, sin relación con el Tolkien Estate. ${fuente(c)}</footer>`}
+   Los pasos cuentan lo que pasa en el capítulo elegido, no en los siguientes. El libro da los puntos del camino; las líneas entre ellos son aproximadas.${c.m==='A'?' Tolkien no publicó un mapa de Arda en esta época: las posiciones de Aman y del este son una interpretación del texto.':''}<br><br>Mapas hechos para lectura personal, sin relación con el Tolkien Estate. ${fuente(c)}</footer>`;leyenda()}
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.ruta)ponRuta(d.ruta);else if(d.paso)ponPaso(+d.paso);else if(d.mv){ponPaso(E.paso+ +d.mv);const n=panel.querySelector(`[data-mv="${d.mv}"]`);if(n)n.focus({preventScroll:true})}else if(d.l)lugar(d.l,true)});
 card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cap)ponCap(+b.dataset.cap);else if(b.dataset.l)lugar(b.dataset.l,true);else{cierra();etiqueta()}});
@@ -441,7 +469,7 @@ $('#libros').addEventListener('click',e=>{const b=e.target.closest('button');if(
 sel.addEventListener('change',()=>ponCap(+sel.value));
 $('#prev').addEventListener('click',()=>ponCap(Math.max(LIBROS[E.libro].a,E.cap-1)));$('#next').addEventListener('click',()=>ponCap(Math.min(LIBROS[E.libro].z,E.cap+1)));
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cierra();ponMapa(b.dataset.m);dibujaRutas();entero(true)});
-$('#rei').addEventListener('click',e=>{E.rei=!E.rei;e.currentTarget.setAttribute('aria-pressed',E.rei);desde();etiqueta()});
+$('#rei').addEventListener('click',e=>{E.rei=!E.rei;e.currentTarget.setAttribute('aria-pressed',E.rei);if(E.libro!=='s')E.fijo=E.rei?E.libro:'';desde();marco?marco():etiqueta()});
 $('#zi').addEventListener('click',()=>zoom(1.5));$('#zo').addEventListener('click',()=>zoom(1/1.5));$('#zf').addEventListener('click',()=>entero());
 
 /* buscador */
