@@ -6,17 +6,17 @@ async function abre(w,h,src){localStorage.clear();localStorage.setItem('mapas-me
 const lee=m=>{const T=[...m.d.querySelectorAll('#ov text[data-p]')].map(t=>{const b=t.getBBox();return{p:t.dataset.p,t:t.textContent,c:t.getAttribute('class')||'',b:[b.x,b.y+b.height*.16,b.x+b.width,b.y+b.height*.84]}});return T};
 (async()=>{for(const t of(Q.get('t')||'412x765,1440x860').split(',')){const[w,h]=t.split('x').map(Number);const v=await abre(w,h,Q.get('viejo')),n=await abre(w,h,Q.get('base'));
   for(const L of(Q.get('libro')||'s,h,a').split(',')){for(const m of[v,n])m.d.querySelectorAll('#libros button')[LIB[L]].click();const caps=[...n.d.querySelector('#cap').options].map(o=>o.value);
-   const pierde={},gana={},ali={},falta={},pisan={};let vistas=0,na=0,ns=0,nt=0,max=0,maxd='';
+   const pierde={},gana={},ali={},falta={},pisan={};const P={};let vistas=0,na=0,ns=0,nt=0,max=0,maxd='';
    for(const c of caps){for(const m of[v,n]){const s=m.d.querySelector('#cap');s.value=c;s.dispatchEvent(new m.W.Event('change',{bubbles:true}))}
     for(const vista of['ruta','cerca','entero']){for(const m of[v,n]){if(vista==='cerca')m.d.querySelector('#zi').click();if(vista==='entero')m.d.querySelector('#zf').click()}
      for(const rei of[0,1]){const b=n.d.querySelector('#rei');if(b.offsetWidth===0&&rei)continue;for(const m of[v,n]){const r=m.d.querySelector('#rei');if(r.offsetWidth&&(r.getAttribute('aria-pressed')==='true')!==!!rei)r.click()}
       await 0;const A=lee(v),B=lee(n),k=a=>a.c.includes('who')?'w '+a.t:a.t,sa=new Set(A.map(k)),sb=new Set(B.filter(x=>!x.c.includes('otro')).map(k));vistas++;nt+=sb.size;
       for(const x of sa)if(!sb.has(x))pierde[x]=(pierde[x]||0)+1;for(const x of sb)if(!sa.has(x))gana[x]=(gana[x]||0)+1;
-      const O=B.filter(x=>x.c.includes('otro'));na+=O.length;if(O.length>max){max=O.length;maxd=c+' '+vista+' '+rei}
+      const O=B.filter(x=>x.c.includes('otro'));const pant=(n.d.querySelectorAll('#ov text[data-p]')),R=[...pant].map(t=>[t.getBoundingClientRect(),(t.getAttribute('class')||'').includes('otro')]).filter(([r])=>r.right>0&&r.left<w&&r.bottom>50&&r.top<h-(w<560?100:0)),ve=R.filter(q=>q[1]).length,to=R.length-ve;(P[vista]??=[0,0,0,0,'']);P[vista][0]++;P[vista][1]+=ve;P[vista][2]+=to;if(ve>P[vista][3]){P[vista][3]=ve;P[vista][4]=c+' '+rei+' de '+to}na+=O.length;if(O.length>max){max=O.length;maxd=c+' '+vista+' '+rei}
       for(const o of O){const pr=B.find(x=>x.p===o.p&&!x.c.includes('otro')&&!x.c.includes('who'));const q=pr.t+' '+o.t;ali[q]=(ali[q]||0)+1;for(const z of B)if(z!==o&&o.b[0]<z.b[2]&&o.b[2]>z.b[0]&&o.b[1]<z.b[3]&&o.b[3]>z.b[1]){const q=o.t+' / '+z.t;pisan[q]=(pisan[q]||0)+1}
        if(o.b[0]<0)0}
      }}}
-   di(`${t} ${L}: ${vistas} vistas, ${nt} nombres, ${na} otros nombres (máximo ${max} en ${maxd})\nPIERDE ${lista(pierde)}\nGANA ${lista(gana)}\nPISAN ${lista(pisan)}\nOTROS ${lista(ali)}`)}
+   di(`${t} ${L}: ${vistas} vistas, ${nt} nombres, ${na} otros nombres (máximo ${max} en ${maxd})\nEN PANTALLA ${Object.entries(P).map(([v,p])=>v+': '+(p[1]/p[0]).toFixed(1)+' otros y '+(p[2]/p[0]).toFixed(1)+' nombres por vista, máximo '+p[3]+' en '+p[4]).join(' · ')}\nPIERDE ${lista(pierde)}\nGANA ${lista(gana)}\nPISAN ${lista(pisan)}\nOTROS ${lista(ali)}`)}
   v.f.remove();n.f.remove()}
  di('TERMINÓ TODO');document.title='Listo'})().catch(e=>{di('ERROR '+e.stack);document.title='Error'});
 </script></body></html>
