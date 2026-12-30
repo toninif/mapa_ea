@@ -401,7 +401,7 @@ function etiqueta(){
     const q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(mide(o,0)))||(on?pos.find(o=>cabe(mide(o,0))):null);
     const punto=!reg&&!g;
     /* un nombre que cambió y quedó sin lugar tiene otra oportunidad al final */
-    const nuevo=ot&&l.muda&&on,e={l,n,cls,q,f:0,pos:nuevo&&!rei&&reg?[...pos,...corre()]:pos,nuevo,fs,w,rei,fw,mide,ot};
+    const nuevo=ot&&l.muda,e={l,n,cls,q,f:0,pos:nuevo&&!rei&&reg?[...pos,...corre()]:pos,nuevo,fs,w,rei,fw,mide,ot};
     if(!q&&nuevo&&!punto)puestos.push(e);
     if(!q&&!(punto&&on))continue;
     if(punto){if(cajas.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])&&!on)continue;
