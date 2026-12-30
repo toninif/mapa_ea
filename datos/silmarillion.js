@@ -354,16 +354,16 @@ Bhithlum:[13,'Hísilómë'],Bdoriath:[10,'Eglador'],Bgondolin:[15,'Ondolindë'],
 Bfrontera:[13,'Marca de Maedhros'],Bhondonada:[13,'Brecha de Maglor'],Bnirnaeth:[20,'Haudh-en-Ndengin'],
 Dnumenor:[25,'Elenna'],Dmithlond:[25,'Puertos Grises'],Dhimling:[25,'Himring'],Dimladris:[25,'Rivendel'],Deregion:[25,'Acebeda'],Dkhazad:[26,'Moria'],Dlorien:[26,'Lothlórien'],Dverde:[26,'Bosque Negro'],
 Ddolguldur:[26,'Amon Lanc'],Dgladios:[26,'Loeg Ningloron'],Derebor:[25,'La Montaña Solitaria'],Dorodruin:[25,'Monte del Destino'],Dminasanor:[26,'Minas Tirith'],Dminasithil:[26,'Minas Morgul']};
-/* lo mismo con los nombres traducidos y los apodos, que son muchos: aparecen recién al acercarse */
+/* lo mismo con los nombres traducidos y los apodos de tierras, cordilleras y mares, que son muchos: aparecen recién al acercarse. Los de vados, colinas y palacios quedan en la ficha */
 const TRADUCIDO={
-Aaman:[1,'El Reino Bendecido'],Aalqualonde:[5,'El Puerto de los Cisnes'],Aeressea:[5,'La Isla Solitaria'],Ahelcaraxe:[3,'El Hielo Crujiente'],Abelegaer:[1,'El Gran Mar'],Aekkaia:[1,'El Mar Exterior'],Ahierro:[14,'Ered Engrin'],
-Aeredluin:[3,'Montañas Azules'],Ahithaeglir:[3,'Montañas Nubladas'],Aanduin:[3,'El Río Grande'],Acuivienen:[3,'Las Aguas del Despertar'],Aorocarni:[3,'Montañas del Este'],Acalacirya:[5,'La Hendedura de la Luz'],
-Bangband:[3,'Los Infiernos de Hierro'],Bengrin:[3,'Montañas de Hierro'],Blammoth:[9,'El Gran Eco'],Bcirith:[13,'La Grieta del Arcoíris'],Bannon:[13,'La Puerta de los Noldor'],Beredlomin:[13,'Montañas del Eco'],Beredwethrin:[13,'Montañas de la Sombra'],
-Bnevrast:[13,'La Costa de Aquende'],Bdorthonion:[13,'Tierra de los Pinos'],Bgorgoroth:[9,'Montañas del Terror'],Bnandungortheb:[9,'Valle de la Muerte Terrible'],Bechoriath:[15,'Montañas Circundantes'],Bcristhorn:[15,'La Grieta de las Águilas'],
-Bmenegroth:[10,'Las Mil Cavernas'],Biantiaur:[14,'El Puente Viejo'],Barossiach:[14,'Vados del Aros'],Baelinuial:[14,'Lagunas del Crepúsculo'],Bandram:[14,'La Muralla Larga'],Bfaroth:[13,'El Alto Faroth'],Btalath:[14,'La Planicie Guardada'],
-Bamonethir:[13,'La Colina de los Espías'],Bamonrudh:[14,'La Colina Calva'],Bfalas:[10,'La Costa'],Bhimlad:[14,'La Llanura Fría'],Bhimring:[13,'La Colina Siempre Fría'],Bsarnathrad:[10,'El Vado de Piedras'],Beredluin:[3,'Montañas Azules'],
-Btolgalen:[14,'La Isla Verde'],Bamonereb:[10,'La Colina Solitaria'],Btaurim:[14,'El Bosque entre Ríos'],Bnantathren:[14,'Tierra de los Sauces'],Bbelegaer:[1,'El Gran Mar'],
-Cmeneltarma:[25,'El Pilar del Cielo'],Cnoirinan:[25,'El Valle de las Tumbas'],Cbelegaer:[25,'El Gran Mar'],
+Aaman:[1,'El Reino Bendecido'],Aeressea:[5,'La Isla Solitaria'],Ahelcaraxe:[3,'El Hielo Crujiente'],Abelegaer:[1,'El Gran Mar'],Aekkaia:[1,'El Mar Exterior'],Ahierro:[14,'Ered Engrin'],
+Aeredluin:[3,'Montañas Azules'],Ahithaeglir:[3,'Montañas Nubladas'],Aanduin:[3,'El Río Grande'],Acuivienen:[3,'Las Aguas del Despertar'],Aorocarni:[3,'Montañas del Este'],
+Bengrin:[3,'Montañas de Hierro'],Blammoth:[9,'El Gran Eco'],Beredlomin:[13,'Montañas del Eco'],Beredwethrin:[13,'Montañas de la Sombra'],
+Bnevrast:[13,'La Costa de Aquende'],Bdorthonion:[13,'Tierra de los Pinos'],Bgorgoroth:[9,'Montañas del Terror'],Bnandungortheb:[9,'Valle de la Muerte Terrible'],Bechoriath:[15,'Montañas Circundantes'],
+Baelinuial:[14,'Lagunas del Crepúsculo'],Bandram:[14,'La Muralla Larga'],Bfaroth:[13,'El Alto Faroth'],Btalath:[14,'La Planicie Guardada'],
+Bfalas:[10,'La Costa'],Bhimlad:[14,'La Llanura Fría'],Beredluin:[3,'Montañas Azules'],
+Btolgalen:[14,'La Isla Verde'],Btaurim:[14,'El Bosque entre Ríos'],Bnantathren:[14,'Tierra de los Sauces'],Bbelegaer:[1,'El Gran Mar'],
+Cbelegaer:[25,'El Gran Mar'],
 Dbelegaer:[25,'El Gran Mar'],Deredluin:[25,'Montañas Azules'],Damonsul:[25,'La Cima de los Vientos'],Dhithaeglir:[25,'Montañas Nubladas'],Ddagorlad:[25,'La Llanura de la Batalla'],Dmordor:[25,'La Tierra Negra'],Dbaraddur:[25,'La Torre Oscura'],Danduin:[25,'El Río Grande']};
 /* ============ RUTAS ============  pasos: [lugar o [x,y], título, texto, modo, puntos intermedios, título hasta que se lee el paso (solo si el otro cuenta algo)]
    modo: '' por tierra · 's' por mar · 'v' por el aire */
