@@ -332,7 +332,7 @@ function etiqueta(){
     for(const g of grupo.values()){g.w=g.n.length>1?14+g.n.map(i=>String(i+1)).join('·').length*7:24;cajas.push([g.x-g.w/2-1,g.y-13,g.x+g.w/2+1,g.y+13])}}
   const flechas=R?R.tr.map((s,i)=>{const T=s[Math.floor(s.length/2)],largo=Math.hypot(R.s[i+1].x-R.s[i].x,R.s[i+1].y-R.s[i].y)*k;if(largo<46||(E.paso>=0&&i>=E.paso))return null;const u=s.length%2?.5:0,b=t=>[0,1].map(j=>(1-t)**3*T[0][j]+3*(1-t)**2*t*T[1][j]+3*(1-t)*t*t*T[2][j]+t**3*T[3][j]),a=b(u),d=b(u+.06),g=Math.atan2(d[1]-a[1],d[0]-a[0])*180/Math.PI;const q=[a[0]*k,a[1]*k];cajas.push([q[0]-8,q[1]-7,q[0]+8,q[1]+7]);return[q,g]}):[];
   const pasoL=R&&E.paso>=0?R.s[E.paso].l:null,val=l=>l===E.foco?0:l===pasoL?1:enRuta.has(l)?2:E.mapa!=='B'&&reinoDe(l)?2.5:cap.p.includes(l.id)?3:l.p*2+(l.t==='r'?2:3);
-  const lista=Object.values(LUG).filter(visible).map(l=>[val(l),l]).filter(([v,l])=>v<4||l.p===1||(l.p===2&&k>.5)||(l.p===3&&k>.95)).map(([v,l])=>[v,l,v>3.5&&reinoDe(l)?3.5:v]).sort((a,b)=>a[2]-b[2]);
+  const lista=Object.values(LUG).filter(visible).map(l=>[val(l),l]).filter(([v,l])=>v<4||l.p===1||(l.p===2&&k>.5)||(l.p===3&&k>.95)||reinoDe(l)).map(([v,l])=>[v,l,v>3.5&&reinoDe(l)?3.5:v]).sort((a,b)=>a[2]-b[2]);
   const m=[];
   for(const[v,l]of lista){
     const reg='rgw'.includes(l.t)||l.t==='sea',x=l.x*k,y=l.y*k,n=nombre(l),g=enRuta.has(l)?[...grupo.values()].find(g=>Math.hypot(g.x-x,g.y-y)<15):null,on=v<4;
@@ -344,7 +344,7 @@ function etiqueta(){
     /* un reino sin lugar para su nombre lo corre un poco antes de esconderlo */
     if(reg&&!g&&rei)for(const dy of[-.55,-1.5,.4,1.3,-2.4])for(const dx of[-16,16,-32,32])pos.push([x-w/2+dx,y+fs*dy]);
     else pos=[[x+dx,y-fs*.6],[x-dx-w,y-fs*.6],[x-w/2,y-(g?14:8)-fs*1.15],[x-w/2,y+(g?14:8)],[x+dx*.7,y-fs*1.5],[x+dx*.7,y+fs*.35]];
-    const wr=rei&&E.mapa!=='B'?Math.max(w,ancho(rei[1],(chico?14:16)+'px Fondamento')+4):w,iz=reg?(wr-w)/2:0,cabe=([a,b])=>!choca([a-iz,b,a-iz+wr,b+fs*1.15+(rei?17:0)]),q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(o))||(on?pos.find(cabe):null);
+    const wr=rei?Math.max(w,ancho(rei[1],(chico?14:16)+'px Fondamento')+4):w,iz=reg?(wr-w)/2:0,cabe=([a,b])=>!choca([a-iz,b,a-iz+wr,b+fs*1.15+(rei?17:0)]),q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(o))||(on?pos.find(cabe):null);
     const punto=!reg&&!g;
     if(!q&&!(punto&&on))continue;
     if(punto){if(cajas.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])&&!on)continue;
