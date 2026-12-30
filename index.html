@@ -354,6 +354,7 @@ const dice=l=>[l.d,...l.mas.map(([c,t])=>c<=E.cap&&t)].filter(Boolean).join(' ')
 /* quién gobierna en este capítulo, o nada si el reino es de otro libro o de otro momento */
 const quien=r=>{const q=r.b===E.libro&&r.q.find(q=>E.cap<=q[0]);return q&&q[1]!=='-'?q[1]:''};
 const reinoDe=l=>{const r=E.rei&&(REINO[E.mapa]||[]).find(r=>r.l===l.id&&quien(r));return r?[l.id,quien(r),r.c]:null};
+const ajeno=(l,x,y)=>REINO[E.mapa].some(r=>r.l!==l.id&&quien(r)&&dentro(x,y,r.p));
 /* el botón aparece si el mapa tiene algún reino para mostrar en este capítulo */
 const hayReinos=id=>(REINO[id]||[]).some(r=>quien(r)&&LUG[r.l]);
 
@@ -383,8 +384,8 @@ function etiqueta(){
     const rei=reinoDe(l),fw=chico?13:14.5,dx=g?g.w/2+4:9;let pos;
     if(reg&&!g)pos=[[x-w/2,y-fs*.55],[x-w/2,y-fs*1.5],[x-w/2,y+fs*.4]].slice(0,on||rei?3:1);
     else pos=[[x+dx,y-fs*.6],[x-dx-w,y-fs*.6,1],[x-dx-w,y-fs*.6],[x-w/2,y-(g?14:8)-fs*1.15-(rei?fw:0)],[x-w/2,y+(g?14:8)],[x+dx*.7,y-fs*1.5],[x+dx*.7,y+fs*.35]];
-    /* un reino sin lugar para su nombre lo corre un poco antes de esconderlo */
-    if(rei&&!g)pos.push(...CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]));
+    /* un reino sin lugar para su nombre lo corre un poco antes de esconderlo, sin llevarlo arriba de otro reino */
+    if(rei&&!g)pos.push(...CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]).filter(([a,b])=>!reg||!ajeno(l,(a+w/2)/k,(b+fs)/k)));
     const wr=rei?Math.max(w,ancho(rei[1],'700 '+fw+'px "Alegreya Sans"')+4):w,iz=([,,fin])=>reg?(wr-w)/2:fin?wr-w:0,cabe=o=>!choca([o[0]-iz(o),o[1],o[0]-iz(o)+wr,o[1]+fs*1.15+(rei?fw:0)]),q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(o))||(on?pos.find(cabe):null);
     const punto=!reg&&!g;
     if(!q&&!(punto&&on))continue;
