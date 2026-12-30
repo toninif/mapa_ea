@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapas de Tolkien</title>
 <meta name="claude:search" content="Atlas plano e interactivo para acompañar la lectura de Tolkien en español: El Silmarillion, El Hobbit y El Señor de los Anillos. Se elige libro y capítulo y la página muestra el mapa que corresponde, los lugares que se nombran y las rutas de los personajes paso a paso. Mapas en tinta china de Beleriand, Arda, la Comarca, Rohan, Gondor, Mordor, el Pelennor y la Montaña Solitaria. Tolkien map, Middle-earth, LOTR journey, Beleriand, reading companion.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fondamento:ital@0;1&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#151618" media="(prefers-color-scheme:dark)">
+<link rel="preload" href="letras/fondamento.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* las letras van con la página, para que se vea igual sin internet */
+@font-face{font-family:Fondamento;src:url(letras/fondamento.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fondamento;font-style:italic;src:url(letras/fondamento-italica.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(letras/alegreya-sans-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(letras/alegreya-sans-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:700;src:url(letras/alegreya-sans-700.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;
 /* Tinta china: de día, tinta negra sobre papel; de noche, tinta blanca sobre papel negro. El color queda solo para rutas y reinos.
    agua = tinta diluida, se usa siempre transparente */
@@ -345,7 +355,7 @@ function etiqueta(){
   if(R){R.s.forEach((s,i)=>{if(s.l)enRuta.add(s.l);const g=[...grupo.values()].find(g=>Math.hypot(g.x-s.x*k,g.y-s.y*k)<15);if(g){g.n.push(i);if(s.l)g.l=s.l}else grupo.set(i,{x:s.x*k,y:s.y*k,n:[i],l:s.l})});
     for(const g of grupo.values()){g.w=g.n.length>1?14+g.n.map(i=>String(i+1)).join('·').length*7:24;cajas.push([g.x-g.w/2-1,g.y-13,g.x+g.w/2+1,g.y+13])}}
   const flechas=R?R.tr.map((s,i)=>{const T=s[Math.floor(s.length/2)],largo=Math.hypot(R.s[i+1].x-R.s[i].x,R.s[i+1].y-R.s[i].y)*k;if(largo<46||(E.paso>=0&&i>=E.paso))return null;const u=s.length%2?.5:0,b=t=>[0,1].map(j=>(1-t)**3*T[0][j]+3*(1-t)**2*t*T[1][j]+3*(1-t)*t*t*T[2][j]+t**3*T[3][j]),a=b(u),d=b(u+.06),g=Math.atan2(d[1]-a[1],d[0]-a[0])*180/Math.PI;const q=[a[0]*k,a[1]*k];cajas.push([q[0]-8,q[1]-7,q[0]+8,q[1]+7]);return[q,g]}):[];
-  const pasoL=R&&E.paso>=0?R.s[E.paso].l:null,val=l=>l===E.foco?0:l===pasoL?1:enRuta.has(l)?2:reinoDe(l)?2.5:cap.p.includes(l.id)?3:l.p*2+(l.t==='r'?2:3);
+  const pasoL=R&&E.paso>=0?R.s[E.paso].l:null,val=l=>l===E.foco?0:l===pasoL?1:enRuta.has(l)?2:reinoDe(l)?(l.t==='r'?2.4:2.5):cap.p.includes(l.id)?3:l.p*2+(l.t==='r'?2:3);
   const lista=Object.values(LUG).filter(visible).map(l=>[val(l),l]).filter(([v,l])=>v<4||l.p===1||(l.p===2&&k>.5)||(l.p===3&&k>.95)||reinoDe(l)).map(([v,l])=>[v,l,v>3.5&&reinoDe(l)?3.5:v]).sort((a,b)=>a[2]-b[2]);
   const m=[];
   for(const[v,l]of lista){
@@ -357,7 +367,7 @@ function etiqueta(){
     if(reg&&!g)pos=[[x-w/2,y-fs*.55],[x-w/2,y-fs*1.5],[x-w/2,y+fs*.4]].slice(0,on||rei?3:1);
     else pos=[[x+dx,y-fs*.6],[x-dx-w,y-fs*.6],[x-w/2,y-(g?14:8)-fs*1.15],[x-w/2,y+(g?14:8)],[x+dx*.7,y-fs*1.5],[x+dx*.7,y+fs*.35]];
     /* un reino sin lugar para su nombre lo corre un poco antes de esconderlo */
-    if(reg&&!g&&rei)pos.push(...CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]));
+    if(rei&&!g)pos.push(...CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]));
     const wr=rei?Math.max(w,ancho(rei[1],(chico?14:16)+'px Fondamento')+4):w,iz=reg?(wr-w)/2:0,cabe=([a,b])=>!choca([a-iz,b,a-iz+wr,b+fs*1.15+(rei?17:0)]),q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(o))||(on?pos.find(cabe):null);
     const punto=!reg&&!g;
     if(!q&&!(punto&&on))continue;
@@ -557,6 +567,8 @@ let ini=delHash();if(ini<0){const b=lee('mapas-libro');ini=ultimo(LIBROS[b]?b:'s
 ponCap(ini,true,false);listo=true;
 addEventListener('hashchange',()=>{const i=delHash();if(i>=0&&i!==E.cap)ponCap(i,false,false)});
 if(document.fonts)document.fonts.ready.then(()=>{for(const k in anchoC)delete anchoC[k];etiqueta()});
+/* copia para abrir sin internet: ver sw.js */
+if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
