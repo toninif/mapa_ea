@@ -250,8 +250,8 @@ adurant|Adurant|1665|1322|w|3||Sexto y último afluente. A mitad de camino se di
 `);
 /* lugares que existen recién desde un capítulo */
 Object.entries({nargothrond:13,vinyamar:13,frontera:13,hondonada:13,amonethir:13,nimras:14,gondolin:15,estolad:17,nirnaeth:20,ephel:21}).forEach(([i,c])=>LUG['B'+i].desde=c);
-/* nombres que cambian durante el libro: [desde qué capítulo, nombre nuevo] */
-LUG.Bdorthonion.muda=[18,'Taur-nu-Fuin'];LUG.Bardgalen.muda=[18,'Anfauglith'];LUG.Btolsirion.muda=[18,'Tol-in-Gaurhoth'];LUG.Bascar.muda=[22,'Rathlóriel'];
+/* nombres que cambian durante el libro: [desde qué capítulo, nombre nuevo]. Va el capítulo que sigue al cambio, igual que en los reinos */
+LUG.Bdorthonion.muda=[19,'Taur-nu-Fuin'];LUG.Bardgalen.muda=[19,'Anfauglith'];LUG.Btolsirion.muda=[19,'Tol-in-Gaurhoth'];LUG.Bascar.muda=[23,'Rathlóriel'];
 alta('C',`
 meneltarma|Meneltarma|880|612|m|1|El Pilar del Cielo|La montaña del centro de la isla. En la cima está el lugar sagrado de Ilúvatar.
 armenelos|Armenelos|985|600|c|1|La Dorada|La ciudad de los Reyes, cerca de Meneltarma.
@@ -442,7 +442,7 @@ const CAPS=[
 {t:'De los Noldor en Beleriand',m:'B',d:'Fijate en dos lugares: Nevrast, en la costa, donde vive Turgon, y un valle escondido entre las montañas, al este del Sirion. Mientras tanto, Galadriel vive en Doriath.',r:['r15'],p:'Bvinyamar Bnevrast Bgondolin Bechoriath Bmenegroth Bnargothrond'},
 {t:'De Maeglin',m:'B',d:'Todo ocurre en la franja que va de Gondolin a Nan Elmoth, pasando por el borde norte de Doriath. El mismo camino se recorre tres veces: la ida de Aredhel, la vuelta con su hijo y la persecución de Eöl.',r:['r16a','r16b','r16c'],p:'Bgondolin Bbrithiach Bnandungortheb Barossiach Bhimlad Bnanelmoth'},
 {t:'De la llegada de los Hombres al Occidente',m:'B',d:'Tres pueblos cruzan las Ered Luin y paran primero en Estolad. Después se separan: la Casa de Bëor va a Dorthonion, el Pueblo de Haleth a Brethil y la Casa de Hador a Dor-lómin. Conviene retener esos tres destinos.',r:['r17a','r17b','r17c','r17d'],p:'Bestolad Bossiriand Bthargelion Bladros Bdorthonion Bbrethil Bdorlomin'},
-{t:'De la ruina de Beleriand y la caída de Fingolfin',m:'B',d:'La Dagor Bragollach rompe la línea del norte. Tres nombres cambian y los vas a ver distintos en el mapa: Ard-galen pasa a ser Anfauglith, Dorthonion es Taur-nu-Fuin y Tol Sirion es Tol-in-Gaurhoth.',r:['r18a','r18b','r18c','r18d','r18e','r18f'],p:'Bangband Bardgalen Bdorthonion Btolsirion Bserech Bhimring Bhondonada Bbaradeithel Bnargothrond Bbrethil Bgondolin'},
+{t:'De la ruina de Beleriand y la caída de Fingolfin',m:'B',d:'La Dagor Bragollach rompe la línea del norte. Son seis rutas cortas, casi todas al mismo tiempo. Después de este capítulo, tres lugares del mapa cambian de nombre.',r:['r18a','r18b','r18c','r18d','r18e','r18f'],p:'Bangband Bardgalen Bdorthonion Btolsirion Bserech Bhimring Bhondonada Bbaradeithel Bnargothrond Bbrethil Bgondolin'},
 {t:'De Beren y Lúthien',m:'B',d:'La historia arranca en Dorthonion y va y viene entre tres lugares: Doriath, Nargothrond y la isla de Sauron en el Paso del Sirion. Recién al final sube a Angband. Son tres rutas, en orden.',r:['r19a','r19b','r19c'],p:'Baeluin Bdorthonion Bneldoreth Bmenegroth Bnargothrond Btolsirion Bangband Bbrethil'},
 {t:'De la Quinta Batalla: Nirnaeth Arnoediad',m:'B',d:'El plan es una pinza sobre Anfauglith: Fingon desde el oeste y Maedhros desde el este. Mirá las rutas de los dos juntas.',r:['r20b','r20d','r20c','r20e','r20f','r20a'],p:'Bardgalen Bbaradeithel Bhimring Bserech Bgondolin Bangband Bnirnaeth Bbalar Btolgalen'},
 {t:'De Túrin Turambar',m:'B',d:'Túrin se mueve sobre todo por el oeste, entre el Sirion y el Narog. Cada lugar es una etapa con un nombre nuevo: Doriath, Amon Rûdh, Nargothrond, Brethil. Las Cruces del Teiglin son el nudo por donde pasan todos.',r:['r21a','r21b','r21c'],p:'Bdorlomin Bmenegroth Bamonrudh Bivrin Bnargothrond Btumhalad Bcruces Bbrethil Bcabed Bamonethir'},
