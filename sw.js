@@ -1,3 +1,5 @@
+/* SOLO PRUEBA: simula que no hay red cuando está puesta la marca */
+{const real=self.fetch.bind(self);self.fetch=async(...a)=>{if(await(await caches.open('prueba')).match('https://corte.test/'))throw new TypeError('sin red');return real(...a)}}
 /* Guarda una copia de los mapas en el teléfono o la computadora, para abrirlos sin internet.
    Con conexión siempre se usa lo que está publicado, así un cambio se ve apenas se sube. La copia se renueva entera cada vez que se abre la página.
    Si se suma un archivo que la página necesita, hay que agregarlo a esta lista. */

@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Sin red</title><pre id="p" style="font:15px sans-serif;white-space:pre-wrap"></pre><script>
+const p=document.querySelector('#p'),di=t=>p.textContent+=t+'\n',espera=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const m=await caches.open('prueba');await m.delete('https://corte.test/');
+const r=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;for(let i=0;i<40&&!navigator.serviceWorker.controller;i++)await espera(250);
+di('controlada: '+!!navigator.serviceWorker.controller);const c=await caches.open('mapas');di('archivos guardados: '+(await c.keys()).length);
+await m.put('https://corte.test/',new Response('x'));
+for(const u of['datos/anillos.js','letras/fondamento.woff2']){try{const q=await fetch(u,{cache:'no-store'});di('sin red, '+u+': '+q.status+' '+(await q.arrayBuffer()).byteLength+' bytes')}catch(e){di('sin red, '+u+': falla '+e)}}
+const f=document.createElement('iframe');f.width=1200;f.height=600;f.src='index.html?'+Math.random()+'#cap-14';document.body.append(f);await new Promise(r=>f.onload=r);await espera(900);const d=f.contentDocument;
+di('página sin red: '+d.title+', '+d.querySelectorAll('#cap option').length+' capítulos, '+d.querySelectorAll('#ov text').length+' rótulos, letras '+[...d.fonts].filter(x=>x.status==='loaded').map(x=>x.family+' '+x.weight).join(', '));
+await m.delete('https://corte.test/');di('LISTO');document.title='Listo'})().catch(e=>di('ERROR '+e))
+</script></html>
