@@ -400,6 +400,15 @@ colinashierro|Hacia las Colinas de Hierro|1160|782|l|2||Por ahí se va a la tier
 /* igual que en el Silmarillion, pero con la dirección del capítulo. La clave vale para todos los mapas donde está el lugar */
 Object.assign(LUEGO,{hobbiton:[['anillos-prologo','También es el de Frodo.']],bolson:[['anillos-1-1','Después es de Frodo.']],alforzada:[['anillos-prologo','Es la familia de Pippin.']],
  casabrandi:[['anillos-prologo','Es la familia de Merry.']],cricava:[['anillos-1-3','La compra Frodo.']],montedestino:[['anillos-1-2','Ahí forjó Sauron el Anillo.']],acebeda:[['anillos-1-2','Forjaron los Anillos de Poder.']]});
+/* otros nombres de la misma tierra, también con la dirección del capítulo. Los que empiezan en El Hobbit valen para los dos libros */
+Object.assign(TAMBIEN,{erebor:['hobbit-1','La Montaña Solitaria'],esgaroth:['hobbit-9','Ciudad del Lago'],rhovanion:['hobbit-1','Las Tierras Ásperas'],
+ azules:['anillos-prologo','Ered Luin'],puertosgrises:['anillos-6-9','Mithlond'],evendim:['anillos-2-2','Nenuial'],cimavientos:['anillos-1-11','Amon Sûl'],rivendel:['anillos-2-1','Imladris'],acebeda:['anillos-2-2','Eregion'],moria:['anillos-2-2','Khazad-dûm'],
+ rohan:['anillos-3-2','La Marca'],blancas:['anillos-2-2','Ered Nimrais'],grises:['anillos-prologo','Ered Mithrin'],sombra:['anillos-4-1','Ephel Dúath'],ceniza:['anillos-4-1','Ered Lithui'],argonath:['anillos-2-9','Los Pilares de los Reyes'],
+ minasmorgul:['anillos-2-2','Minas Ithil'],montedestino:['anillos-1-2','Orodruin']});
+Object.assign(TRADUCIDO,{mordor:['anillos-1-2','La Tierra Tenebrosa'],baraddur:['anillos-1-2','La Torre Oscura'],harondor:['anillos-4-1','Gondor del Sur'],anduin:['anillos-1-2','El Río Grande'],belegaer:['anillos-prologo','El Gran Mar'],lorien:['anillos-2-6','El Bosque de Oro'],
+ brandivino:['anillos-prologo','Baranduin'],fontegris:['anillos-1-12','Mitheithel'],sonorona:['anillos-1-12','Bruinen'],cauceplata:['anillos-2-6','Celebrant'],caradhras:['anillos-2-3','El Cuerno Rojo'],zirakzigil:['anillos-2-3','Zirakzigil'],
+ moriaoeste:['anillos-2-4','Puertas de Durin'],espejo:['anillos-2-3','Kheled-zâram'],arroyo:['anillos-2-3','Azanulbizar'],nindalf:['anillos-2-8','Cancha Aguada'],dagorlad:['anillos-2-2','El Llano de la Batalla'],morannon:['anillos-4-3','La Puerta Negra'],
+ garganta:['anillos-6-2','Carach Angren'],ellalarana:['anillos-4-9','Torech Ungol'],henneth:['anillos-4-5','La Ventana del Oeste'],rathdinen:['anillos-5-4','La Calle del Silencio']});
 ['colinabarbol','salamanantial','valleemboscado'].forEach(i=>LUG['L'+i].desde='anillos-3-4');
 
 /* rutas y capítulos de los libros nuevos: los puntos sueltos van en coordenadas de referencia */

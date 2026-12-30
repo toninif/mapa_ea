@@ -98,6 +98,8 @@ main{position:relative;height:100%;background:var(--sea);overflow:hidden}
 #map .w{font-style:italic;fill:var(--river)}
 #map .sea{stroke:var(--sea)}
 #map .off{fill:var(--dim)}#map .on{fill:var(--name)}
+/* otro nombre de la misma tierra, entre paréntesis */
+#map .otro{fill:var(--dim)}#map .i{font-style:italic}
 /* el lugar elegido va en tinta invertida, como los botones marcados. El rojo queda para las rutas */
 #map .foc{fill:var(--bg);stroke:var(--ink);stroke-width:9px}
 /* quién gobierna: es un dato, va en la letra del texto */
@@ -226,7 +228,8 @@ CAPS.forEach((c,i)=>{if(!c.b){c.b='s';c.num=i>0&&i<25?i:0;c.h=c.h||'cap-'+i;c.c=
   new Set([...c.p,...c.r.flatMap(id=>RUTAS[id].s.map(s=>s.l&&s.l.id)).filter(Boolean)]).forEach(id=>{const L=LUG[id].caps;if(!L.includes(i))L.push(i)})});
 /* un capítulo se puede escribir con su número o con su dirección */
 const nro=h=>isNaN(h)?CAPS.findIndex(c=>c.h===h):+h;
-Object.values(LUG).forEach(l=>{if(l.desde)l.desde=nro(l.desde);l.mas=(LUEGO[l.id]||LUEGO[l.base]||[]).map(([h,...q])=>[nro(h),...q])});
+Object.values(LUG).forEach(l=>{if(l.desde)l.desde=nro(l.desde);l.mas=(LUEGO[l.id]||LUEGO[l.base]||[]).map(([h,...q])=>[nro(h),...q]);
+  const a=[TAMBIEN,TRADUCIDO].flatMap((T,i)=>[T[l.id]||T[l.base]].filter(Boolean).map(([h,n])=>[nro(h),n,i]))[0];if(a)l.alias=a});
 const igual={};Object.values(LUG).forEach(l=>{if(l.base)(igual[l.base]??=[]).push(l)});
 const TIPO={c:'Ciudad o fortaleza',f:'Vado, paso o entrada',m:'Monte',a:'Agua',l:'Lugar',r:'Región',g:'Cordillera',w:'Río',sea:'Mar'};
 
@@ -345,6 +348,8 @@ const tope=()=>E.vuelve??E.cap;
 const leido=(r,i)=>r.cap<tope()||E.textos||i<=(E.visto[r.id]??-1);
 const mapaListo=m=>!(MAPAS[m].desde>tope());
 const nombre=l=>l.muda&&E.cap>=l.muda[0]?l.muda[1]:l.n;
+/* el otro nombre para el mapa: el anterior si cambió, o el que se conoce a esta altura. Los traducidos esperan a que haya acercamiento */
+const segundo=l=>l.muda&&E.cap>=l.muda[0]?l.n:l.alias&&E.cap>=l.alias[0]&&(!l.alias[2]||V.k>.95)?l.alias[1]:'';
 const visible=l=>l.m===E.mapa&&!(l.desde>E.cap)&&(!l.solo||l.caps.includes(E.cap)||E.foco===l);
 /* lo que se puede encontrar: nada de mapas, lugares o escondites que la lectura todavía no nombró */
 const conocido=l=>mapaListo(l.m)&&!(l.desde>tope())&&(!(l.solo||l.p===4)||l.caps.some(c=>c<=tope()&&CAPS[c].b===E.libro));
@@ -365,7 +370,7 @@ const kmin=(t=0)=>{const M=MAPAS[E.mapa];return Math.min(W/M.w,(H-t)/M.h)*.85};
 /* etiquetas: se ubican por orden de importancia y las que chocan se esconden */
 const CORRE=[0,-16,16,-32,32,-48,48].flatMap(a=>[-.55,-1.1,0,-1.5,.4,-1.9,.8,-2.4,1.3,1.8].map(b=>[a,b])).sort((p,q)=>Math.hypot(p[0]/2,p[1]*18+10)-Math.hypot(q[0]/2,q[1]*18+10));
 function etiqueta(){
-  const k=V.k,cajas=[],out=[],R=E.ruta&&RUTAS[E.ruta].m===E.mapa?RUTAS[E.ruta]:null,cap=CAPS[E.cap],chico=W<520,MW=MAPAS[E.mapa].w*k-2;
+  const k=V.k,cajas=[],out=[],puestos=[],R=E.ruta&&RUTAS[E.ruta].m===E.mapa?RUTAS[E.ruta]:null,cap=CAPS[E.cap],chico=W<520,MW=MAPAS[E.mapa].w*k-2;
   const choca=b=>cajas.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
   const enRuta=new Set(),grupo=new Map();
   if(R){R.s.forEach((s,i)=>{if(s.l)enRuta.add(s.l);const g=[...grupo.values()].find(g=>Math.hypot(g.x-s.x*k,g.y-s.y*k)<15);if(g){g.n.push(i);if(s.l)g.l=s.l}else grupo.set(i,{x:s.x*k,y:s.y*k,n:[i],l:s.l})});
@@ -392,9 +397,19 @@ function etiqueta(){
     if(punto){if(cajas.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])&&!on)continue;
       const c=on?'var(--name)':'var(--dim)';
       m.push(`<g data-p="${l.id}"><circle cx="${f1(x)}" cy="${f1(y)}" r="15" fill="transparent"/>${l.t==='c'?`<rect x="${f1(x-4.5)}" y="${f1(y-4.5)}" width="9" height="9" rx="1.5" fill="${c}" stroke="var(--halo)" stroke-width="2"/>`:l.t==='f'?`<path d="M${f1(x)} ${f1(y-5.5)}l5.5 5.5-5.5 5.5-5.5-5.5Z" fill="var(--halo)" stroke="${c}" stroke-width="2"/>`:`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.8" fill="${c}" stroke="var(--halo)" stroke-width="2"/>`}</g>`);cajas.push([x-6,y-6,x+6,y+6])}
-    if(q){cajas.push([q[0]-iz(q)-3,q[1]-1,q[0]-iz(q)+wr+3,q[1]+fs*1.15+(rei?fw:0)]);
-      out.push(`<text data-p="${l.id}" class="${cls}" x="${f1(q[0]+2)}" y="${f1(q[1]+fs*.92)}" font-size="${f1(fs)}">${n}</text>`);
-      if(rei)out.push(`<text data-p="${l.id}" class="who" style="fill:var(--k${rei[2]===5?3:rei[2]})" x="${f1(reg?q[0]+w/2:q[2]?q[0]+w-2:q[0]+2)}" y="${f1(q[1]+fs*.96+fw)}" font-size="${fw}" text-anchor="${reg?'middle':q[2]?'end':'start'}">${rei[1]}</text>`)}
+    if(q){const caja=[q[0]-iz(q)-3,q[1]-1,q[0]-iz(q)+wr+3,q[1]+fs*1.15+(rei?fw:0)];cajas.push(caja);puestos.push({l,n,cls,q,fs,w,wr,rei,fw,reg,caja})}
+  }
+  /* el otro nombre entra al final, donde quedó lugar: al lado o debajo, sin sacar a ninguno de los que ya están */
+  for(const{l,n,cls,q,fs,w,wr,rei,fw,reg,caja}of puestos){
+    const fin=q[2],ot=segundo(l),t=ot&&`(${ot})`,fa=Math.max(chico?12:13,Math.min(19,fs*.74)),wa=ot?ancho(t,('gw'.includes(l.t)?'italic ':'')+Math.round(fa*2)/2+'px Fondamento')+4:0;let x=q[0],baja=0,o=null;
+    if(ot){const cabe=b=>b[0]>2&&b[2]<MW&&!cajas.some(c=>c!==caja&&b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]),gap=5+fs*.09,ha=fa*1.12+(cls.includes('foc')?4:0),
+        x1=reg?x-(gap+wa)/2:fin?x-gap-wa:x,cen=x+w/2,anc=Math.max(wr,wa),x2=reg?cen-anc/2:fin?x+w-anc:x,
+        lado=[Math.min(caja[0],x1-3),caja[1],Math.max(caja[2],x1+w+gap+wa+3),caja[3]],debajo=[Math.min(caja[0],x2-3),caja[1],Math.max(caja[2],x2+anc+3),caja[3]+ha];
+      if(cabe(lado)){x=x1;o=[x1+w+gap,q[1]+fs*.92,'start'];caja.splice(0,4,...lado)}
+      else if(cabe(debajo)){baja=ha;o=[reg?cen:fin?x+w-2:x+2,q[1]+fs*.92+ha,reg?'middle':fin?'end':'start'];caja.splice(0,4,...debajo)}}
+    out.push(`<text data-p="${l.id}" class="${cls}" x="${f1(x+2)}" y="${f1(q[1]+fs*.92)}" font-size="${f1(fs)}">${n}</text>`);
+    if(o)out.push(`<text data-p="${l.id}" class="otro${'gw'.includes(l.t)?' i':l.t==='sea'?' sea':''}" x="${f1(o[0])}" y="${f1(o[1])}" font-size="${f1(fa)}" text-anchor="${o[2]}">${t}</text>`);
+    if(rei)out.push(`<text data-p="${l.id}" class="who" style="fill:var(--k${rei[2]===5?3:rei[2]})" x="${f1(reg?q[0]+w/2:fin?q[0]+w-2:q[0]+2)}" y="${f1(q[1]+fs*.96+fw+baja)}" font-size="${fw}" text-anchor="${reg?'middle':fin?'end':'start'}">${rei[1]}</text>`)
   }
   let num='';
   if(R){const c=`var(--r${R.c})`;
