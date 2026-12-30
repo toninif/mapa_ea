@@ -396,20 +396,24 @@ function etiqueta(){
     if(reg&&!g)pos=[[x-w/2,y-fs*.55],[x-w/2,y-fs*1.5],[x-w/2,y+fs*.4]].slice(0,on||rei?3:1);
     else pos=[[x+dx,y-fs*.6],[x-dx-w,y-fs*.6,1],[x-dx-w,y-fs*.6],[x-w/2,y-(g?14:8)-fs*1.15-(rei?fw:0)],[x-w/2,y+(g?14:8)],[x+dx*.7,y-fs*1.5],[x+dx*.7,y+fs*.35]];
     /* un reino sin lugar para su nombre lo corre un poco antes de esconderlo, sin llevarlo arriba de otro reino */
-    if((rei||l.muda)&&!g)pos.push(...CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]).filter(([a,b])=>!reg||!ajeno(l,(a+w/2)/k,(b+fs)/k)));
+    const corre=()=>CORRE.map(([a,b])=>[x-w/2+a,y+fs*b]).filter(([a,b])=>!reg||!ajeno(l,(a+w/2)/k,(b+fs)/k));if(rei&&!g)pos.push(...corre());
     const wr=rei?Math.max(w,ancho(rei[1],'700 '+fw+'px "Alegreya Sans"')+4):w,mide=medidas(l,{reg,fs,w,wr,alto:fs*1.15+(rei?fw:0),chico,foc:v===0}),ot=segundo(l);
     const q=pos.find(o=>o[0]>2&&o[0]+w<MW&&cabe(mide(o,0)))||(on?pos.find(o=>cabe(mide(o,0))):null);
     const punto=!reg&&!g;
+    /* un nombre que cambió y quedó sin lugar tiene otra oportunidad al final */
+    const nuevo=ot&&l.muda&&on,e={l,n,cls,q,f:0,pos:nuevo&&!rei&&reg?[...pos,...corre()]:pos,nuevo,fs,w,rei,fw,mide,ot};
+    if(!q&&nuevo&&!punto)puestos.push(e);
     if(!q&&!(punto&&on))continue;
     if(punto){if(cajas.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])&&!on)continue;
       const c=on?'var(--name)':'var(--dim)';
       m.push(`<g data-p="${l.id}"><circle cx="${f1(x)}" cy="${f1(y)}" r="15" fill="transparent"/>${l.t==='c'?`<rect x="${f1(x-4.5)}" y="${f1(y-4.5)}" width="9" height="9" rx="1.5" fill="${c}" stroke="var(--halo)" stroke-width="2"/>`:l.t==='f'?`<path d="M${f1(x)} ${f1(y-5.5)}l5.5 5.5-5.5 5.5-5.5-5.5Z" fill="var(--halo)" stroke="${c}" stroke-width="2"/>`:`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.8" fill="${c}" stroke="var(--halo)" stroke-width="2"/>`}</g>`);cajas.push([x-6,y-6,x+6,y+6])}
-    if(q){const e={l,n,cls,q,f:0,pos,fs,rei,fw,mide,ot};aparta(e);cajas.push(e.caja);puestos.push(e)}
+    if(q){aparta(e);cajas.push(e.caja)}if(q||nuevo)puestos.push(e)
   }
   /* los otros nombres entran al final, donde quedó lugar, sin sacar a ninguno de los que ya están. Si la tierra cambió de nombre, se corre un poco para que entren los dos */
-  puestos.sort((a,b)=>!!b.l.muda-!!a.l.muda);
+  puestos.sort((a,b)=>!!b.nuevo-!!a.nuevo);
   for(const e of puestos){const{l,n,cls,fs,rei,fw,mide,ot}=e;
-    if(ot)for(const[c,o]of(l.muda?[e.q,...e.pos]:[e.q]).flatMap(o=>mide.formas.map(c=>[c,o])))if(cabe(mide(o,c),e.caja)){const b=e.caja;e.f=c;e.q=o;aparta(e);b.splice(0,4,...e.caja);break}
+    if(ot)for(const[c,o]of[...[e.q,...e.nuevo?e.pos:[]].filter(Boolean).flatMap(o=>mide.formas.map(c=>[c,o])),...e.q?[]:e.pos.map(o=>[0,o])])if(o[0]>2&&o[0]+e.w<MW&&cabe(mide(o,c),e.caja)){const i=e.caja?cajas.indexOf(e.caja):cajas.length;e.f=c;e.q=o;aparta(e);cajas[i]=e.caja;break}
+    if(!e.q)continue;
     const G=mide(e.q,e.f),y=e.q[1]+fs*.92;
     out.push(`<text data-p="${l.id}" class="${cls}" x="${f1(G.x+2)}" y="${f1(y)}" font-size="${f1(fs)}">${n}</text>`);
     if(e.f)out.push(`<text data-p="${l.id}" class="otro${'gw'.includes(l.t)?' i':l.t==='sea'?' sea':''}" x="${f1(G.ox)}" y="${f1(y+G.baja)}" font-size="${f1(mide.fa)}" text-anchor="${G.oa}">(${ot})</text>`);
