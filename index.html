@@ -790,7 +790,7 @@ menuGuardado();medir();roMapa.observe(svg);
 let ini=delHash();if(ini<0){const b=lee('mapas-libro');ini=ultimo(LIBROS[b]?b:'s')}
 ponCap(ini,true,false);listo=true;
 addEventListener('hashchange',()=>{const i=delHash();if(i>=0&&i!==E.cap)ponCap(i,false,false)});
-if(document.fonts)document.fonts.ready.then(()=>{for(const k in anchoC)delete anchoC[k];if(E.fam){pintaFam();if(marco)marco(true)}else etiqueta()});
+if(document.fonts)document.fonts.ready.then(()=>{for(const k in anchoC)delete anchoC[k];if(E.fam)pintaFam();marco?marco(true):etiqueta()});
 /* copia para abrir sin internet: ver sw.js */
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
