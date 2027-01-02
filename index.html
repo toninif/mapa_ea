@@ -703,14 +703,14 @@ cinta.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 
 /* pantalla completa: sin las barras del navegador y con el menú oculto, que vuelve al salir. Si el navegador no la ofrece, el botón igual le da al mapa todo el lugar */
 const pc=$('#pc'),raizPC=document.documentElement,pidePC=raizPC.requestFullscreen||raizPC.webkitRequestFullscreen,hayPC=!!pidePC&&!!(document.fullscreenEnabled??document.webkitFullscreenEnabled),enPC=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-/* grande: null si el mapa está como siempre. Si no, si el menú estaba a la vista antes de agrandar */
+/* grande: null si el mapa está como siempre. Si no, si el menú estaba a la vista antes de agrandar, y si es pantalla completa de verdad */
 let grande=null;
-function botonPC(){const t=grande?hayPC?'Salir de pantalla completa':'Volver al tamaño de antes':hayPC?'Pantalla completa':'Agrandar el mapa';pc.title=t;pc.setAttribute('aria-label',t);pc.setAttribute('aria-pressed',!!grande)}
-function agranda(){if(grande)return;grande={menu:!cuerpo.classList.contains('sinmenu')};if(grande.menu)ponMenu(false,false);botonPC()}
+function botonPC(){const t=grande?grande.real?'Salir de pantalla completa':'Volver al tamaño de antes':hayPC?'Pantalla completa':'Agrandar el mapa';pc.title=t;pc.setAttribute('aria-label',t);pc.setAttribute('aria-pressed',!!grande)}
+function agranda(real){if(grande)return;grande={real,menu:!cuerpo.classList.contains('sinmenu')};if(grande.menu)ponMenu(false,false);botonPC()}
 function achica(){if(!grande)return;const m=grande.menu;grande=null;if(m&&cuerpo.classList.contains('sinmenu'))ponMenu(true,false);botonPC()}
-pc.addEventListener('click',()=>{if(!hayPC)return grande?achica():agranda();if(enPC())return(document.exitFullscreen||document.webkitExitFullscreen).call(document);
-  const p=pidePC.call(raizPC,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{grande?achica():agranda()})});
-['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>enPC()?agranda():achica()));botonPC();
+pc.addEventListener('click',()=>{if(enPC())return(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(grande)return achica();if(!hayPC)return agranda(false);
+  const p=pidePC.call(raizPC,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>agranda(false))});
+['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>enPC()?agranda(true):achica()));botonPC();
 
 /* menú: se recuerda por separado en la computadora y en el celular */
 const clave=()=>hoja.matches||bajo.matches?'mapas-menu-celular':'mapas-menu';
@@ -718,7 +718,7 @@ function muestraMenu(si){cuerpo.classList.toggle('sinmenu',!si);cuerpo.classList
 /* el mapa queda quieto en la pantalla mientras cambia el lugar que ocupa, y después se acomoda */
 function ponMenu(si,recuerda=true){const a=svg.getBoundingClientRect();muestraMenu(si);if(recuerda)guarda(clave(),si?1:0);tira();const b=svg.getBoundingClientRect();cancelAnimationFrame(anim);V.x+=a.left-b.left;V.y+=a.top-b.top;medir();otraForma();if(marco)marco();else{limita();pone();etiqueta()}}
 /* en pantalla completa el menú se puede abrir y cerrar sin cambiar lo que se recuerda. Donde el navegador no la ofrece, abrir el menú ya es volver al tamaño de antes */
-const tocaMenu=si=>{ponMenu(si,!grande);if(si&&grande&&!hayPC){grande=null;botonPC()}};
+const tocaMenu=si=>{ponMenu(si,!grande);if(si&&grande&&!grande.real){grande=null;botonPC()}};
 const menuGuardado=()=>muestraMenu(!grande&&lee(clave())!=='0');
 [hoja,bajo].forEach(m=>m.addEventListener('change',()=>{menuGuardado();tira()}));
 /* en el celular el botón también se arrastra, y la hoja queda a la altura donde se suelta */
