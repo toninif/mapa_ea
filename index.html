@@ -248,13 +248,18 @@ const turnos=(q,cap)=>q.split(' ').map(t=>{const[n,h]=t.split(':');return[h?cap(
 const REINO={B:REINOS.flatMap(([id,q,p])=>q.map(([c,t])=>({b:'s',l:'B'+id,c,p,q:turnos(t,Number)})))};
 for(const m of'MRLGNW'){const[vx,vy,e]=VISTA[m],M=MAPAS[m];REINO[m]=REINOS_TM.flatMap(([bs,id,q,c,p])=>{if(m==='N'&&id==='gondor'){id='ithilien';q='Gondor'}const P=p.map(([x,y])=>[(x-vx)*e,(y-vy)*e]),X=P.map(a=>a[0]),Y=P.map(a=>a[1]);if(Math.max(...X)<0||Math.min(...X)>M.w||Math.max(...Y)<0||Math.min(...Y)>M.h)return[];
   return bs.split(' ').map(b=>({b,l:m+id,c,p:P,q:/:|_/.test(q)?turnos(q,h=>CAPS.findIndex(a=>a.h===(b==='h'?'hobbit-':'anillos-')+h)):[[1e9,q]]}))})}
+/* el último capítulo del Silmarillion va por pasos: cuenta todos los de sus rutas, uno detrás del otro */
+const POR_PASOS=nro('anillos'),PASOS=CAPS[POR_PASOS].r.flatMap(id=>RUTAS[id].s.map((s,i)=>id+'-'+(i+1)));
+REINO.D=REINOS_D.map(([id,q,c,p,en])=>({b:'s',cap:POR_PASOS,l:'D'+id,c,p,en,q:turnos(q,h=>PASOS.indexOf(`r26${h[0]}-${h[1]}`))}));
 /* qué raza es cada color, en el orden en que se muestra: [color, nombre, grupo]. Los del mismo grupo van juntos en un recuadro */
 const RAZAS={s:[[0,'Fingolfin','Elfos noldor de'],[1,'Finarfin','Elfos noldor de'],[2,'Fëanor','Elfos noldor de'],[3,'Elfos sindar'],[4,'Elfos verdes'],[6,'Hombres'],[5,q=>q.has('Orientales')?'Orcos y hombres de Morgoth':'Orcos de Morgoth']],
   h:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[2,q=>[q.has('Smaug')&&'Dragón',q.has('Nigromante')&&'Nigromante'].filter(Boolean).join(' y ')]],
-  a:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[3,q=>q.has('Ents')?'Ents':'Mago'],[6,'Hombres de Rohan'],[2,q=>[...q].some(n=>n!=='Sauron')?'Orcos y hombres de Sauron':'Orcos de Sauron']]};
+  a:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[3,q=>q.has('Ents')?'Ents':'Mago'],[6,'Hombres de Rohan'],[2,q=>[...q].some(n=>n!=='Sauron')?'Orcos y hombres de Sauron':'Orcos de Sauron']],
+  /* la Tierra Media del último capítulo del Silmarillion lleva los colores de los otros dos libros, no los de Beleriand */
+  D:[[1,'Hobbits'],[8,'Noldor','Elfos'],[4,'Silvanos','Elfos'],[7,'Enanos'],[0,'Hombres'],[6,'Hombres de Rohan'],[2,q=>q.has('Sauron')?q.size>1?'Orcos y hombres de Sauron':'Orcos de Sauron':q.size>1?'Orcos y otros enemigos':'Hombres que sirvieron a Sauron']]};
 /* las clases de elfos, para el menú */
 const NOLDOR='<b>Noldor:</b> los Altos Elfos. Vivieron en Valinor y volvieron.',ELFOS={s:{0:NOLDOR+' Cada color es la familia de un hijo de Finwë.',3:'<b>Sindar:</b> los elfos grises. Se quedaron en Beleriand con Thingol.',4:'<b>Verdes:</b> dejaron la marcha hacia Valinor y llegaron más tarde a Ossiriand.'},
-  h:{8:NOLDOR,4:'<b>Silvanos:</b> los elfos del bosque. Nunca fueron a Valinor.'}};ELFOS.a=ELFOS.h;
+  h:{8:NOLDOR,4:'<b>Silvanos:</b> los elfos del bosque. Nunca fueron a Valinor.'}};ELFOS.a=ELFOS.D=ELFOS.h;
 
 /* geometría */
 const segs=(p,z)=>{const n=p.length,at=i=>z?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))],o=[];
@@ -367,8 +372,9 @@ const otros=l=>[l.muda&&E.cap>=l.muda[0]?'antes '+l.n:'',l.o,...l.mas.map(([c,,o
 const dice=l=>[l.d,...l.mas.map(([c,t])=>c<=E.cap&&t)].filter(Boolean).join(' ');
 
 /* quién gobierna en este capítulo, o nada si el reino es de otro libro o de otro momento */
-const quien=r=>{const q=r.b===E.libro&&r.q.find(q=>E.cap<=q[0]);return q&&q[1]!=='-'?q[1]:''};
-const reinoDe=l=>{const r=E.rei&&(REINO[E.mapa]||[]).find(r=>r.l===l.id&&quien(r));return r?[l.id,quien(r),r.c]:null};
+const momento=()=>Math.max(0,PASOS.indexOf(E.ruta+'-'+Math.max(1,E.paso+1)));
+const quien=r=>{const q=r.b===E.libro&&(!r.cap||r.cap===E.cap)&&r.q.find(q=>(r.cap?momento():E.cap)<=q[0]);return q&&q[1]!=='-'?q[1]:''};
+const reinoDe=l=>{const r=E.rei&&(REINO[E.mapa]||[]).find(r=>r.l===l.id&&quien(r));return r?[l.id,quien(r),r.c,r.en]:null};
 const ajeno=(l,x,y)=>REINO[E.mapa].some(r=>r.l!==l.id&&quien(r)&&dentro(x,y,r.p));
 /* el botón aparece si el mapa tiene algún reino para mostrar en este capítulo */
 const hayReinos=id=>(REINO[id]||[]).some(r=>quien(r)&&LUG[r.l]);
@@ -398,11 +404,11 @@ function etiqueta(){if(E.mapa==='F')return;
   /* los puntos que se dibujan siempre guardan su lugar antes que los nombres, para que ninguno quede encima de otro punto */
   for(const[v,l]of lista)if(v<4&&!enRuta.has(l)&&!/[rgw]|sea/.test(l.t))cajas.push([l.x*k-6,l.y*k-6,l.x*k+6,l.y*k+6]);
   for(const[v,l]of lista){
-    const reg='rgw'.includes(l.t)||l.t==='sea',x=l.x*k,y=l.y*k,n=nombre(l),g=enRuta.has(l)?[...grupo.values()].find(g=>Math.hypot(g.x-x,g.y-y)<15):null,on=v<4;
+    const rei=reinoDe(l),[lx,ly]=rei&&rei[3]||[l.x,l.y],reg='rgw'.includes(l.t)||l.t==='sea',x=lx*k,y=ly*k,n=nombre(l),g=enRuta.has(l)?[...grupo.values()].find(g=>Math.hypot(g.x-x,g.y-y)<15):null,on=v<4;
     let fs=reg?(l.t==='r'||l.t==='sea'?Math.max(chico?14.5:18,Math.min(l.p===1?36:27,(l.p===1?31:25)*Math.pow(k,.62))):Math.max(13.5,Math.min(19,17*Math.pow(k,.4)))):(l.p===1||on?(chico?13.5:16.5):chico?13.5:15);
     const cls=[l.t==='r'?'r':l.t==='g'?'g':l.t==='w'?'w':l.t==='sea'?'r sea':'',on?'on':reg?'':'off',v===0?'foc':''].join(' ').trim();
     const w=ancho(n,('gw'.includes(l.t)?'italic ':'')+Math.round(fs*2)/2+'px Fondamento')+(l.t==='r'||l.t==='sea'?n.length*fs*.09:0)+4;
-    const rei=reinoDe(l),fw=chico?13:14.5,dx=g?g.w/2+4:9;let pos;
+    const fw=chico?13:14.5,dx=g?g.w/2+4:9;let pos;
     if(reg&&!g)pos=[[x-w/2,y-fs*.55],[x-w/2,y-fs*1.5],[x-w/2,y+fs*.4]].slice(0,on||rei?3:1);
     else pos=[[x+dx,y-fs*.6],[x-dx-w,y-fs*.6,1],[x-dx-w,y-fs*.6],[x-w/2,y-(g?14:8)-fs*1.15-(rei?fw:0)],[x-w/2,y+(g?14:8)],[x+dx*.7,y-fs*1.5],[x+dx*.7,y+fs*.35]];
     /* un reino sin lugar para su nombre, o una tierra que cambió el suyo, lo corre un poco antes de esconderlo, sin llevarlo arriba de otro reino */
@@ -468,11 +474,11 @@ const zoom=(f,cx=W/2,cy=H/2,ya)=>{marco=null;const k=Math.max(Math.min(V.k,kmin(
 /* cambios de estado */
 function ponMapa(id){if(E.mapa===id)return false;const f=E.fam;if(f){E.fam='';E.antes=null;barra()}E.mapa=id;ter.innerHTML=terreno(id);desde();document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.m===id;b.setAttribute('aria-pressed',on);if(on)$('#tabs').scrollLeft=b.offsetLeft-($('#tabs').clientWidth-b.offsetWidth)/2});if(f)lado();return true}
 function desde(){$('#rei').hidden=!hayReinos(E.mapa);ter.querySelectorAll('[data-desde]').forEach(e=>e.style.display=+e.dataset.desde>E.cap?'none':'');const g=$('#reinos');if(g){g.style.display=E.rei?'':'none';g.querySelectorAll('[data-r]').forEach(e=>e.style.display=quien(REINO[E.mapa][e.dataset.r])?'':'none')}leyenda()}
-function ponRuta(id,ya){if(E.ruta===id&&CAPS[E.cap].rei){E.ruta=null;E.paso=-1;dibujaRutas();lado();entero();return}E.ruta=id;E.paso=-1;cierra();const r=RUTAS[id];const nuevo=ponMapa(r.m);dibujaRutas();lado();encuadra(r.pts,ya||nuevo,r.k)}
+function ponRuta(id,ya){if(E.ruta===id&&CAPS[E.cap].rei){E.ruta=null;E.paso=-1;dibujaRutas();lado();entero();return}E.ruta=id;E.paso=-1;cierra();const r=RUTAS[id];const nuevo=ponMapa(r.m);desde();dibujaRutas();lado();encuadra(r.pts,ya||nuevo,r.k)}
 /* la ruta que sigue en el capítulo, cuando la elegida ya se recorrió */
 const otraRuta=()=>{const L=CAPS[E.cap].r;return E.ruta&&E.paso>=RUTAS[E.ruta].s.length-1?L[L.indexOf(E.ruta)+1]:undefined};
 const avanza=d=>{const o=d>0&&otraRuta();if(o)ponRuta(o);else ponPaso(E.paso+d)};
-function ponPaso(i){const r=RUTAS[E.ruta];if(i<0||i>=r.s.length)return;E.paso=i;E.visto[r.id]=Math.max(i,E.visto[r.id]??-1);E.tira=true;cierra();const nuevo=ponMapa(r.m);dibujaRutas();lado();const s=r.s[i],K=Math.max(1.5,r.k||0),p=i?r.tr[i-1].flatMap(q=>[q[0],q[3]]):[[s.x-180/K,s.y-135/K],[s.x+180/K,s.y+135/K]];encuadra(p,nuevo,K);const b=panel.querySelector('[aria-current]');if(b)b.scrollIntoView({block:'nearest'})}
+function ponPaso(i){const r=RUTAS[E.ruta];if(i<0||i>=r.s.length)return;E.paso=i;E.visto[r.id]=Math.max(i,E.visto[r.id]??-1);E.tira=true;cierra();const nuevo=ponMapa(r.m);desde();dibujaRutas();lado();const s=r.s[i],K=Math.max(1.5,r.k||0),p=i?r.tr[i-1].flatMap(q=>[q[0],q[3]]):[[s.x-180/K,s.y-135/K],[s.x+180/K,s.y+135/K]];encuadra(p,nuevo,K);const b=panel.querySelector('[aria-current]');if(b)b.scrollIntoView({block:'nearest'})}
 function ponLibro(b){if(E.libro===b)return;E.libro=b;const B=LIBROS[b],L=CAPS.slice(B.a,B.z+1),op=c=>`<option value="${CAPS.indexOf(c)}">${c.num?c.num+'. ':''}${c.t}</option>`;guarda('mapas-libro',b);
   document.querySelectorAll('#libros button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b));
   sel.innerHTML=b==='a'?[...new Set(L.map(c=>c.g))].map(g=>`<optgroup label="${g}">${L.filter(c=>c.g===g).map(op).join('')}</optgroup>`).join(''):L.map(op).join('');
@@ -674,8 +680,8 @@ const fuente=c=>(c.b==='s'?`Beleriand sigue como guía el ${wiki('Sketch_Map_of_
   :`Los mapas siguen como guía el ${wiki('Sketch_Map_of_Middle-earth','Sketch Map of Middle-earth',IA)}, el ${wiki('Sketch_Map_of_The_Shire','Sketch Map of The Shire',CC)} y `+(c.b==='h'?`${wiki('Elvenking,_Erebor,_Esgaroth','Elvenking, Erebor, Esgaroth',IA)}. La Montaña Solitaria está dibujada según la descripción del libro. Los originales son`:`${wiki('Battle_of_the_Pelennor_Fields','Battle of the Pelennor Fields',IA)}. Los originales son`))+(c.b==='s'?' (CC BY-SA 4.0) y se comparte con la misma licencia.':' CC BY-SA 4.0 y estos mapas se comparten con la misma licencia.');
 /* con los reinos a la vista, qué raza es cada color */
 function leyenda(){const v=E.rei&&hayReinos(E.mapa)?REINO[E.mapa].filter(quien):[],e=$('#pueblos'),hay=c=>v.some(r=>r.c===c);let g='';
-  $('#razas').innerHTML=RAZAS[E.libro].filter(([c])=>hay(c)).map(([c,n,gr])=>{const pre=(g&&gr!==g?'</div>':'')+(gr&&gr!==g?`<div><b>${gr}</b>`:'');g=gr;return`${pre}<span><i style="--c:var(--k${c})"></i>${typeof n==='string'?n:n(new Set(v.filter(r=>r.c===c).map(quien)))}</span>`}).join('')+(g?'</div>':'');
-  if(e)e.innerHTML=(v.length?['Los límites de los reinos son aproximados.']:[]).concat(Object.entries(ELFOS[E.libro]).filter(([c])=>hay(+c)).map(q=>q[1])).map(t=>`<span>${t}</span>`).join('')}
+  $('#razas').innerHTML=(RAZAS[E.mapa]||RAZAS[E.libro]).filter(([c])=>hay(c)).map(([c,n,gr])=>{const pre=(g&&gr!==g?'</div>':'')+(gr&&gr!==g?`<div><b>${gr}</b>`:'');g=gr;return`${pre}<span><i style="--c:var(--k${c})"></i>${typeof n==='string'?n:n(new Set(v.filter(r=>r.c===c).map(quien)))}</span>`}).join('')+(g?'</div>':'');
+  if(e)e.innerHTML=(v.length?['Los límites de los reinos son aproximados.'+(v[0].cap?' Cambian con cada ruta y con cada paso.':'')]:[]).concat(Object.entries(ELFOS[E.mapa]||ELFOS[E.libro]).filter(([c])=>hay(+c)).map(q=>q[1])).map(t=>`<span>${t}</span>`).join('')}
 function lado(){tira();if(E.fam)return ladoFam();const c=CAPS[E.cap];
   const pasos=(id,r)=>`<div class="walk" style="--c:var(--r${r.c})"><button data-mv="-1" ${E.paso<1?'disabled':''}>Anterior</button><button data-mv="1" ${E.paso>=r.s.length-1&&!otraRuta()?'disabled':''}>${E.paso<0?'Seguir paso a paso':otraRuta()?'Ruta siguiente':'Siguiente'}</button></div><ol class="steps" style="--c:var(--r${r.c})">${r.s.map((s,i)=>`<li><button data-paso="${i}" ${i===E.paso?'aria-current="step"':''}><em>${i+1}</em><span><b>${leido(r,i)?s.t:s.q}</b>${leido(r,i)?s.d:''}</span></button></li>`).join('')}</ol>${r.cap===tope()&&(E.textos||r.s.some((s,i)=>!leido(r,i)))?`<button class="textos">${E.textos?'Mostrar los textos de a uno':'Mostrar todos los textos'}</button>`:''}`;
   panel.innerHTML=`${c.b==='a'&&c.num?`<p class="de">${c.g}, capítulo ${c.num}</p>`:''}<h2>${c.t}</h2><p>${c.d}</p><div id="pueblos"></div>`+
