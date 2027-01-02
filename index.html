@@ -569,7 +569,7 @@ function arbolTodo(){const{V,de,libre,casas}=cuenta(),H=p=>de.get(p)||[];
     otras.forEach((L,c)=>n.h.push({n:casaN(c,L),salto:L.some(h=>h.v[0].salto),r:-1}))};
   const raiz=nudo('r:iluvatar',[reng('Ilúvatar','n',null),...(casas.length?[reng(casas.every(c=>ABRE.has('a:'+c.id))?'Cerrar las casas':'Abrir las casas','chico','x:todas',{va:1})]:[])],{c:'t'});
   for(const[k,[t,sub,d]]of Object.entries(PUEBLOS)){const L=libre.filter(p=>p.casa.pueblo===k);if(!L.length&&!(d&&sabe(marca(d))&&E.libro==='s'))continue;
-    const n=nudo('r:'+k,[reng(t,'n',null),...(E.todo||E.libro==='s'?[reng(sub,'chico',null)]:[])],{c:'t'});
+    const n=nudo('r:'+k,[reng(t,'n',null),...((E.todo||E.libro==='s')&&W>=520?[reng(sub,'chico',null)]:[])],{c:'t'});
     for(const c of new Set(L.map(p=>p.casa))){const R=L.filter(p=>p.casa===c);if(casas.includes(c))une(n,casaN(c,R));else R.forEach(p=>une(n,rama(p,H,cuelga)))}
     une(raiz,n,k==='hobbits')}
   return raiz}
@@ -585,16 +585,16 @@ function dibujaArbol(raiz){const AN=[],corto=W<520,GX=corto?34:48,GY=6,pos={};
   ubica(raiz,0,14);
   const al=azar(7),lineas=[],cosas=[];
   const mano=(x,y,w,h)=>`M${f1(x+9)} ${f1(y+1)}Q${f1(x+w/2)} ${f1(y-1)} ${f1(x+w-7)} ${f1(y)}Q${f1(x+w+1)} ${f1(y+h/2)} ${f1(x+w-4)} ${f1(y+h-2)}Q${f1(x+w/2)} ${f1(y+h+1)} ${f1(x+5)} ${f1(y+h)}Q${f1(x-1)} ${f1(y+h/2)} ${f1(x+9)} ${f1(y+1)}Z`;
-  const pinta=n=>{pos[n.id]=n;
-    n.h.forEach(h=>{const m=h.n,ult=n.fila?n.r[n.r.length-1]:h.r>0?n.r[h.r]:null,a=[n.x+(ult?ult.w+(n.fila?14:0):Math.max(...n.r.filter(r=>r.k!=='chico').map(r=>r.w)))+7,n.y+(ult?ult.y:ejeP(n))],b=[m.x-6-(m.r[0].k==='caja'?0:1),m.y+m.r[0].y],xm=(a[0]+b[0])/2,col=tonoF(m.c),s=[[a,[xm,a[1]],[xm,b[1]],b]];
-      lineas.push(h.salto?`<path d="${camino(s)}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>`:`<path d="${pluma(muestra(s,7),3.1,al)}" fill="${col}"/>`);pinta(m)});
+  const pinta=(n,d)=>{pos[n.id]=n;
+    n.h.forEach(h=>{const m=h.n,ult=n.fila?n.r[n.r.length-1]:h.r>0?n.r[h.r]:null,a=[n.x+(ult?ult.w+(n.fila?14:0):d?Math.max(...n.r.filter(r=>r.k!=='chico').map(r=>r.w)):n.w)+7,n.y+(ult?ult.y:ejeP(n))],b=[m.x-6-(m.r[0].k==='caja'?0:1),m.y+m.r[0].y],xm=(a[0]+b[0])/2,col=tonoF(m.c),s=[[a,[xm,a[1]],[xm,b[1]],b]];
+      lineas.push(h.salto?`<path d="${camino(s)}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>`:`<path d="${pluma(muestra(s,7),3.1,al)}" fill="${col}"/>`);pinta(m,d+1)});
     if(n.fila)lineas.push(`<path d="${pluma(muestra([[[n.x+4,n.y+n.r[1].y-9],[n.x+4,n.y+n.r[1].y],[n.x+4,n.y+n.alto-20],[n.x+4,n.y+n.alto-6]]],9),2.6,al)}" fill="${tonoF(n.c)}"/>`);
     n.r.forEach((r,i)=>{const x=n.x+(n.fila&&i?14:0),y=n.y+r.y,caja=r.k==='caja',t0=caja?x+12:x;if(r.p&&(r.k==='n'||r.fila||!pos['p:'+r.p.id]))pos['p:'+r.p.id]={x:n.x,y:n.y+r.y-r.al/2,w:r.w,alto:r.al};
       const clase=[r.k==='par'&&!r.fila?'par':r.k==='chico'?'chico':'',r.va?'va':'',r.p&&r.p.id===E.quien?'foc':''].join(' ').trim(),tx=r.k==='par'&&!r.fila?`= <tspan>${r.t}</tspan>`:r.t;
       const di=r.p?nombreEntero(r.p)+(r.k==='par'&&!r.fila?', pareja de '+comoSeLlama(n.p):''):r.t,g=(caja?`<path class="caja${r.tr?' tr':''}" d="${mano(x,y-15,r.w,30)}"/>`:r.a?`<rect x="${f1(x-5)}" y="${f1(y-r.al/2)}" width="${f1(r.w+10)}" height="${r.al}" fill="transparent"/>`:'')+
         `<text class="${clase}" x="${f1(t0)}" y="${f1(y+r.fs*.33)}" font-size="${r.fs}">${tx}</text>`+(r.mas?`<path d="M${f1(x+r.w-27)} ${f1(y)}h12${r.ab?'':`m-6 -6v12`}" stroke="${tonoF(n.c)}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`:'');
       cosas.push(r.a?`<g data-fam="${r.a}" tabindex="0" role="button" aria-label="${di}"${r.mas||r.ab!==undefined?` aria-expanded="${!!r.ab}"`:''}>${g}</g>`:g)})};
-  pinta(raiz);
+  pinta(raiz,0);
   return{w:X[X.length-1]+AN[AN.length-1]+20,h:raiz.sh+28,html:lineas.join('')+cosas.join(''),pos,raiz}}
 
 /* mostrar, mover y elegir */
