@@ -1,7 +1,7 @@
 /* Guarda una copia de los mapas en el teléfono o la computadora, para abrirlos sin internet.
    Con conexión siempre se usa lo que está publicado, así un cambio se ve apenas se sube. La copia se renueva entera cada vez que se abre la página.
    Si se suma un archivo que la página necesita, hay que agregarlo a esta lista. */
-const ARCHIVOS=['index.html','manifest.webmanifest','datos/silmarillion.js','datos/tierra-media.js','datos/hobbit.js','datos/anillos.js','datos/personajes.js',
+const ARCHIVOS=['index.html','manifest.webmanifest','datos/silmarillion.js','datos/tierra-media.js','datos/hobbit.js','datos/anillos.js','datos/personajes.js','datos/familias.js',
  'letras/fondamento.woff2','letras/fondamento-italica.woff2','letras/alegreya-sans-400.woff2','letras/alegreya-sans-500.woff2','letras/alegreya-sans-700.woff2',
  'iconos/icono.svg','iconos/icono-180.png','iconos/icono-192.png','iconos/icono-512.png','iconos/icono-recorte-512.png'];
 const COPIA='mapas',ESPERA=4000,RAIZ=new URL('./',self.location).href,PAGINA=RAIZ+'index.html';
