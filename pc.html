@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><title>pc</title><button id="b">probar</button><pre id="p"></pre><script>
+const p=document.querySelector('#p');p.textContent='habilitada '+document.fullscreenEnabled+'\n';
+document.addEventListener('fullscreenchange',()=>p.textContent+='cambio '+!!document.fullscreenElement+' '+innerWidth+'x'+innerHeight+'\n');document.addEventListener('fullscreenerror',()=>p.textContent+='error de pantalla\n');
+document.querySelector('#b').onclick=()=>document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>p.textContent+='bien\n',e=>p.textContent+=e.name+': '+e.message+'\n')</script>
