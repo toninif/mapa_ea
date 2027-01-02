@@ -374,7 +374,7 @@ const ajeno=(l,x,y)=>REINO[E.mapa].some(r=>r.l!==l.id&&quien(r)&&dentro(x,y,r.p)
 const hayReinos=id=>(REINO[id]||[]).some(r=>quien(r)&&LUG[r.l]);
 
 function pone(){const t=`translate(${f1(V.x)} ${f1(V.y)})`;ter.setAttribute('transform',t+` scale(${V.k})`);rut.setAttribute('transform',t+` scale(${V.k})`);ov.setAttribute('transform',t)}
-function limita(){const M=MAPAS[E.mapa],mx=W*.4,my=H*.4;V.x=Math.min(W-mx,Math.max(mx-M.w*V.k,V.x));V.y=Math.min(H-my,Math.max(my-M.h*V.k,V.y))}
+function limita(){const M=MAPAS[E.mapa],mx=W*.4,my=H*(E.fam?.2:.4);V.x=Math.min(W-mx,Math.max(mx-M.w*V.k,V.x));V.y=Math.min(H-my,Math.max(my-M.h*V.k,V.y))}
 const kmin=(t=0)=>{const M=MAPAS[E.mapa];return Math.min(W/M.w,(H-t)/M.h)*.85};
 
 /* etiquetas: se ubican por orden de importancia y las que chocan se esconden */
