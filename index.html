@@ -586,8 +586,8 @@ function enArbol(raiz,trazo){const AN=[],GX=48,GY=5;
   ubica(raiz,0,14);return[X[X.length-1]+AN[AN.length-1]+20,raiz.sh+28]}
 function enLista(raiz,trazo){let y=10,an=0;
   const baja=(n,x)=>{n.x=x;n.y=y;an=Math.max(an,x+n.w);const pone=r=>{r.y=y-n.y+r.al/2;y+=r.al},cuelga=L=>{if(!L.length)return;const x0=x+(n.fila?4:8),y0=y-3,dx=L.length>1||!n.p?25:17;let fin=0;
-      L.forEach(h=>{y+=3;baja(h.n,x+dx);const c=h.n.y+h.n.r[0].y;fin=c-11;trazo([[[x0,fin],[x0,c-1],[x0+3,c],[x+dx-(h.n.r[0].k==='caja'?4:6),c]]],h.n.c,h.salto)});
-      if(fin>y0+2)trazo([[[x0,y0],[x0,y0],[x0,fin],[x0,fin]]],L.length>1?n.c:L[0].n.c,false)};
+      L.forEach(h=>{y+=3;baja(h.n,x+dx);const c=h.n.y+h.n.r[0].y;de=L.length>1?c-15:y0;fin=c-10;trazo([...(de<fin?[[[x0,de],[x0,de],[x0,fin],[x0,fin]]]:[]),[[x0,fin],[x0,c-1],[x0+3,c],[x+dx-(h.n.r[0].k==='caja'?4:6),c]]],h.n.c,h.salto)});
+      if(L.length>1)trazo([[[x0,y0],[x0,y0],[x0,fin],[x0,fin]]],n.c,false)};
     /* con más de una pareja, los hijos van debajo de la suya */
     const por=n.h.some(h=>h.r>0);n.r.forEach((r,i)=>{pone(r);if(por)cuelga(n.h.filter(h=>h.r>0?h.r===i:!i))});n.alto=n.r.reduce((t,r)=>t+r.al,0);if(!por)cuelga(n.h);n.pie=y};
   baja(raiz,14);return[an+20,y+14]}
