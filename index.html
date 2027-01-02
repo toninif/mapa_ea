@@ -605,9 +605,9 @@ function dibujaArbol(raiz,lista){const al=azar(7),lineas=[],cosas=[],pos={},prep
 /* mostrar, mover y elegir */
 let ARB=null;
 const hayCasa=id=>cuenta().casas.some(c=>c.id===id);
-/* en una pantalla chica va en lista, salvo una familia que entre entera como árbol. No depende de si el menú está abierto */
+/* en una pantalla chica va en lista, salvo una familia que entre entera como árbol. No depende de si el menú está abierto. En una grande, solo cuando se abren tantas casas que como árbol quedarían a varias pantallas de distancia */
 function forma(){const R=()=>E.fam==='todo'?arbolTodo():arbolCasa(CASA[E.fam]);if(chica()&&E.fam==='todo')return dibujaArbol(R(),true);
-  const A=dibujaArbol(R(),false);return chica()&&(A.w*.86>W||A.h*.86>innerHeight-170)?dibujaArbol(R(),true):A}
+  const A=dibujaArbol(R(),false);return(chica()?A.w*.86>W||A.h*.86>innerHeight-170:A.h*.62>innerHeight*2.2)?dibujaArbol(R(),true):A}
 function pintaFam(){ARB=forma();MAPAS.F={n:'Familias',w:ARB.w,h:ARB.h};E.mapa='F';ter.innerHTML=ARB.html;rut.innerHTML='';ov.innerHTML='';ARB.en=[chica(),W]}
 /* si cambió el tamaño de la pantalla, puede convenir la otra forma */
 function otraForma(){if(!E.fam||(!chica()&&!ARB.en[0])||(chica()===ARB.en[0]&&W===ARB.en[1]))return;const l=ARB.lista,q=E.quien;pintaFam();if(ARB.lista!==l){const a=q&&ARB.pos['p:'+q];marco=a?y=>centraF(a,y):vistaFam}}
