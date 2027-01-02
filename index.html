@@ -346,8 +346,8 @@ function terreno(id){
  for(let i=0;i<15;i++){const x=r()*820-40,l=110+r()*420,y=14+i*1.5+r()*3,g=.7+r()*1.7;d+=`M${f1(x)} ${f1(y)}Q${f1(x+l*.3)} ${f1(y-g*2)} ${f1(x+l)} ${f1(y+r()*2-1)}Q${f1(x+l*.4)} ${f1(y+g*2)} ${f1(x)} ${f1(y)}Z`}
  $('#borde').innerHTML=`<path d="${d}"/>`}
 
-/* estado */
-const E={libro:'',cap:14,mapa:'',ruta:null,paso:-1,foco:null,rei:false,fijo:'',tira:true,visto:{},textos:lee('mapas-textos')==='1',vuelve:null},V={k:1,x:0,y:0};let W=800,H=700,anim=0;
+/* estado. fam: la familia que se ve, o 'todo' · todo: el árbol completo · quien: la persona elegida · antes: el mapa al que se vuelve */
+const E={libro:'',cap:14,mapa:'',ruta:null,paso:-1,foco:null,rei:false,fijo:'',tira:true,visto:{},textos:lee('mapas-textos')==='1',vuelve:null,fam:'',todo:false,quien:'',antes:null},V={k:1,x:0,y:0};let W=800,H=700,anim=0;
 /* último encuadre pedido, para rehacerlo si cambia el tamaño del mapa. Queda en null cuando se mueve a mano */
 let marco=null;
 const ctx=document.createElement('canvas').getContext('2d'),anchoC={};
