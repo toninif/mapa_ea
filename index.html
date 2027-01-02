@@ -681,7 +681,7 @@ const fuente=c=>(c.b==='s'?`Beleriand sigue como guía el ${wiki('Sketch_Map_of_
 /* con los reinos a la vista, qué raza es cada color */
 function leyenda(){const v=E.rei&&hayReinos(E.mapa)?REINO[E.mapa].filter(quien):[],e=$('#pueblos'),hay=c=>v.some(r=>r.c===c);let g='';
   $('#razas').innerHTML=(RAZAS[E.mapa]||RAZAS[E.libro]).filter(([c])=>hay(c)).map(([c,n,gr])=>{const pre=(g&&gr!==g?'</div>':'')+(gr&&gr!==g?`<div><b>${gr}</b>`:'');g=gr;return`${pre}<span><i style="--c:var(--k${c})"></i>${typeof n==='string'?n:n(new Set(v.filter(r=>r.c===c).map(quien)))}</span>`}).join('')+(g?'</div>':'');
-  if(e)e.innerHTML=(v.length?['Los límites de los reinos son aproximados.'+(v[0].cap?' Cambian con cada ruta y con cada paso.':'')]:[]).concat(Object.entries(ELFOS[E.mapa]||ELFOS[E.libro]).filter(([c])=>hay(+c)).map(q=>q[1])).map(t=>`<span>${t}</span>`).join('')}
+  if(e)e.innerHTML=(v.length?['Los límites de los reinos son aproximados.'+(v[0].cap?' En este mapa cambian según la ruta y el paso.':'')]:[]).concat(Object.entries(ELFOS[E.mapa]||ELFOS[E.libro]).filter(([c])=>hay(+c)).map(q=>q[1])).map(t=>`<span>${t}</span>`).join('')}
 function lado(){tira();if(E.fam)return ladoFam();const c=CAPS[E.cap];
   const pasos=(id,r)=>`<div class="walk" style="--c:var(--r${r.c})"><button data-mv="-1" ${E.paso<1?'disabled':''}>Anterior</button><button data-mv="1" ${E.paso>=r.s.length-1&&!otraRuta()?'disabled':''}>${E.paso<0?'Seguir paso a paso':otraRuta()?'Ruta siguiente':'Siguiente'}</button></div><ol class="steps" style="--c:var(--r${r.c})">${r.s.map((s,i)=>`<li><button data-paso="${i}" ${i===E.paso?'aria-current="step"':''}><em>${i+1}</em><span><b>${leido(r,i)?s.t:s.q}</b>${leido(r,i)?s.d:''}</span></button></li>`).join('')}</ol>${r.cap===tope()&&(E.textos||r.s.some((s,i)=>!leido(r,i)))?`<button class="textos">${E.textos?'Mostrar los textos de a uno':'Mostrar todos los textos'}</button>`:''}`;
   panel.innerHTML=`${c.b==='a'&&c.num?`<p class="de">${c.g}, capítulo ${c.num}</p>`:''}<h2>${c.t}</h2><p>${c.d}</p><div id="pueblos"></div>`+
@@ -705,7 +705,7 @@ function tira(){const r=E.ruta&&RUTAS[E.ruta];cinta.hidden=!(r&&E.tira&&!E.fam&&
   ant.disabled=E.paso<1;sig.disabled=E.paso>=r.s.length-1&&!otraRuta();sig.textContent=!s?'Paso a paso':otraRuta()?'Ruta siguiente':'Siguiente';x.title=s?'Volver a la ruta entera':'Quitar este cartel';x.setAttribute('aria-label',x.title)}
 cinta.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mv){avanza(+b.dataset.mv);if(b.disabled||!b.offsetWidth)cinta.querySelector('.dos button:enabled').focus({preventScroll:true})}
-  else if(E.paso>=0){const r=RUTAS[E.ruta];E.paso=-1;ponMapa(r.m);dibujaRutas();lado();encuadra(r.pts,false,r.k)}
+  else if(E.paso>=0){const r=RUTAS[E.ruta];E.paso=-1;ponMapa(r.m);desde();dibujaRutas();lado();encuadra(r.pts,false,r.k)}
   else{E.tira=false;tira();svg.focus({preventScroll:true});if(marco)marco()}});
 
 /* pantalla completa: sin las barras del navegador y con el menú oculto, que vuelve al salir. Si el navegador no la ofrece, el botón igual le da al mapa todo el lugar */
