@@ -539,7 +539,7 @@ const tonoF=c=>c==='t'?'var(--linea)':`var(--k${c})`;
 /* lo que está abierto: casas del árbol general, y tramos largos de una misma línea */
 const ABRE=new Set();
 /* nudos: cada uno tiene renglones, y ramas que salen de un renglón */
-const LETRA={n:[18,'18px Fondamento',30],par:[16,'16px Fondamento',25],chico:[14.5,'500 14.5px "Alegreya Sans"',21],caja:[18,'18px Fondamento',32]};
+const LETRA={n:[18,'18px Fondamento',28,33],par:[16,'16px Fondamento',23,27],chico:[14.5,'500 14.5px "Alegreya Sans"',20,25],caja:[18,'18px Fondamento',32,40]};
 const reng=(t,k,a,x={})=>({t,k,a,...x}),nudo=(id,r,x={})=>({id,r,h:[],...x});
 function nudoP(p,x={}){const P=parejas(p);
   return nudo('q:'+p.id,[reng(x.largo?nombreEntero(p):comoSeLlama(p),'n','q:'+p.id,{p}),...P.map(q=>reng(q.casa===p.casa?comoSeLlama(q):nombreEntero(q),'par','q:'+q.id,{p:q})),...(x.va?[reng(x.va,'chico',x.a,{va:1})]:[])],{p,c:p.c})}
@@ -569,41 +569,52 @@ function arbolTodo(){const{V,de,libre,casas}=cuenta(),H=p=>de.get(p)||[];
     otras.forEach((L,c)=>n.h.push({n:casaN(c,L),salto:L.some(h=>h.v[0].salto),r:-1}))};
   const raiz=nudo('r:iluvatar',[reng('Ilúvatar','n',null),...(casas.length?[reng(casas.every(c=>ABRE.has('a:'+c.id))?'Cerrar las casas':'Abrir las casas','chico','x:todas',{va:1})]:[])],{c:'t'});
   for(const[k,[t,sub,d]]of Object.entries(PUEBLOS)){const L=libre.filter(p=>p.casa.pueblo===k);if(!L.length&&!(d&&sabe(marca(d))&&E.libro==='s'))continue;
-    const n=nudo('r:'+k,[reng(t,'n',null),...((E.todo||E.libro==='s')&&W>=520?[reng(sub,'chico',null)]:[])],{c:'t'});
+    const n=nudo('r:'+k,[reng(t,'n',null),...(E.todo||E.libro==='s'?[reng(sub,'chico',null)]:[])],{c:'t'});
     for(const c of new Set(L.map(p=>p.casa))){const R=L.filter(p=>p.casa===c);if(casas.includes(c))une(n,casaN(c,R));else R.forEach(p=>une(n,rama(p,H,cuelga)))}
     une(raiz,n,k==='hobbits')}
   return raiz}
 
-/* dibujo: las generaciones van de izquierda a derecha, así los nombres se leen igual en el celular y en la computadora */
-function dibujaArbol(raiz){const AN=[],corto=W<520,GX=corto?34:48,GY=6,pos={};
-  const mide=(n,d)=>{n.w=0;n.alto=0;n.r.forEach(r=>{const[fs,f,al]=LETRA[r.k];r.w=ancho((r.k==='par'&&!r.fila?'= ':'')+r.t,f)+(r.k==='caja'?r.mas?50:28:0);r.al=al;r.fs=fs;r.y=n.alto+al/2;n.alto+=al;n.w=Math.max(n.w,r.w)});if(n.fila)n.w+=14;AN[d]=Math.max(AN[d]||0,n.w);
-    n.h.forEach(h=>mide(h.n,d+1));const s=n.h.reduce((t,h)=>t+h.n.sh,0)+GY*Math.max(0,n.h.length-1);n.hs=s;n.sh=Math.max(n.alto,s)+GY};
+/* dibujo, de dos formas. En árbol, las generaciones van de izquierda a derecha y los nombres se leen derechos. En lista, para el celular, cada hijo va debajo de sus padres y un poco más adentro: entra a lo ancho aunque la familia sea larga */
+function enArbol(raiz,trazo){const AN=[],GX=48,GY=5;
+  const mide=(n,d)=>{let t=0;n.r.forEach(r=>{r.y=t+r.al/2;t+=r.al});n.alto=t;AN[d]=Math.max(AN[d]||0,n.w);n.h.forEach(h=>mide(h.n,d+1));n.hs=n.h.reduce((t,h)=>t+h.n.sh,0)+GY*Math.max(0,n.h.length-1);n.sh=Math.max(n.alto,n.hs)+GY};
   mide(raiz,0);const X=[];AN.reduce((x,w,i)=>(X[i]=x,x+w+GX),14);
-  const ejeP=n=>n.r[0].k==='par'||n.fila?n.r[0].y:n.r.length>1&&n.r[1].k==='par'&&n.r.filter(r=>r.k==='par').length===1?(n.r[0].y+n.r[1].y)/2:n.r[0].y;
+  const eje=n=>n.r[0].k==='par'||n.fila?n.r[0].y:n.r.length>1&&n.r[1].k==='par'&&n.r.filter(r=>r.k==='par').length===1?(n.r[0].y+n.r[1].y)/2:n.r[0].y;
   const ubica=(n,d,y)=>{n.x=X[d];let t=y+(n.sh-GY-n.hs)/2;n.h.forEach(h=>{ubica(h.n,d+1,t);t+=h.n.sh+GY});
-    const H=n.h.map(h=>h.n.y+h.n.r[0].y),c=H.length?(H[0]+H[H.length-1])/2-ejeP(n):y+(n.sh-GY-n.alto)/2;n.y=Math.max(y,Math.min(y+n.sh-GY-n.alto,c));if(!n.h.length)n.y=y+(n.sh-GY-n.alto)/2};
-  ubica(raiz,0,14);
-  const al=azar(7),lineas=[],cosas=[];
+    const Y=n.h.map(h=>h.n.y+h.n.r[0].y);n.y=Y.length?Math.max(y,Math.min(y+n.sh-GY-n.alto,(Y[0]+Y[Y.length-1])/2-eje(n))):y+(n.sh-GY-n.alto)/2;
+    n.h.forEach(h=>{const m=h.n,ult=n.fila?n.r[n.r.length-1]:h.r>0?n.r[h.r]:null,a=[n.x+(ult?ult.w+(n.fila?14:0):d?Math.max(...n.r.filter(r=>r.k!=='chico').map(r=>r.w)):n.w)+7,n.y+(ult?ult.y:eje(n))],b=[m.x-(m.r[0].k==='caja'?6:7),m.y+m.r[0].y],c=!ult&&n.x+n.w+4>a[0]+4?[n.x+n.w+4,a[1]]:a,xm=(c[0]+b[0])/2;
+      trazo([...(c===a?[]:[[a,a,c,c]]),[c,[xm,a[1]],[xm,b[1]],b]],m.c,h.salto)})};
+  ubica(raiz,0,14);return[X[X.length-1]+AN[AN.length-1]+20,raiz.sh+28]}
+function enLista(raiz,trazo){let y=10,an=0;
+  const baja=(n,x)=>{n.x=x;n.y=y;an=Math.max(an,x+n.w);const pone=r=>{r.y=y-n.y+r.al/2;y+=r.al},cuelga=L=>{if(!L.length)return;const x0=x+(n.fila?4:8),y0=y-3,dx=L.length>1||!n.p?25:17;let fin=0;
+      L.forEach(h=>{y+=3;baja(h.n,x+dx);const c=h.n.y+h.n.r[0].y;fin=c-11;trazo([[[x0,fin],[x0,c-1],[x0+3,c],[x+dx-(h.n.r[0].k==='caja'?4:6),c]]],h.n.c,h.salto)});
+      if(fin>y0+2)trazo([[[x0,y0],[x0,y0],[x0,fin],[x0,fin]]],L.length>1?n.c:L[0].n.c,false)};
+    /* con más de una pareja, los hijos van debajo de la suya */
+    const por=n.h.some(h=>h.r>0);n.r.forEach((r,i)=>{pone(r);if(por)cuelga(n.h.filter(h=>h.r>0?h.r===i:!i))});n.alto=n.r.reduce((t,r)=>t+r.al,0);if(!por)cuelga(n.h);n.pie=y};
+  baja(raiz,14);return[an+20,y+14]}
+function dibujaArbol(raiz,lista){const al=azar(7),lineas=[],cosas=[],pos={},prepara=n=>{n.w=0;n.r.forEach(r=>{const[fs,f,a,l]=LETRA[r.k];r.w=ancho((r.k==='par'&&!r.fila?'= ':'')+r.t,f)+(r.k==='caja'?r.mas?50:28:0);r.al=lista?l:a;r.fs=fs;n.w=Math.max(n.w,r.w)});if(n.fila)n.w+=14;n.h.forEach(h=>prepara(h.n))};prepara(raiz);
+  const[w,h]=(lista?enLista:enArbol)(raiz,(s,c,salto)=>lineas.push(salto?`<path d="${camino(s)}" fill="none" stroke="${tonoF(c)}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>`:`<path d="${pluma(muestra(s,7),3.1,al)}" fill="${tonoF(c)}"/>`));
   const mano=(x,y,w,h)=>`M${f1(x+9)} ${f1(y+1)}Q${f1(x+w/2)} ${f1(y-1)} ${f1(x+w-7)} ${f1(y)}Q${f1(x+w+1)} ${f1(y+h/2)} ${f1(x+w-4)} ${f1(y+h-2)}Q${f1(x+w/2)} ${f1(y+h+1)} ${f1(x+5)} ${f1(y+h)}Q${f1(x-1)} ${f1(y+h/2)} ${f1(x+9)} ${f1(y+1)}Z`;
-  const pinta=(n,d)=>{pos[n.id]=n;
-    n.h.forEach(h=>{const m=h.n,ult=n.fila?n.r[n.r.length-1]:h.r>0?n.r[h.r]:null,a=[n.x+(ult?ult.w+(n.fila?14:0):d?Math.max(...n.r.filter(r=>r.k!=='chico').map(r=>r.w)):n.w)+7,n.y+(ult?ult.y:ejeP(n))],b=[m.x-6-(m.r[0].k==='caja'?0:1),m.y+m.r[0].y],c=!ult&&n.x+n.w+4>a[0]+4?[n.x+n.w+4,a[1]]:a,xm=(c[0]+b[0])/2,col=tonoF(m.c),s=[...(c===a?[]:[[a,a,c,c]]),[c,[xm,a[1]],[xm,b[1]],b]];
-      lineas.push(h.salto?`<path d="${camino(s)}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6"/>`:`<path d="${pluma(muestra(s,7),3.1,al)}" fill="${col}"/>`);pinta(m,d+1)});
-    if(n.fila)lineas.push(`<path d="${pluma(muestra([[[n.x+4,n.y+n.r[1].y-9],[n.x+4,n.y+n.r[1].y],[n.x+4,n.y+n.alto-20],[n.x+4,n.y+n.alto-6]]],9),2.6,al)}" fill="${tonoF(n.c)}"/>`);
-    n.r.forEach((r,i)=>{const x=n.x+(n.fila&&i?14:0),y=n.y+r.y,caja=r.k==='caja',t0=caja?x+12:x;if(r.p&&(r.k==='n'||r.fila||!pos['p:'+r.p.id]))pos['p:'+r.p.id]={x:n.x,y:n.y+r.y-r.al/2,w:r.w,alto:r.al};
+  const pinta=n=>{pos[n.id]=n;if(n.fila)lineas.push(`<path d="${pluma(muestra([[[n.x+4,n.y+n.r[1].y-9],[n.x+4,n.y+n.r[1].y],[n.x+4,n.y+n.alto-20],[n.x+4,n.y+n.alto-6]]],9),2.6,al)}" fill="${tonoF(n.c)}"/>`);
+    n.r.forEach((r,i)=>{const x=n.x+(n.fila&&i?14:0),y=n.y+r.y,caja=r.k==='caja',t0=caja?x+12:x;if(r.p&&(r.k==='n'||r.fila||!pos['p:'+r.p.id]))pos['p:'+r.p.id]={x,y:y-r.al/2,w:r.w,alto:r.al};
       const clase=[r.k==='par'&&!r.fila?'par':r.k==='chico'?'chico':'',r.va?'va':'',r.p&&r.p.id===E.quien?'foc':''].join(' ').trim(),tx=r.k==='par'&&!r.fila?`= <tspan>${r.t}</tspan>`:r.t;
       const di=r.p?nombreEntero(r.p)+(r.k==='par'&&!r.fila?', pareja de '+comoSeLlama(n.p):''):r.t,g=(caja?`<path class="caja${r.tr?' tr':''}" d="${mano(x,y-15,r.w,30)}"/>`:r.a?`<rect x="${f1(x-5)}" y="${f1(y-r.al/2)}" width="${f1(r.w+10)}" height="${r.al}" fill="transparent"/>`:'')+
         `<text class="${clase}" x="${f1(t0)}" y="${f1(y+r.fs*.33)}" font-size="${r.fs}">${tx}</text>`+(r.mas?`<path d="M${f1(x+r.w-27)} ${f1(y)}h12${r.ab?'':`m-6 -6v12`}" stroke="${tonoF(n.c)}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`:'');
-      cosas.push(r.a?`<g data-fam="${r.a}" tabindex="0" role="button" aria-label="${di}"${r.mas||r.ab!==undefined?` aria-expanded="${!!r.ab}"`:''}>${g}</g>`:g)})};
-  pinta(raiz,0);
-  return{w:X[X.length-1]+AN[AN.length-1]+20,h:raiz.sh+28,html:lineas.join('')+cosas.join(''),pos,raiz}}
+      cosas.push(r.a?`<g data-fam="${r.a}" tabindex="0" role="button" aria-label="${di}"${r.mas||r.ab!==undefined?` aria-expanded="${!!r.ab}"`:''}>${g}</g>`:g)});n.h.forEach(h=>pinta(h.n))};
+  pinta(raiz);return{w,h,lista,html:lineas.join('')+cosas.join(''),pos,raiz}}
 
 /* mostrar, mover y elegir */
 let ARB=null;
 const hayCasa=id=>cuenta().casas.some(c=>c.id===id);
-function pintaFam(){ARB=dibujaArbol(E.fam==='todo'?arbolTodo():arbolCasa(CASA[E.fam]));MAPAS.F={n:'Familias',w:ARB.w,h:ARB.h};E.mapa='F';ter.innerHTML=ARB.html;rut.innerHTML='';ov.innerHTML=''}
-const vistaFam=ya=>{marco=vistaFam;const M=MAPAS.F,t=Math.max(8,techo()-10),libre=H-t,k0=Math.min(W/M.w,libre/M.h),base=chica()?.95:1;
-  if(k0>=base*.84){const k=Math.min(k0,chica()?1.05:1.25);return va(k,(W-M.w*k)/2,t+(libre-M.h*k)/2,ya)}
-  const r=ARB.raiz,alto=M.h*base;va(base,0,alto<=libre?t+(libre-alto)/2:Math.min(t,t+libre/2-(r.y+r.r[0].y)*base),ya)};
+/* en una pantalla chica va en lista, salvo una familia que entre entera como árbol. No depende de si el menú está abierto */
+function forma(){const R=()=>E.fam==='todo'?arbolTodo():arbolCasa(CASA[E.fam]);if(chica()&&E.fam==='todo')return dibujaArbol(R(),true);
+  const A=dibujaArbol(R(),false);return chica()&&(A.w*.86>W||A.h*.86>innerHeight-170)?dibujaArbol(R(),true):A}
+function pintaFam(){ARB=forma();MAPAS.F={n:'Familias',w:ARB.w,h:ARB.h};E.mapa='F';ter.innerHTML=ARB.html;rut.innerHTML='';ov.innerHTML='';ARB.en=[chica(),W]}
+/* si cambió el tamaño de la pantalla, puede convenir la otra forma */
+function otraForma(){if(!E.fam||(!chica()&&!ARB.en[0])||(chica()===ARB.en[0]&&W===ARB.en[1]))return;const l=ARB.lista,q=E.quien;pintaFam();if(ARB.lista!==l){const a=q&&ARB.pos['p:'+q];marco=a?y=>centraF(a,y):vistaFam}}
+const vistaFam=ya=>{marco=vistaFam;const M=MAPAS.F,t=Math.max(8,techo()-10),libre=H-t,k0=Math.min(W/M.w,libre/M.h);
+  if(ARB.lista){const k=Math.max(.9,Math.min(1,W/M.w));return va(k,0,M.h*k<libre?t+Math.min(40,(libre-M.h*k)/2):t,ya)}
+  if(k0>=(chica()?.8:.62)){const k=Math.min(k0,chica()?1.05:1.25);return va(k,(W-M.w*k)/2,t+(libre-M.h*k)/2,ya)}
+  const r=ARB.raiz,k=Math.max(.62,Math.min(1,libre/M.h)),alto=M.h*k;va(k,0,alto<=libre?t+(libre-alto)/2:Math.min(t,t+libre/2-(r.y+r.r[0].y)*k),ya)};
 function ponFam(id,sigue){if(!E.fam)E.antes={mapa:E.mapa,k:V.k,x:V.x,y:V.y,marco,w:W,h:H};E.fam=id!=='todo'&&hayCasa(id)?id:'todo';if(!sigue){E.quien='';cierra()}pintaFam();barra();desde();lado()}
 /* vuelve al mapa como estaba, o al del capítulo si en el medio se cambió */
 function dejaFam(){const a=E.antes;if(!E.fam)return;if(!a||!a.mapa)return ponCapMapa();ponMapa(a.mapa);dibujaRutas();
@@ -612,7 +623,7 @@ const ponCapMapa=()=>{E.fam='';E.antes=null;E.mapa='';barra();ponCap(E.cap,true,
 /* abre o pliega algo sin que se mueva de lugar lo que se tocó. Si lo nuevo queda afuera, corre el árbol lo justo */
 function alterna(k){const a=ARB.pos[k],q={...V};ABRE.has(k)?ABRE.delete(k):ABRE.add(k);pintaFam();const b=ARB.pos[k]||ARB.pos['q:'+k.slice(2)]||a;
   V.x=q.x+(a.x-b.x)*q.k;V.y=q.y+(a.y-b.y)*q.k;marco=null;pone();
-  const llega=n=>Math.max(n.x+n.w,...n.h.map(h=>llega(h.n))),der=ABRE.has(k)&&b.h?llega(b):0,x=der*q.k+V.x>W-10?Math.max(14-b.x*q.k,W-16-der*q.k):V.x;va(q.k,Math.min(V.x,x),V.y);enfoca(k);lado()}
+  const llega=n=>Math.max(n.x+n.w,...n.h.map(h=>llega(h.n))),der=ABRE.has(k)&&b.h?llega(b):0,x=der*q.k+V.x>W-10?Math.max(14-b.x*q.k,W-16-der*q.k):V.x,pie=ARB.lista&&der?b.pie:0,y=pie*q.k+V.y>H-10?Math.max(techo()+12-b.y*q.k,H-16-pie*q.k):V.y;va(q.k,Math.min(V.x,x),Math.min(V.y,y));enfoca(k);lado()}
 const enfoca=k=>{const e=ter.querySelector(`[data-fam="${k}"]`);if(e&&ter.dataset.tecla==='1')e.focus({preventScroll:true})};
 function abreTodas(){const C=cuenta().casas,ab=C.every(c=>ABRE.has('a:'+c.id));C.forEach(c=>ab?ABRE.delete('a:'+c.id):ABRE.add('a:'+c.id));pintaFam();vistaFam();lado()}
 /* lleva a una persona: abre lo que haga falta, la marca y muestra su ficha */
@@ -705,7 +716,7 @@ pc.addEventListener('click',()=>{if(!hayPC)return grande?achica():agranda();if(e
 const clave=()=>hoja.matches||bajo.matches?'mapas-menu-celular':'mapas-menu';
 function muestraMenu(si){cuerpo.classList.toggle('sinmenu',!si);cuerpo.classList.remove('buscando');const t=si?'Ocultar menú':'Mostrar menú';men.title=t;men.setAttribute('aria-label',t);men.querySelector('span').textContent=t;if(si)E.tira=true}
 /* el mapa queda quieto en la pantalla mientras cambia el lugar que ocupa, y después se acomoda */
-function ponMenu(si,recuerda=true){const a=svg.getBoundingClientRect();muestraMenu(si);if(recuerda)guarda(clave(),si?1:0);tira();const b=svg.getBoundingClientRect();cancelAnimationFrame(anim);V.x+=a.left-b.left;V.y+=a.top-b.top;medir();if(marco)marco();else{limita();pone();etiqueta()}}
+function ponMenu(si,recuerda=true){const a=svg.getBoundingClientRect();muestraMenu(si);if(recuerda)guarda(clave(),si?1:0);tira();const b=svg.getBoundingClientRect();cancelAnimationFrame(anim);V.x+=a.left-b.left;V.y+=a.top-b.top;medir();otraForma();if(marco)marco();else{limita();pone();etiqueta()}}
 /* en pantalla completa el menú se puede abrir y cerrar sin cambiar lo que se recuerda. Donde el navegador no la ofrece, abrir el menú ya es volver al tamaño de antes */
 const tocaMenu=si=>{ponMenu(si,!grande);if(si&&grande&&!hayPC){grande=null;botonPC()}};
 const menuGuardado=()=>muestraMenu(!grande&&lee(clave())!=='0');
@@ -773,7 +784,7 @@ svg.addEventListener('keydown',e=>{const d={ArrowLeft:[70,0],ArrowRight:[-70,0],
 const medir=()=>{const b=svg.getBoundingClientRect();W=b.width||800;H=b.height||600};
 const delHash=()=>CAPS.findIndex(c=>'#'+c.h===location.hash);
 let listo=false;
-const roMapa=new ResizeObserver(()=>{if(tiron&&arrastrado)return;const w=W,h=H;medir();if(!listo||(Math.abs(w-W)<1&&Math.abs(h-H)<1))return;if(marco)marco(true);else{V.x+=(W-w)/2;V.y+=(H-h)/2;limita();pone();etiqueta()}});
+const roMapa=new ResizeObserver(()=>{if(tiron&&arrastrado)return;const w=W,h=H;medir();if(!listo||(Math.abs(w-W)<1&&Math.abs(h-H)<1))return;otraForma();if(marco)marco(true);else{V.x+=(W-w)/2;V.y+=(H-h)/2;limita();pone();etiqueta()}});
 menuGuardado();medir();roMapa.observe(svg);
 let ini=delHash();if(ini<0){const b=lee('mapas-libro');ini=ultimo(LIBROS[b]?b:'s')}
 ponCap(ini,true,false);listo=true;
