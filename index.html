@@ -631,8 +631,8 @@ function irA(id){const p=GENTES[id];if(!p||!conoce(p))return;const q=p.solo?pare
   if(d!=='todo'&&d!==q.casa.id&&!(E.fam&&ARB.pos['p:'+id]))d=q.casa.id;if(!hayCasa(d))d='todo';
   if(d==='todo')for(let a=q;a;a=(sube(a,0)||{}).a)ABRE.add('a:'+a.casa.id);if(q.paso)ABRE.add('t:'+q.id);
   ponFam(d,true);ficha(id);const a=ARB.pos['p:'+id];if(a)centraF(a,entra)}
-/* un nombre es ancho: con el celular parado va arriba de la ficha, y acostado al costado */
-const centraF=(a,ya)=>{marco=y=>centraF(a,y);const c=chica()&&card.offsetWidth,lado=c&&W>460&&H<420,izq=lado?card.offsetLeft+card.offsetWidth+8:0,pie=c&&!lado?H-card.offsetTop+8:0,k=Math.max(V.k&&E.mapa==='F'?V.k:1,.9)>1.6?1.3:Math.max(Math.min(V.k,1.3),.95),t=Math.max(0,techo());va(k,izq+(W-izq)/2-(a.x+a.w/2)*k,t+(H-t-pie)/2-(a.y+a.alto/2)*k,ya)};
+/* un nombre es ancho: con el celular parado va arriba de la ficha. Acostado, o en la compu, al costado */
+const centraF=(a,ya)=>{marco=y=>centraF(a,y);const c=card.offsetWidth,lado=c&&(!chica()||(W>460&&H<420)),izq=lado?card.offsetLeft+card.offsetWidth+8:0,pie=c&&!lado?H-card.offsetTop+8:0,k=Math.max(V.k&&E.mapa==='F'?V.k:1,.9)>1.6?1.3:Math.max(Math.min(V.k,1.3),.95),t=Math.max(0,techo());va(k,izq+(W-izq)/2-(a.x+a.w/2)*k,t+(H-t-pie)/2-(a.y+a.alto/2)*k,ya)};
 function marcaQuien(){ter.querySelectorAll('.foc').forEach(e=>e.classList.remove('foc'));if(E.quien)ter.querySelectorAll(`[data-fam="q:${E.quien}"] text`).forEach(e=>e.classList.add('foc'))}
 /* hermanos de padre o de madre, y los que el libro da sin nombrar a los padres */
 const hermanos=p=>{const s=new Set(p.lejos?[]:Object.values(GENTES).filter(q=>q!==p&&!q.solo&&!q.lejos&&conoce(q)&&q.pad.some(a=>p.pad.includes(a))));HERMANOS.filter(h=>h.split(' ').includes(p.id)).forEach(h=>h.split(' ').forEach(i=>{if(i!==p.id&&conoce(GENTES[i]))s.add(GENTES[i])}));return[...s]};
@@ -666,7 +666,7 @@ function ladoFam(){const C=cuenta().casas,c=E.fam!=='todo'&&CASA[E.fam];
 ter.addEventListener('keydown',e=>{const g=e.target.closest('[data-fam]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();ter.dataset.tecla='1';tocaFam(g.dataset.fam);delete ter.dataset.tecla}});
 /* con el teclado, el nombre al que se llega queda a la vista */
 ter.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const a=e.target.getBoundingClientRect(),b=svg.getBoundingClientRect(),t=techo(),dx=a.left<b.left+8?b.left+30-a.left:a.right>b.right-8?b.right-30-a.right:0,dy=a.top<b.top+t?b.top+t+30-a.top:a.bottom>b.bottom-8?b.bottom-40-a.bottom:0;if(dx||dy){marco=null;va(V.k,V.x+dx,V.y+dy,true)}});
-function tocaFam(k){const[t,id]=[k[0],k.slice(2)];if(t==='q'){ficha(id);const a=ARB.pos['p:'+id];if(a&&chica()&&V.y+(a.y+a.alto)*V.k>card.offsetTop-10&&V.x+a.x*V.k<card.offsetLeft+card.offsetWidth)centraF(a)}else if(t==='c'){ponFam(id);vistaFam(true)}else if(t==='x')abreTodas();else alterna(k)}
+function tocaFam(k){const[t,id]=[k[0],k.slice(2)];if(t==='q'){ficha(id);const a=ARB.pos['p:'+id];if(a&&V.y+(a.y+a.alto)*V.k>card.offsetTop-10&&V.x+a.x*V.k<card.offsetLeft+card.offsetWidth)centraF(a)}else if(t==='c'){ponFam(id);vistaFam(true)}else if(t==='x')abreTodas();else alterna(k)}
 
 /* panel */
 const wiki=(f,n,a)=>`<a href="https://commons.wikimedia.org/wiki/File:${f}.svg">${n}</a> de ${a}`,IA='Ian Alexander',CC='Chiswick Chap';
