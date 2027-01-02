@@ -322,8 +322,8 @@ faramir|Faramir|denethor2+finduilasd|a2-3|eowyn@a6-6
 barahirf|Barahir|~faramir|aA||Nieto de Faramir.
 
 # dolamroth|hombres|0|Casa de Dol Amroth|Príncipes de Dol Amroth
-adrahil|Adrahil||a5-2
-finduilasd|Finduilas|adrahil|a5-2
+adrahil|Adrahil||aA
+finduilasd|Finduilas|adrahil|a6-6
 imrahil|Imrahil|adrahil|a5-2
 lothiriel|Lothíriel|imrahil|aA|eomer
 
