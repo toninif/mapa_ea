@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Prueba</title>
+<style>body{margin:8px;background:#777;font:14px sans-serif;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}iframe{border:0;background:#fff;display:block}figure{margin:0}figcaption{background:#fff;padding:2px 6px}pre{background:#fff;padding:10px;margin:0;white-space:pre-wrap;max-width:1800px}</style>
+<body><script>
+/* prueba.html?f=412x765;cap-14;menu=0;paso=2|870x330;...&base=../../<commit>/index.html */
+const Q=new URLSearchParams(location.search),espera=ms=>new Promise(r=>setTimeout(r,ms));
+const marco=async(w,h,cap,pre={},base=Q.get('base')||'index.html')=>{
+  localStorage.clear();for(const k in pre)localStorage.setItem(k,pre[k]);
+  const fig=document.createElement('figure');fig.setAttribute('aria-hidden','true');const f=document.createElement('iframe');f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';f.src=base+'?'+Math.random()+(cap?'#'+cap:'');fig.append(f);document.body.append(fig);
+  await new Promise(r=>f.onload=r);const d=f.contentDocument,W=f.contentWindow;W.Element.prototype.setPointerCapture=function(){};await d.fonts.ready;await espera(150);
+  const $=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)];
+  const pe=(el,t,x,y,id=1,tipo='touch',ts)=>{const e=new W.PointerEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:id,pointerType:tipo,button:0,isPrimary:id===1});el.dispatchEvent(e)};
+  return{f,d,W,$,$$,pe,fig,ve:s=>{const e=$(s);return!!e&&e.offsetWidth>0&&W.getComputedStyle(e).visibility!=='hidden'},c:s=>$(s).getBoundingClientRect(),clic:s=>{const e=typeof s==='string'?$(s):s;e.dispatchEvent(new W.PointerEvent('pointerdown',{bubbles:true}));e.click()}}};
+const accion={
+  async menu(m,v){},
+  async tema(m,v){m.d.documentElement.dataset.theme=v},
+  async paso(m,v){const pocos=()=>m.d.querySelector('#tira:not([hidden]) [data-mv="1"]')||m.d.querySelector('#panel [data-mv="1"]');for(let i=0;i<+v;i++)pocos().click()},
+  async ruta(m,v){m.$$('#panel .rt')[+v].click()},
+  async lugar(m,v){const b=m.$$('#panel [data-l]').find(b=>b.textContent===v);b.click()},
+  async buscar(m,v){if(m.ve('#lupa'))m.clic('#lupa');const q=m.$('#q');q.value=v;q.dispatchEvent(new m.W.Event('input',{bubbles:true}))},
+  async mapa(m,v){m.$$('#tabs button').find(b=>b.textContent===v).click()},
+  async rei(m){m.$('#rei').click()},
+  async baja(m,v){m.$('#panel').scrollTop=+v},
+  async casa(m,v){if(m.$('#casas').hidden)m.clic('#fam');const S=m.$('#casas');S.value=v;S.dispatchEvent(new m.W.Event('change',{bubbles:true}))},
+  async toca(m,v){const g=m.d.querySelector(`#ter [data-fam="${v}"]`),a=g.getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2;m.pe(g,'pointerdown',x,y);m.pe(g,'pointerup',x,y)},
+  async todo(m){m.clic('#todo');m.$('#card [data-todo="1"]').click()},
+  async zoom(m,v){for(let i=0;i<Math.abs(+v);i++){m.clic(+v>0?'#zi':'#zo');await espera(480)}},
+  async clic(m,v){m.clic(v)}};
+async function fotos(){for(const e of Q.get('f').split('|')){const[t,cap,...ac]=e.split(';'),[w,h]=t.split('x').map(Number),A=ac.map(a=>a.split('=')),men=A.find(a=>a[0]==='menu'),hj=A.find(a=>a[0]==='hoja');
+  const pre={};if(men){pre['mapas-menu']=men[1];pre['mapas-menu-celular']=men[1]}if(hj)pre['mapas-hoja']=hj[1];const m=await marco(w,h,cap,pre);for(const[k,v]of A){if(accion[k])await accion[k](m,v);await espera(60)}await espera(650);const cs=m.W.getComputedStyle(m.d.body),fc=document.createElement('figcaption');fc.textContent=cs.gridTemplateRows+' | '+cs.height+' | '+m.d.body.getAttribute('style')+' | '+m.d.body.className+' | aside '+m.c('aside').height+' | '+m.W.innerWidth+'x'+m.W.innerHeight;fc.style.width=w+'px';if(Q.has('d'))m.fig.append(fc)}document.title='Listo'}
+</script><script src="prueba.js"></script><script src="prueba-fam.js"></script><script>Q.get('f')?fotos():Q.has('fam')?pruebasFam():pruebas()</script></body></html>
