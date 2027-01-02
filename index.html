@@ -623,7 +623,7 @@ const ponCapMapa=()=>{E.fam='';E.antes=null;E.mapa='';barra();ponCap(E.cap,true,
 /* abre o pliega algo sin que se mueva de lugar lo que se tocó. Si lo nuevo queda afuera, corre el árbol lo justo */
 function alterna(k){const a=ARB.pos[k],q={...V};ABRE.has(k)?ABRE.delete(k):ABRE.add(k);pintaFam();const b=ARB.pos[k]||ARB.pos['q:'+k.slice(2)]||a;
   V.x=q.x+(a.x-b.x)*q.k;V.y=q.y+(a.y-b.y)*q.k;marco=null;pone();
-  const llega=n=>Math.max(n.x+n.w,...n.h.map(h=>llega(h.n))),der=ABRE.has(k)&&b.h?llega(b):0,x=der*q.k+V.x>W-10?Math.max(14-b.x*q.k,W-16-der*q.k):V.x,pie=ARB.lista&&der?b.pie:0,y=pie*q.k+V.y>H-10?Math.max(techo()+12-b.y*q.k,H-16-pie*q.k):V.y;va(q.k,Math.min(V.x,x),Math.min(V.y,y));enfoca(k);lado()}
+  const llega=n=>Math.max(n.x+n.w,...n.h.map(h=>llega(h.n))),der=ABRE.has(k)&&b.h?llega(b):0,borde=chica()?16:76,x=der*q.k+V.x>W-borde?Math.max(14-b.x*q.k,W-borde-der*q.k):V.x,pie=ARB.lista&&der?b.pie:0,y=pie*q.k+V.y>H-10?Math.max(techo()+12-b.y*q.k,H-16-pie*q.k):V.y;va(q.k,Math.min(V.x,x),Math.min(V.y,y));enfoca(k);lado()}
 const enfoca=k=>{const e=ter.querySelector(`[data-fam="${k}"]`);if(e&&ter.dataset.tecla==='1')e.focus({preventScroll:true})};
 function abreTodas(){const C=cuenta().casas,ab=C.every(c=>ABRE.has('a:'+c.id));C.forEach(c=>ab?ABRE.delete('a:'+c.id):ABRE.add('a:'+c.id));pintaFam();vistaFam();lado()}
 /* lleva a una persona: abre lo que haga falta, la marca y muestra su ficha */
