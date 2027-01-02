@@ -13,8 +13,8 @@
    desde     en qué capítulo se conoce a esta persona y su lugar en la familia, para no adelantar nada:
              s5 El Silmarillion, capítulo 5 · h3 El Hobbit, capítulo 3 · a2-8 El Señor de los Anillos, libro II, capítulo 8 · aA apéndices
              lo que pasa dentro de un capítulo se anota en el siguiente. Un libro sin marca: esa persona solo está en el árbol completo
-   Nombres, parejas y casas pueden llevar su propia marca con @, por ejemplo Thingol@s4
-   .id       de paso: si hay tres o más seguidos se pliegan en «12 generaciones»
+   Nombres, parejas, casas y notas pueden llevar su propia marca con @, por ejemplo Thingol@s4
+   .id       de paso: si hay tres o más seguidos se pliegan en «12 en el medio»
    =id       solo aparece al lado de su pareja, no abre rama propia */
 const PUEBLOS={
 ainur:['Ainur','Nacidos del pensamiento de Ilúvatar','s0'],
@@ -167,7 +167,7 @@ uldor|Uldor|ulfang|s19
 .tamandil|Tar-Amandil|vardamir|aA
 telendil|Tar-Elendil|tamandil|s25 aA
 silmarien|Silmariën|telendil|s25 aA
-valandila|Valandil|silmarien|s25 aA||Primer Señor de Andúnië. No es Valandil, el hijo de Isildur.
+valandila|Valandil|silmarien|s25 aA||Primer Señor de Andúnië. Hay otro Valandil, mucho después.
 amandil|Amandil|~valandila|s25 aA||Último Señor de Andúnië.
 elendil|Elendil|amandil|s25 a1-2
 meneldur|Tar-Meneldur|telendil|aA
@@ -356,7 +356,7 @@ theoden|Théoden|thengel+morwenl|a3-7|elfhild
 =elfhild|Elfhild||aA
 theodred|Théodred|theoden+elfhild|a3-7
 theodwyn|Théodwyn|thengel+morwenl|a3-7|eomund
-=eomund|Éomund||a3-7||Descendía de Eofor, el hijo menor del rey Brego.
+=eomund|Éomund||a3-7||Descendía de Eofor, el hijo menor del rey Brego.@aA
 eomer|Éomer|theodwyn+eomund|a3-7
 elfwine|Elfwine|eomer+lothiriel|aA
 eowyn|Éowyn|theodwyn+eomund|a3-7

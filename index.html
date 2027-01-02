@@ -518,7 +518,7 @@ const CASA={},GENTES={};
 {let c;for(const f of FAMILIAS.trim().split('\n')){if(!f.trim())continue;const q=f.split('|');
   if(f[0]==='#'){const id=q[0].slice(2);CASA[id]=c={id,pueblo:q[1],c:q[2],n:conMarca(q[3]),de:q[4],ap:q[5]||''};continue}
   const[,sig,id,col]=q[0].match(/^([.=]?)([^:]+):?(.*)$/);
-  GENTES[id]={id,casa:c,paso:sig==='.',solo:sig==='=',col,n:conMarca(q[1]),pad:q[2].replace('~','').split('+').filter(Boolean),lejos:q[2][0]==='~',d:marca(q[3]),pj:q[4]||'',par:[],nota:q[5]||''}}
+  GENTES[id]={id,casa:c,paso:sig==='.',solo:sig==='=',col,n:conMarca(q[1]),pad:q[2].replace('~','').split('+').filter(Boolean),lejos:q[2][0]==='~',d:marca(q[3]),pj:q[4]||'',par:[],nota:conMarca(q[5]||'')[0]}}
  const V=Object.values(GENTES);
  V.forEach(p=>{p.pad=p.pad.map(i=>GENTES[i]);p.pj.split(',').filter(Boolean).forEach(x=>{const[i,d]=x.split('@'),o=GENTES[i],m=d&&marca(d);p.par.push({p:o,d:m});o.par.push({p,d:m})})});
  V.forEach(p=>{let a=p;while(!a.col&&a.pad[0]&&a.pad[0].casa===p.casa)a=a.pad[0];p.c=a.col||p.casa.c})}
@@ -644,7 +644,7 @@ function ficha(id){const p=GENTES[id],mas=dicho(p.n).slice(1),G=Object.values(GE
   sec=(t,L)=>L.length?`<p class="s" style="margin-top:8px">${t}:</p><div class="chips">${L.map(q=>`<button data-f="${q.id}">${nombreEntero(q)}</button>`).join('')}</div>`:'',
   pa=p.lejos?[]:p.pad.filter(conoce),lejos=pa.length?[]:vinculos(p).slice(0,1).map(x=>x.a),hi=G.filter(q=>!q.lejos&&q.pad.includes(p)),linea=G.filter(q=>!hi.includes(q)&&vinculos(q).some(x=>x.a===p)),H=hermanos(p),P=parejas(p),i=enMapa(p),otra=!p.solo&&E.fam!==p.casa.id&&hayCasa(p.casa.id),
   de=[p.solo?'':nombreCasa(p.casa)+(E.todo||E.libro==='s'||p.casa.pueblo!=='elfos'?', '+p.casa.de:''),mas.length?'también '+mas.join(', '):''].filter(Boolean).join(' · ');
-  E.quien=id;card.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>${nombreEntero(p)}</h4>${de?`<p class="s">${de}</p>`:''}${p.nota?`<p>${p.nota}</p>`:''}`+
+  E.quien=id;card.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>${nombreEntero(p)}</h4>${de?`<p class="s">${de}</p>`:''}${p.nota.n&&sabe(p.nota.d)?`<p>${p.nota.n}</p>`:''}`+
     sec(pa.length>1?'Padres':segun(pa,'Padre','Madre'),pa)+sec(pariente?'Pariente de':'Desciende de',lejos)+sec(segun(H,'Hermano','Hermana','Hermanos','Hermanas'),H)+sec(P.length>1?'Parejas':'Pareja',P)+sec(segun(hi,'Hijo','Hija','Hijos','Hijas'),hi)+sec(pariente?'Parientes':'De su línea vienen',linea)+
     (otra||i>=0?`<div class="chips" style="margin-top:14px">${otra?`<button data-casa="${p.casa.id}">Ver solo su casa</button>`:''}${i>=0?`<button data-g="${i}">Dónde aparece</button>`:''}</div>`:'');
   card.hidden=false;card.scrollTop=0;marcaQuien()}
