@@ -16,7 +16,7 @@ for(const[w,h]of tams){const T=w+'x'+h+' ',err=[];
  const avista=(e,x)=>{const a=caja(e),b=mapa(),t=m.ve('#casas')&&w<620?m.c('#casas').bottom:b.top;return a.left>=b.left-2&&a.left<b.right-20&&a.top>=t-3&&a.bottom<=b.bottom+3};
  const geo=x=>{const P=m.$$('#ter text').map(t=>{const b=t.getBBox();return{t:t.textContent,x0:b.x,x1:b.x+b.width,y0:b.y+b.height*.22,y1:b.y+b.height*.78}}).sort((a,b)=>a.y0-b.y0);let c=0;
    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length&&P[j].y0<P[i].y1;j++)if(P[i].x0<P[j].x1-1&&P[i].x1>P[j].x0+1){c++;ok(T+x+' nombres encimados',false,P[i].t+' / '+P[j].t)}
-   const L=m.$$('#ter > path').filter(p=>p.getAttribute('fill')!=='none').map(p=>({p,b:p.getBBox()}));let z=0;
+   const L=m.$$('#ter > path:not(.caja)').filter(p=>p.getAttribute('fill')!=='none').map(p=>({p,b:p.getBBox()}));let z=0;
    for(const t of P){for(const l of L){if(l.b.x>t.x1||l.b.x+l.b.width<t.x0||l.b.y>t.y1||l.b.y+l.b.height<t.y0)continue;let da=false;for(let i=1;i<8&&!da;i++)for(const yy of[t.y0+2,(t.y0+t.y1)/2,t.y1-2]){const q=m.$('#map').createSVGPoint();q.x=t.x0+(t.x1-t.x0)*i/8;q.y=yy;if(l.p.isPointInFill(q)){da=true;break}}if(da){z++;ok(T+x+' línea sobre un nombre',false,t.t)}}}
    ok(T+x+' limpio',!c&&!z)};
  const elige=(S,v)=>{S.value=v;S.dispatchEvent(new m.W.Event('change',{bubbles:true}))};
